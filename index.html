@@ -17,11 +17,11 @@
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
   .aurora { position: fixed; inset: -20%; z-index: -1; pointer-events: none; opacity: .5; filter: blur(30px);
     background:
-      radial-gradient(40% 40% at 20% 20%, rgba(124,92,255,.35), transparent 70%),
-      radial-gradient(35% 35% at 80% 10%, rgba(33,212,253,.25), transparent 70%),
-      radial-gradient(45% 45% at 70% 90%, rgba(53,224,161,.18), transparent 70%); }
+      radial-gradient(40% 40% at 20% 20%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+      radial-gradient(35% 35% at 80% 10%, color-mix(in srgb, var(--accent-2) 25%, transparent), transparent 70%),
+      radial-gradient(45% 45% at 70% 90%, color-mix(in srgb, var(--good) 18%, transparent), transparent 70%); }
   header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
-    background: rgba(7,8,13,.75); border-bottom: 1px solid var(--line); }
+    background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .bar { display: flex; align-items: center; gap: 16px; padding: 10px 0 6px; flex-wrap: wrap; }
   .brand { font-weight: 800; letter-spacing: .08em; font-size: 18px;
@@ -34,8 +34,8 @@
   .dot.ok { background: var(--good); box-shadow: 0 0 10px var(--good); }
   .dot.err { background: var(--bad); }
 
-  .filters-bar { display: flex; gap: 8px; align-items: flex-end; overflow-x: auto; padding: 4px 20px 10px; scrollbar-width: thin; }
-  .filters-bar .wrap { display: flex; gap: 8px; align-items: flex-end; }
+  .filters-bar { padding: 4px 20px 10px; }
+  .filters-bar .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
   label.f { display: flex; flex-direction: column; gap: 3px; flex: 0 0 auto; }
   label.f > span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   select, input, button, textarea {
@@ -112,6 +112,16 @@
   textarea.sql { width: 100%; min-height: 110px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; resize: vertical; }
   .mode-country .agg-only, .mode-all .row-only { display: none !important; }
   .more { display: flex; justify-content: center; padding: 10px; }
+  .top4 td { background: color-mix(in srgb, var(--good) 10%, transparent); }
+  .top4 td:first-child { box-shadow: inset 3px 0 0 var(--good); }
+  /* układy */
+  body[data-layout="zwarty"] { font-size: 13px; }
+  body[data-layout="zwarty"] .charts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  body[data-layout="zwarty"] section.card { padding: 14px; margin: 12px 0; }
+  body[data-layout="zwarty"] .card2 { padding: 10px; }
+  body[data-layout="szeroki"] .charts { grid-template-columns: 1fr; }
+  body[data-layout="szeroki"] section.card { padding: 30px; }
+  body[data-layout="szeroki"] .card2 { padding: 22px; }
   footer { color: var(--muted); font-size: 12px; padding: 30px 0 50px; text-align: center; }
   @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 110px 1fr 56px; } }
 </style>
@@ -132,6 +142,8 @@
       <a href="#backtest">Backtest</a>
       <a href="#sql">SQL</a>
     </nav>
+    <label class="f sel"><span>Motyw</span><select id="fTheme"></select></label>
+    <label class="f sel"><span>Układ</span><select id="fLayout"></select></label>
     <div class="status"><span class="dot" id="dot"></span><span id="statusText">łączenie…</span></div>
   </div>
   <div class="filters-bar">
@@ -207,6 +219,17 @@
     </div>
   </section>
 
+  <section class="card" id="sezon">
+    <header><h2>Tabela końcowa sezonu</h2><span class="muted">pozycje 1–4 wyróżnione</span></header>
+    <div class="filters-bar" style="padding:0"><div class="wrap" style="padding:0">
+      <label class="f"><span>Liga</span><select id="sLeague"></select></label>
+      <label class="f"><span>Sezon</span><select id="sSeason"></select></label>
+    </div></div>
+    <div id="seasonTable"></div>
+    <h4>Mistrzowie sezonów</h4>
+    <div id="champs"></div>
+  </section>
+
   <section class="card row-only" id="mecze">
     <header><h2>Ostatnie mecze</h2><span class="muted" id="recentInfo"></span></header>
     <div id="recent"></div>
@@ -235,6 +258,7 @@
       <label class="f"><span>Gość</span><select id="pAway"></select></label>
     </div></div>
     <div id="poissonOut"></div>
+    <div class="charts" id="poissonCharts" style="margin-top:14px"></div>
   </section>
 
   <section class="card" id="backtest">
@@ -650,7 +674,7 @@ LIMIT 20;</textarea>
       colLabels.forEach(function (c, j) {
         var v = m[i][j], a = max ? v / max : 0;
         svg += '<rect class="hc" x="' + (pl + j * cw + 2) + '" y="' + (pt + i * ch + 2) + '" width="' + (cw - 4) +
-          '" height="' + (ch - 4) + '" rx="6" fill="rgba(124,92,255,' + (0.06 + 0.94 * a).toFixed(3) + ')"><title>' +
+          '" height="' + (ch - 4) + '" rx="6" fill="' + hexA(PAL[1], (0.06 + 0.94 * a).toFixed(3)) + '"><title>' +
           esc(rowLabels[i] + ":" + c + " — " + pct(v)) + "</title></rect>";
         if (v > 0) {
           svg += '<text x="' + (pl + j * cw + cw / 2) + '" y="' + (pt + i * ch + ch / 2 + 4) +
@@ -965,6 +989,7 @@ LIMIT 20;</textarea>
     return { teams: out, lh: lh, la: la };
   }
   function renderPoisson(base) {
+    $("poissonCharts").innerHTML = "";
     if (S.mode === "all") { $("poissonOut").innerHTML = ""; return; }
     if (!S.league) { $("poissonOut").innerHTML = '<div class="empty">Wybierz ligę — model liczy siły drużyn w obrębie jednej ligi.</div>'; return; }
     var h = $("pHome").value, a = $("pAway").value;
@@ -997,6 +1022,33 @@ LIMIT 20;</textarea>
       cells.slice(0, 6).map(function (c) { return "<span>" + c.h + ":" + c.a + " · " + pct(c.p) + "</span>"; }).join("") + "</div>" +
       '<div class="muted" style="margin-top:14px">Kursy uczciwe 1X2: ' + num(1 / p1, 2) + " / " + num(1 / px, 2) + " / " + num(1 / p2, 2) + "</div>" +
       "</div></div>";
+    // rozkłady Poissona (tylko tryb pojedynczego kraju)
+    var nb = base.length, gridN = grid.map(function (row) { return row.map(function (v) { return v / total; }); });
+    var hModel = [], aModel = [], sumH = 0, sumA = 0;
+    for (var k = 0; k < 7; k++) { hModel.push(poissonPmf(k, lam)); aModel.push(poissonPmf(k, mu)); sumH += hModel[k]; sumA += aModel[k]; }
+    hModel.push(1 - sumH); aModel.push(1 - sumA);
+    var eH = [0, 0, 0, 0, 0, 0, 0, 0], eA = [0, 0, 0, 0, 0, 0, 0, 0];
+    base.forEach(function (r) { eH[Math.min(7, r.ft_home)]++; eA[Math.min(7, r.ft_away)]++; });
+    var lab8 = ["0", "1", "2", "3", "4", "5", "6", "7+"];
+    var overM = [1, 2, 3].map(function (T) {
+      var s = 0; for (var x = 0; x < MAX; x++) for (var y = 0; y < MAX; y++) if (x + y > T) s += gridN[x][y];
+      return s;
+    });
+    var overE = [1, 2, 3].map(function (T) { return frac(base, function (r) { return r.ft_home + r.ft_away > T; }); });
+    var hm6 = []; for (var q = 0; q < 6; q++) hm6.push([0, 0, 0, 0, 0, 0]);
+    for (var i2 = 0; i2 < MAX; i2++) for (var j2 = 0; j2 < MAX; j2++) hm6[Math.min(5, i2)][Math.min(5, j2)] += gridN[i2][j2];
+    $("poissonCharts").innerHTML =
+      card("Rozkład goli gospodarza", "model dla tej pary vs. liga", vbars(lab8, [
+        { name: "Model", color: PAL[0], values: hModel },
+        { name: "Liga", color: PAL[4], values: eH.map(function (c) { return nb ? c / nb : null; }) }], { pct: true })) +
+      card("Rozkład goli gościa", "model dla tej pary vs. liga", vbars(lab8, [
+        { name: "Model", color: PAL[0], values: aModel },
+        { name: "Liga", color: PAL[4], values: eA.map(function (c) { return nb ? c / nb : null; }) }], { pct: true })) +
+      card("Over / under i BTTS", "prawdopodobieństwo: model vs. liga", vbars(["Over 1,5", "Over 2,5", "Over 3,5", "BTTS"], [
+        { name: "Model", color: PAL[0], values: overM.concat([btts]) },
+        { name: "Liga", color: PAL[4], values: overE.concat([frac(base, function (r) { return r.ft_home > 0 && r.ft_away > 0; })]) }], { pct: true })) +
+      card("Macierz wyników (model)", "prawdopodobieństwo wyniku, 0–5+", '<div style="display:flex;justify-content:center">' +
+        heat(["0", "1", "2", "3", "4", "5+"], ["0", "1", "2", "3", "4", "5+"], hm6) + "</div>");
   }
 
   // ---------- backtest (bet_ledger) ----------
@@ -1126,10 +1178,11 @@ LIMIT 20;</textarea>
       q("agg_ht", "ht_res.asc,ft_res.asc"),
       q("agg_time", "wd.asc,hour.asc"),
       q("agg_calib", "bucket.asc"),
-      q("agg_team", "country.asc,league.asc,team.asc")
+      q("agg_team", "country.asc,league.asc,team.asc"),
+      q("agg_team_season", "country.asc,league.asc,season.asc,team.asc")
     ]).then(function (res) {
       if (seq !== loadSeq) return;
-      AGG = { month: res[0], ls: res[1], score: res[2], ht: res[3], time: res[4], calib: res[5], team: res[6] };
+      AGG = { month: res[0], ls: res[1], score: res[2], ht: res[3], time: res[4], calib: res[5], team: res[6], ts: res[7] };
       render();
       var total = AGG.month.reduce(function (s, m) { return s + m.n; }, 0);
       setStatus("ok", "agregaty · " + fmtN(total) + " meczów z wszystkich krajów");
@@ -1268,21 +1321,144 @@ LIMIT 20;</textarea>
     $("form").innerHTML = ""; $("poissonOut").innerHTML = "";
   }
 
+  // ---------- motywy (8) i układy (3) ----------
+  var THEMES = [
+    { id: "night", name: "Nocny fiolet", bg: "#07080d", accent: "#7c5cff", accent2: "#21d4fd", good: "#35e0a1", bad: "#ff5d7a", warn: "#ffc857", pal: ["#21d4fd", "#7c5cff", "#35e0a1", "#ffc857", "#ff5d7a", "#ff8ad8"] },
+    { id: "ocean", name: "Ocean", bg: "#05111a", accent: "#1e90ff", accent2: "#4fd1c5", good: "#4fd1c5", bad: "#ff6b6b", warn: "#ffd166", pal: ["#4fd1c5", "#1e90ff", "#a78bfa", "#ffd166", "#ff6b6b", "#7dd3fc"] },
+    { id: "forest", name: "Las", bg: "#06100b", accent: "#2fbf71", accent2: "#b5e853", good: "#2fbf71", bad: "#ff6b6b", warn: "#f5c542", pal: ["#b5e853", "#2fbf71", "#26a69a", "#f5c542", "#ff6b6b", "#9ccc65"] },
+    { id: "sunset", name: "Zachód", bg: "#120806", accent: "#ff7a45", accent2: "#ffd166", good: "#7bd389", bad: "#ff4d6d", warn: "#ffd166", pal: ["#ffd166", "#ff7a45", "#ff4d6d", "#f72585", "#7bd389", "#ffb4a2"] },
+    { id: "neon", name: "Neon", bg: "#05030d", accent: "#ff2ea6", accent2: "#00f0ff", good: "#39ff14", bad: "#ff3860", warn: "#fff01f", pal: ["#00f0ff", "#ff2ea6", "#39ff14", "#fff01f", "#ff3860", "#b388ff"] },
+    { id: "mono", name: "Monochrom", bg: "#0b0b0c", accent: "#d0d0d5", accent2: "#8a8a92", good: "#e5e5ea", bad: "#9a9aa3", warn: "#b8b8c0", pal: ["#f2f2f5", "#c9c9d1", "#a3a3ad", "#7d7d87", "#5a5a63", "#ffffff"] },
+    { id: "claret", name: "Bordo", bg: "#12070b", accent: "#c2185b", accent2: "#f48fb1", good: "#81c784", bad: "#ff5252", warn: "#ffb74d", pal: ["#f48fb1", "#c2185b", "#e57373", "#ffb74d", "#81c784", "#ba68c8"] },
+    { id: "desert", name: "Pustynia", bg: "#120e08", accent: "#e0a040", accent2: "#f2d07b", good: "#8bc34a", bad: "#e57373", warn: "#f2d07b", pal: ["#f2d07b", "#e0a040", "#c8763a", "#8bc34a", "#e57373", "#d4b38a"] }
+  ];
+  var LAYOUTS = [["standard", "Standardowy"], ["zwarty", "Zwarty"], ["szeroki", "Szeroki"]];
+  function hexA(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function applyTheme(id) {
+    var t = THEMES.filter(function (x) { return x.id === id; })[0] || THEMES[0];
+    var st = document.documentElement.style;
+    st.setProperty("--bg", t.bg); st.setProperty("--accent", t.accent); st.setProperty("--accent-2", t.accent2);
+    st.setProperty("--good", t.good); st.setProperty("--bad", t.bad); st.setProperty("--warn", t.warn);
+    PAL.splice(0, PAL.length);
+    t.pal.forEach(function (c) { PAL.push(c); });
+    THEME_ID = t.id;
+    try { localStorage.setItem("dawid.theme", t.id); } catch (e) { /* tryb prywatny: bez zapisu */ }
+  }
+  function applyLayout(id) {
+    if (!LAYOUTS.some(function (l) { return l[0] === id; })) id = "standard";
+    document.body.setAttribute("data-layout", id);
+    try { localStorage.setItem("dawid.layout", id); } catch (e) { /* bez zapisu */ }
+  }
+  var THEME_ID = "night";
+  function initThemes() {
+    $("fTheme").innerHTML = THEMES.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + "</option>"; }).join("");
+    $("fLayout").innerHTML = LAYOUTS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + "</option>"; }).join("");
+    var savedT = null, savedL = null;
+    try { savedT = localStorage.getItem("dawid.theme"); savedL = localStorage.getItem("dawid.layout"); } catch (e) { /* brak dostępu */ }
+    applyTheme(savedT || "night");
+    applyLayout(savedL || "standard");
+    $("fTheme").value = THEME_ID;
+    $("fLayout").value = document.body.getAttribute("data-layout");
+    $("fTheme").addEventListener("change", function () {
+      applyTheme(this.value);
+      if (S.rows.length || AGG) render();
+    });
+    $("fLayout").addEventListener("change", function () { applyLayout(this.value); });
+  }
+
+  // ---------- tabela końcowa sezonu ----------
+  function standingSort(a, b) {
+    return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, "pl");
+  }
+  function finalizeTeam(t) { t.pts = t.w * 3 + t.d; t.gd = t.gf - t.ga; t.ppg = t.p ? t.pts / t.p : 0; return t; }
+  function keyLabel(k) {
+    var p = k.split("|");
+    return S.mode === "all" ? p[0] + " · " + p[1] : p[1];
+  }
+  function seasonKeyList() {
+    var keys = {};
+    if (S.mode === "all") {
+      if (AGG && AGG.ts) AGG.ts.forEach(function (t) { keys[t.country + "|" + t.league] = true; });
+    } else {
+      S.rows.forEach(function (r) { keys[S.country + "|" + r.league] = true; });
+    }
+    return Object.keys(keys).sort(function (a, b) { return a.localeCompare(b, "pl"); });
+  }
+  function refreshSeasonSelect() {
+    var sel = $("sLeague"), keys = seasonKeyList(), prev = sel.value;
+    sel.innerHTML = keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(keyLabel(k)) + "</option>"; }).join("");
+    var preferred = S.mode === "country" && S.league ? S.country + "|" + S.league : "";
+    if (keys.indexOf(prev) >= 0) sel.value = prev;
+    else if (keys.indexOf(preferred) >= 0) sel.value = preferred;
+    else if (keys.length) sel.value = keys[0];
+  }
+  function seasonRowsFor(key) {
+    var p = key.split("|"), c = p[0], l = p[1];
+    if (S.mode === "all") {
+      return (AGG.ts || []).filter(function (t) { return t.country === c && t.league === l; }).map(finalizeTeam);
+    }
+    var bySeason = groupRows(S.rows.filter(function (r) { return r.league === l; }), function (r) { return seasonOf(r.date); });
+    var out = [];
+    Object.keys(bySeason).forEach(function (s) {
+      teamStats(bySeason[s]).forEach(function (t) { t.season = s; out.push(t); });
+    });
+    return out;
+  }
+  function renderSeason() {
+    var key = $("sLeague").value;
+    if (!key) {
+      $("seasonTable").innerHTML = '<div class="empty">Brak lig w danych.</div>';
+      $("champs").innerHTML = "";
+      return;
+    }
+    if (S.mode === "all" && !AGG) { $("seasonTable").innerHTML = '<div class="empty">Ładowanie…</div>'; return; }
+    var rows = seasonRowsFor(key);
+    var bySeason = groupRows(rows, function (r) { return r.season; });
+    var seasons = Object.keys(bySeason).sort().reverse();
+    var ss = $("sSeason"), prev = ss.value;
+    ss.innerHTML = seasons.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
+    ss.value = seasons.indexOf(prev) >= 0 ? prev : (seasons[0] || "");
+    var season = ss.value;
+    var st = (bySeason[season] || []).slice().sort(standingSort);
+    st.forEach(function (t, i) { t.pos = i + 1; });
+    mountTable($("seasonTable"), ["Poz.", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt", "Pkt/mecz", "Dom W%", "Wyj W%", "BTTS%"], st,
+      function (t) {
+        return '<tr class="' + (t.pos <= 4 ? "top4" : "") + '">' + td(t.pos, true) + td(esc(t.team), false) + td(t.p, true) +
+          td(t.w, true) + td(t.d, true) + td(t.l, true) + td(t.gf + ":" + t.ga, true) + td((t.gd > 0 ? "+" : "") + t.gd, true) +
+          td("<b>" + t.pts + "</b>", true) + td(num(t.ppg, 2), true) + td(pct(t.hp ? t.hw / t.hp : null), true) +
+          td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
+      }, 2);
+    var champs = seasons.map(function (s) {
+      var list = bySeason[s].slice().sort(standingSort);
+      var matches = list.reduce(function (a, t) { return a + t.p; }, 0) / 2;
+      return { season: s, c: list[0], r: list[1], teams: list.length, matches: matches };
+    });
+    mountTable($("champs"), ["Sezon", "Mistrz", "Pkt", "Wicemistrz", "Pkt", "Drużyn", "Mecze"], champs,
+      function (x) {
+        return "<tr>" + td(esc(x.season), false) + td("<b>" + esc(x.c.team) + "</b>", false) + td(x.c.pts, true) +
+          td(x.r ? esc(x.r.team) : "—", false) + td(x.r ? x.r.pts : "—", true) + td(x.teams, true) + td(fmtN(x.matches), true) + "</tr>";
+      }, 2);
+  }
+
   // ---------- render ----------
   function render() {
     if (S.mode === "all") {
       renderAgg();
-      animateIn(document.querySelector("main"));
-      return;
+    } else {
+      var base = baseRows(), rows = rowsFiltered();
+      renderKpis(rows);
+      renderCharts(rows);
+      renderAnalyses(rows);
+      renderRecent(rows);
+      renderForm(base);
+      renderTable(base);
+      renderPoisson(base);
     }
-    var base = baseRows(), rows = rowsFiltered();
-    renderKpis(rows);
-    renderCharts(rows);
-    renderAnalyses(rows);
-    renderRecent(rows);
-    renderForm(base);
-    renderTable(base);
-    renderPoisson(base);
+    refreshSeasonSelect();
+    renderSeason();
     animateIn(document.querySelector("main"));
   }
 
@@ -1355,12 +1531,15 @@ LIMIT 20;</textarea>
     $("pHome").addEventListener("change", function () { renderPoisson(baseRows()); });
     $("pAway").addEventListener("change", function () { renderPoisson(baseRows()); });
     $("fReset").addEventListener("click", resetFilters);
+    $("sLeague").addEventListener("change", renderSeason);
+    $("sSeason").addEventListener("change", renderSeason);
     document.querySelectorAll("#tableModes button").forEach(function (b) {
       b.addEventListener("click", function () { S.tableMode = b.dataset.mode; renderTable(baseRows()); });
     });
   }
 
   function boot() {
+    initThemes();
     bindEvents();
     initSql();
     initAnimations();

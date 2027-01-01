@@ -123,11 +123,39 @@ from x
 group by 1, 2, 3
 with data;
 
+
+-- Drużyna x liga x sezon (tabele końcowe sezonu)
+create materialized view public.agg_team_season as
+with x as (
+  select country, league, public.season_of(date) as season, home as team, true as is_home, ft_home as f, ft_away as a
+  from public.matches
+  where ft_home is not null and ft_away is not null
+  union all
+  select country, league, public.season_of(date), away, false, ft_away, ft_home
+  from public.matches
+  where ft_home is not null and ft_away is not null
+)
+select country, league, season, team,
+  count(*)::int as p,
+  count(*) filter (where f > a)::int as w,
+  count(*) filter (where f = a)::int as d,
+  count(*) filter (where f < a)::int as l,
+  sum(f)::int as gf,
+  sum(a)::int as ga,
+  count(*) filter (where is_home)::int as hp,
+  count(*) filter (where is_home and f > a)::int as hw,
+  count(*) filter (where not is_home)::int as ap,
+  count(*) filter (where not is_home and f > a)::int as aw,
+  count(*) filter (where f > 0 and a > 0)::int as btts
+from x
+group by 1, 2, 3, 4
+with data;
+
 -- Uprawnienia: tylko odczyt agregatów dla kluczy publishable/authenticated.
 do $$
 declare v text;
 begin
-  foreach v in array array['agg_month', 'agg_league_season', 'agg_score', 'agg_ht', 'agg_time', 'agg_calib', 'agg_team'] loop
+  foreach v in array array['agg_month', 'agg_league_season', 'agg_score', 'agg_ht', 'agg_time', 'agg_calib', 'agg_team', 'agg_team_season'] loop
     execute format('grant select on public.%I to anon, authenticated', v);
   end loop;
 end $$;
@@ -143,6 +171,7 @@ begin
   refresh materialized view public.agg_time;
   refresh materialized view public.agg_calib;
   refresh materialized view public.agg_team;
+  refresh materialized view public.agg_team_season;
 end $$;
 
 revoke execute on function public.refresh_analysis() from public, anon, authenticated;
