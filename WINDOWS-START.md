@@ -196,22 +196,48 @@ acl>         private
 
 ## Ściągnij projekt na swój komputer
 
-Jeśli pracujesz tylko w podglądzie Areny, potrzebujesz plików lokalnie w `C:\Users\Adria\BUKI`:
+Pliki, które widzisz w podglądzie Areny, **nie są automatycznie na Twoim dysku**. Jeśli `dir run.cmd` nic nie znajduje, pobierz projekt — repo jest **publiczne**.
+
+### Opcja A: jedna komenda (PowerShell)
+
+Wklej cały blok naraz:
 
 ```powershell
-# jeśli masz Gita:
-git clone <adres-repo> C:\Users\Adria\BUKI
-
-# albo pobierz ZIP z GitHuba: Code -> Download ZIP -> rozpakuj
+cd C:\Users\Adria\BUKI
+Invoke-WebRequest -UseBasicParsing -Uri https://github.com/adistgai/001/archive/refs/heads/arena/932ae369-001.zip -OutFile repo.zip
+Expand-Archive repo.zip -DestinationPath . -Force
+cd 001-arena-932ae369-001
+dir run.cmd
 ```
 
-Struktura po rozpakowaniu:
+Ostatnia linia musi pokazać plik `run.cmd`. Jeśli tak — jesteś w dobrym katalogu.
+
+### Opcja B: przez przeglądarkę (bez terminala)
+
+1. Wejdź na **https://github.com/adistgai/001/archive/refs/heads/arena/932ae369-001.zip**
+2. Zapisz plik
+3. Kliknij prawym → **Wyodrębnij wszystko** → do `C:\Users\Adria\BUKI`
+4. Wejdź do powstałego folderu `001-arena-932ae369-001`
+5. W pasku adresu Eksploratora wpisz `powershell` i naciśnij Enter — otworzy się PowerShell **w tym folderze**
+
+### Opcja C: masz Gita?
+
+```powershell
+cd C:\Users\Adria
+git clone -b arena/932ae369-001 https://github.com/adistgai/001.git BUKI-projekt
+cd BUKI-projekt
 ```
-C:\Users\Adria\BUKI\
-├── .env.example
-├── README.md
+
+### Struktura po pobraniu
+
+```
+001-arena-932ae369-001\
+├── run.cmd              ← skrót do uruchamiania
+├── .env.example         ← wzór konfiguracji
+├── WINDOWS-START.md     ← ta instrukcja
 ├── PROJEKT-MECZE-1GB.md
-├── WINDOWS-START.md
 └── scripts\
     └── pack-and-upload.py
 ```
+
+> Folder musi powstać **raz** — potem wszystkie komendy uruchamiasz już z jego wnętrza. Jeśli zamkniesz PowerShell, wróć przez `cd C:\Users\Adria\BUKI\001-arena-932ae369-001`.
