@@ -74,7 +74,7 @@
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
-    <span>Loader: kod gotowy (dry-run)</span>
+    <span>Loader: 122 kraje załadowane · 96 zapisanych do normalized/v1</span>
     <span>Analizy wstępne: Cypr (próbka)</span>
     <span>Model: etap 4</span>
   </div>
@@ -153,16 +153,17 @@ oraz kursy <code>odds_*</code>, <code>be_odds_*</code> i per bukmacher (<code>be
 </table></div>
 
 <h2 id="dane-qc">Dane i QC — próbka: Cypr</h2>
-<p class="muted">Sonda v1 dla PL/EN/USA jest zweryfikowana w Actions. Pełne QC (sonda v2 <code>--full-scan</code> i loader
-dry-run) czeka na przebiegi dla PL/EN/USA/CY. Szczegółową kontrolę z próbki Cypr pokazuję tylko po rozwinięciu —
-do interpretacji analiz wystarczy wynik FT jako autorytatywny oraz flaga kompletności strzelców.</p>
+<p class="muted">Sonda v2 w pełnym skanie oraz loader dla wszystkich 122 krajów są wykonane — raporty leżą w branchach
+<code>reports/...</code>. Szczegółową kontrolę z próbki Cypr pokazuję tylko po rozwinięciu; do interpretacji analiz
+wystarczy wynik FT jako autorytatywny oraz flaga kompletności strzelców. Pełne liczby per kraj:
+<a href="#analizy-pelne">Analizy pełne</a>.</p>
 <details>
 <summary>Pokaż szczegóły kontroli jakości (próbka Cypr — na co dzień niepotrzebne)</summary>
 <div class="tablewrap"><table>
   <tr><th>Kontrola</th><th>Wynik dla <code>cyprus.json</code></th></tr>
   <tr><td>Plik</td><td><code>generated_at=2026-12-30T19:11:23Z</code>, <code>demo=False</code>, <code>count=4410</code> zgodny z liczbą meczów; Cyprus League, 2007-09-01–2026-12-21</td></tr>
   <tr><td>Strzelcy <code>goals[]</code></td><td>3014 meczów z niepustą listą · 8315 wpisów (gospodarze 4255, goście 4060)</td></tr>
-  <tr><td>Kompletność vs FT</td><td>zgodna 2479 · częściowa 535 · rozegrane bez listy 1352 · nierozegrane 44 — szczegóły na wykresach poniżej</td></tr>
+  <tr><td>Kompletność vs FT</td><td>wg sondy v2: zgodna 2479 · częściowa 535 · bez listy 1352 · nierozegrane 44; wg loadera (0:0 z pustą listą = exact): 2809 · 535 · 1022 · 44 — szczegóły na wykresach poniżej</td></tr>
   <tr><td>Minuty i flagi</td><td>minuta zawsze string; 714 wpisów z czasem doliczonym (8,6%). <code>penalty</code> i <code>own_goal</code> zawsze <code>false</code> (0/8315) — dla CY nie traktujemy ich jako prawdziwych</td></tr>
   <tr><td>Kursy per bukmacher</td><td>6293 wpisy w <code>be_odds_by_book</code> u 4 bukmacherów — szczegóły poniżej; semantykę <code>odds_/be_/op_</code> rozstrzyga sonda v2 w pełnym skanie</td></tr>
 </table></div>
@@ -184,7 +185,9 @@ dry-run w GitHub Actions. Przy każdym wykresie podajemy mianownik, liczebność
   <div class="bar-row"><span class="bar-label">Krótsza niż FT (częściowa)</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:12.1%"></span></span><span class="bar-val">535 · 12,1%</span></div>
   <div class="bar-row"><span class="bar-label">Rozegrany mecz bez listy goli</span><span class="bar-track"><span class="bar-fill" style="display:block;width:30.7%"></span></span><span class="bar-val">1352 · 30,7%</span></div>
   <div class="bar-row"><span class="bar-label">Nierozegrany (brak FT)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:1.0%"></span></span><span class="bar-val">44 · 1,0%</span></div>
-  <p class="muted" style="margin-bottom:2px">Wynik FT zostaje autorytatywny; lista strzelców wymaga flagi kompletności.</p>
+  <p class="muted" style="margin-bottom:2px">Wynik FT zostaje autorytatywny; lista strzelców wymaga flagi kompletności.
+  Definicja: sonda v2 liczy tu puste listy przy 0:0 jako missing; loader traktuje je jako exact (Cypr: różnica 330 meczów) —
+  w dalszych tabelach używamy definicji loadera.</p>
 </div>
 
 <div class="bars">
@@ -244,18 +247,34 @@ dry-run w GitHub Actions. Przy każdym wykresie podajemy mianownik, liczebność
   <p class="muted" style="margin-bottom:2px">Uwaga: <code>penalty=true</code> i <code>own_goal=true</code> nie występują na Cyprze (0/8315) — tych flag nie traktujemy jako prawdziwych dla CY.</p>
 </div>
 
-<h2 id="analizy-pelne">Analizy pełne per kraj</h2>
-<p class="muted"><span class="next">Po runach Actions.</span> Tylko statusy i liczby meczów zweryfikowane sondą v1 —
-żadnych rozkładów per kraj, dopóki sonda v2 w pełnym skanie i loader dry-run nie przeanalizują całych plików
-PL/EN/USA/CY. Po akceptacji raportów dodamy tu te same poziome wykresy co wyżej, osobno dla każdego kraju:
-wyniki FT/HT, suma i różnica goli, BTTS, over/under, macierz HT→FT, strzelcy oraz kursy z devig.</p>
+<h2 id="analizy-pelne">Analizy pełne per kraj i QC loadera</h2>
+<p class="muted">Sonda v2 <code>--full-scan</code> (PL/EN/USA/CY) oraz loader dla <b>wszystkich 122 krajów</b> są wykonane.
+Raporty: branche <code>reports/inventory-53173217009</code>, <code>reports/loader-53173219822</code> (dry-run) i
+<code>reports/loader-53173480865</code> (zapis). Kompletność strzelców poniżej wg definicji loadera
+(puste <code>goals[]</code> przy 0:0 liczy się jako <code>exact</code>).</p>
 <div class="tablewrap"><table>
-  <tr><th>Kraj</th><th>Mecze (sonda v1)</th><th>Sonda v1</th><th>Pełne rozkłady</th></tr>
-  <tr><td>Polska</td><td>23 517</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
-  <tr><td>Anglia</td><td>70 308</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
-  <tr><td>USA</td><td>14 248</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
-  <tr><td>Cypr</td><td>4410</td><td><span class="done">próbka policzona powyżej</span></td><td><span class="next">potwierdzenie sondą v2 w pełnym skanie</span></td></tr>
+  <tr><th>Kraj</th><th>Rekordy</th><th>Loader: przyjęte / odrzucone</th><th>Ligi</th><th>Strzelcy wg loadera (exact · partial · missing · unplayed)</th></tr>
+  <tr><td>Polska</td><td>23 517</td><td>23 517 / 0</td><td>7</td><td>17145 · 3409 · 2078 · 885</td></tr>
+  <tr><td>Anglia</td><td>70 308</td><td>70 308 / 0</td><td>11</td><td>51720 · 7365 · 7921 · 3302</td></tr>
+  <tr><td>USA</td><td>14 248</td><td>14 248 / 0</td><td>4</td><td>10248 · 2093 · 1034 · 873</td></tr>
+  <tr><td>Cypr</td><td>4410</td><td>4410 / 0</td><td>1</td><td>2809 · 535 · 1022 · 44</td></tr>
 </table></div>
+<ul>
+  <li><b>Wszystkie kraje:</b> 915 549 rekordów załadowanych; przyjęto 911 224, odrzucono 4325 — wyłącznie
+  <code>duplicate_match_id</code> w 26 krajach (najwięcej Finlandia 1862, Hiszpania 1354, Włochy 412).
+  Bez odrzuceń: 96 krajów, w tym PL/EN/USA/CY. Błędów ładowania plików: brak.</li>
+  <li><b>Zapis <code>normalized/v1</code> wykonany</b> dla 96 czystych krajów; 26 krajów z duplikatami pominięto
+  (<code>write_skipped_reason=rejected_records_present</code>). Źródła w <code>mecze/</code> bez zmian.</li>
+  <li><b>Kursy (sonda v2):</b> <code>odds_*</code> = <code>be_odds_*</code> zawsze, gdy da się porównać (PL/EN/USA/CY: 100%).
+  <code>be_odds_*</code> równe maksimum z <code>be_odds_by_book</code> tylko częściowo (PL 82%, EN 81%, USA 67%, CY 78%) —
+  najlepszy kurs z listy bukmacherów często różni się od <code>be_odds_*</code>. <code>op_*</code> w tych czterech krajach
+  w całości puste (<code>null</code>, <code>op_odds_books=0</code>).</li>
+  <li><b>Strzelcy:</b> <code>penalty=true</code> i <code>own_goal=true</code> nie występują (0 we wszystkich czterech krajach).
+  Wpisy <code>goals[]</code> / różni zawodnicy: PL 54 629/6226 · EN 154 272/12189 · USA 34 279/4345 · CY 8315/1499.
+  Minuty z doliczonym czasem: PL 3471 · EN 11 529 · USA 3096 · CY 714. Duplikatów <code>source_match_id</code> w PL/EN/USA/CY: brak.</li>
+</ul>
+<p class="muted">Rozkłady wynikowe per kraj (1X2, HT→FT, BTTS, over/under, devig) liczymy teraz z warstwy
+<code>normalized/v1</code> — to następny krok, bez zgadywania liczb.</p>
 
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
@@ -339,15 +358,13 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 
 <h2>Następne kroki</h2>
 <ol>
-  <li><b>Sonda v2 w Actions</b> — pełny skan PL/EN/USA/Cypr (strzelcy, kursy, duplikaty, ligi):</li>
-</ol>
-<pre>gh workflow run inventory.yml --ref main -R adistgai/001 -f mode=probe -f probe_keys="mecze/poland.json,mecze/england.json,mecze/usa.json,mecze/cyprus.json" -f full_scan=true</pre>
-<ol start="2">
-  <li><b>Loader dry-run</b> — raport QC bez zapisu do bucketa:</li>
-</ol>
-<pre>gh workflow run loader.yml --ref main -R adistgai/001 -f countries="poland,england,usa,cyprus"</pre>
-<ol start="3">
-  <li>Po akceptacji raportów: zapis <code>normalized/v1/</code>, analizy rozkładów poziomów, potem model i dashboard na tej stronie.</li>
+  <li><span class="done">Wykonane:</span> sonda v2 <code>--full-scan</code> PL/EN/USA/CY oraz loader dla wszystkich 122 krajów —
+  raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla 96 krajów bez odrzuceń.</li>
+  <li><b>Rozkłady z <code>normalized/v1/</code>:</b> per kraj × liga × etap/sezon (1X2, HT→FT, BTTS, over/under, gole, devig)
+  jako poziome wykresy na tej stronie.</li>
+  <li><b>26 krajów z duplikatami</b> (<code>duplicate_match_id</code>): decyzja, czy deduplikować w loaderze identyczne rekordy,
+  czy zostawić te kraje pominięte do czasu czyszczenia źródła.</li>
+  <li>Potem model Poisson/Dixon-Coles z walk-forward i backtestem (etap 4) oraz automatyczny dashboard z raportów.</li>
 </ol>
 
 <h2 id="linki">Linki</h2>
