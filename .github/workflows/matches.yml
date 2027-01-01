@@ -1,0 +1,86 @@
+name: Recent matches snapshot
+
+# Ręczny snapshot ostatnich meczów per kraj z normalized/v1 (tylko odczyt):
+# plik reports/recent-matches.json publikowany do brancha reports/matches-<run_id>,
+# który strona osadza jako tabelę wyników wg krajów. Pełne archiwum zostaje w Tigris.
+# Sekrety jak w test-tigris.yml: Settings -> Secrets and variables -> Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_country:
+        description: "Ile ostatnich rozegranych meczów brać per kraj"
+        required: false
+        type: string
+        default: "10"
+      include_duplicates:
+        description: "Licz też rekordy duplicate=true (domyślnie pomijane)"
+        required: false
+        type: boolean
+        default: false
+      publish_snapshot:
+        description: "Opublikuj snapshot do brancha reports/matches-<run_id> (tylko wiersze wynikowe, bez sekretów)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+
+jobs:
+  matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: python -m src.tigris_client --config-check --no-dotenv
+
+      - name: Recent matches snapshot (all countries)
+        run: |
+          ARGS=(--all-countries --per-country "${{ inputs.per_country }}")
+          if [ "${{ inputs.include_duplicates }}" = "true" ]; then
+            ARGS+=(--include-duplicates)
+          fi
+          if [ "${{ inputs.publish_snapshot }}" = "true" ]; then
+            ARGS+=(--json --report-out reports/recent-matches.json)
+          fi
+          python -m src.recent_matches "${ARGS[@]}" --no-dotenv
+
+      - name: Publish snapshot to a reports branch
+        if: ${{ always() && inputs.publish_snapshot }}
+        run: |
+          if [ ! -s reports/recent-matches.json ]; then
+            echo "Brak pliku snapshotu — nic do publikacji."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "reports/matches-${{ github.run_id }}"
+          git add reports/recent-matches.json
+          git commit -m "Snapshot ostatnich meczow (run ${{ github.run_id }})"
+          git push origin "HEAD:reports/matches-${{ github.run_id }}"
