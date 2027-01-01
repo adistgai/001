@@ -49,6 +49,12 @@ def test_universal_rules_for_other_countries():
     assert level_for_league("scotland", "Premiership") == 1
     assert level_for_league("japan", "J-League") == 1
     assert level_for_league("south-korea", "K League 1") == 1
+    assert level_for_league("spain", "LaLiga") == 1
+    assert level_for_league("spain", "LaLiga2") == 2
+    assert level_for_league("france", "Ligue 2") == 2
+    assert level_for_league("mexico", "Liga MX") == 1
+    assert level_for_league("netherlands", "Eerste Divisie") == 2
+    assert level_for_league("netherlands", "Eredivisie") == 1
     assert level_for_league("somewhere", "Premier League") == 1
     assert level_for_league("somewhere", "Championship") == 2
 
