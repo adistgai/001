@@ -71,7 +71,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V012</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V013</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -434,7 +434,7 @@ niekompletne względem wyniku FT (w Cyprze: 2479 meczów kompletnych, 535 częś
 a flagi <code>penalty/own_goal</code> są tam zawsze <code>false</code>. Dlatego loader oznacza każdy rekord flagą
 kompletności strzelców, a wynikiem autorytatywnym zostaje FT.</p>
 
-<h2 id="model">Model i backtest — pilotaż Premier League</h2>
+<h2 id="model">Model i backtest — ligi wybierane z listy</h2>
 <p><span class="done">Etap 4 — pilot wykonany.</span> Poisson/Dixon-Coles (<code>src/model.py</code> v1) dla jednej ligi,
 run <code>53178836719</code> (raport <code>reports/model-53178836719</code>). Dane: 7393 rozegrane mecze ligowe
 (2007-08-11…2026-12-29); test walk-forward <code>n=6393</code> (2010-02-07…2026-12-29), wszystkie z kursami
@@ -457,9 +457,31 @@ spoza treningu (beniaminek = parametry neutralne).</p>
   zysk −512,56u, <b>ROI −13,04%</b>. Moment zapisu kursów <code>be_odds</code> w rekordzie nie jest znany, więc to symulacja na kursach
   z archiwum, nie dowód EV przedmeczowego; CLV niedostępny (brak osobnych kursów zamknięcia). Wniosek pilotażu: prosty Poisson
   bije baseline częstości, ale przegrywa z rynkiem — żadnej przewagi nie ogłaszamy.</li>
-  <li><b>Ograniczenia v1:</b> brak wag czasowych (decay), jedno okno rosnące 2007–2026, jedna liga. Rozbicie per rok w raporcie:
+  <li><b>Ograniczenia v1:</b> brak wag czasowych (decay), jedno okno rosnące 2007–2026. Rozbicie per rok (PL) w raporcie:
   model lepszy od baseline’u w każdym roku poza 2026, gorszy od rynku w każdym roku.</li>
 </ul>
+<h3>Wybór lig z listy — schemat działania</h3>
+<p>Ligi wybierasz z listy, a system robi każdą automatycznie tym samym protokołem:</p>
+<ol>
+  <li><b>Katalog lig</b> z danych: <code>python -m src.model --list-leagues</code> (opcjonalnie <code>--country england</code>) wypisuje ligę,
+  liczbę meczów, pokrycie kursów, zakres dat, poziom z buildera i gotową specyfikację <code>kraj:Liga</code> do skopiowania.</li>
+  <li><b>Wybór:</b> jedna liga (<code>--country</code> + <code>--league</code>) albo lista naraz — powtarzalne <code>--league-spec "kraj:Liga"</code>.
+  Batch pobiera plik kraju raz, błąd jednej ligi nie zatrzymuje pozostałych, a raport zaczyna się od zbiorczego podsumowania.</li>
+  <li><b>W Actions:</b> workflow <i>Model pilot</i> ma listę rozwijaną <code>preset</code> (m.in. <code>premier_league</code>, <code>ekstraklasa</code>,
+  <code>top5_europe</code>); <code>preset=custom</code> używa własnej listy specyfikacji z pola <code>leagues</code>. Wybrane ligi lecą w jednym runie.</li>
+</ol>
+<p>Dowód działania schematu — preset <code>top5_europe</code>, run <code>53179505957</code> (raport <code>reports/model-53179505957</code>, wszystkie ligi OK):</p>
+<div class="tablewrap"><table>
+  <tr><th>Liga (specyfikacja)</th><th>test n</th><th>Model LL ↓</th><th>Baseline LL ↓</th><th>Rynek LL ↓</th><th>Zakłady hipot.</th><th>ROI hipot.</th></tr>
+  <tr><td>england:Premier League</td><td>6393</td><td>1,0120</td><td>1,0674</td><td>0,9641</td><td>3932</td><td>−13,04%</td></tr>
+  <tr><td>germany:Bundesliga</td><td>4940</td><td>1,0135</td><td>1,0671</td><td>0,9817</td><td>2847</td><td>−4,89%</td></tr>
+  <tr><td>spain:LaLiga</td><td>6392</td><td>0,9804</td><td>1,0603</td><td>0,9528</td><td>3633</td><td>−9,94%</td></tr>
+  <tr><td>italy:Serie A</td><td>6378</td><td>1,0027</td><td>1,0761</td><td>0,9610</td><td>3860</td><td>−13,77%</td></tr>
+  <tr><td>france:Ligue 1</td><td>6036</td><td>1,0368</td><td>1,0729</td><td>0,9935</td><td>3588</td><td>−9,98%</td></tr>
+  <tr><td><b>Razem</b></td><td><b>30139</b></td><td>—</td><td>—</td><td>—</td><td><b>17860</b></td><td><b>−10,65%</b></td></tr>
+</table></div>
+<p class="muted">Wzorzec ten sam co w pilotażu PL: model lepszy od baseline’u częstości w każdej z pięciu lig, gorszy od rynku po devig
+w każdej; hipotetyczne ROI (flat 1u, edge ≥ 0,05; łącznie −1902,37u) ujemne wszędzie — z tym samym caveatem o nieznanym momencie kursów <code>be_odds</code>.</p>
 
 <h2 id="automatyzacja">Automatyzacja</h2>
 <div class="tablewrap"><table>
@@ -477,7 +499,7 @@ spoza treningu (beniaminek = parametry neutralne).</p>
       <td>Rozkłady z <code>normalized/v1/</code> per kraj i liga (raport do brancha <code>reports/analyses-…</code>)</td>
       <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
   <tr><td><a href="https://github.com/adistgai/001/actions/workflows/model.yml">Model pilot Poisson/Dixon-Coles</a></td>
-      <td>Pilot walk-forward jednej ligi z <code>normalized/v1/</code> (raport do brancha <code>reports/model-…</code>)</td>
+      <td>Pilot walk-forward lig wybranych z listy (preset/custom) z <code>normalized/v1/</code> (raport do brancha <code>reports/model-…</code>)</td>
       <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
 </table></div>
 <p class="muted">Docelowy łańcuch: sonda → loader dry-run → potwierdzony zapis → analizy → model/backtest → raporty na tej stronie.</p>
@@ -513,9 +535,10 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
   <li><b>Duplikaty:</b> zachowane i oznaczone w <code>normalized/v1/</code> (<code>duplicate</code>, <code>duplicate_index</code>,
   <code>duplicate_group_size</code>). Otwarta decyzja na przyszłość: przy analizach per liga deduplikować do jednego rekordu
   z kanoniczną ligą, czy liczyć wszystkie kopie z flagą grupy.</li>
-  <li><span class="done">Wykonane:</span> pilotaż modelu Poisson/Dixon-Coles (etap 4) dla Premier League z walk-forward — wynik
-  uczciwie raportowany w sekcji „Model i backtest” (bez przewagi nad rynkiem). Dalej: decyzja o rozszerzeniu pilotażu
-  (kolejne ligi, decay czasowy, kursy z znanym momentem zapisu dla prawdziwego EV/CLV) oraz automatyczny dashboard z raportów.</li>
+  <li><span class="done">Wykonane:</span> pilotaż modelu Poisson/Dixon-Coles (etap 4) z walk-forward — najpierw Premier League,
+  potem ligi automatycznie z listy (katalog lig + presety/batch; run <code>top5_europe</code> 53179505957). Wynik uczciwie raportowany
+  w sekcji „Model i backtest” (bez przewagi nad rynkiem). Dalej: decay czasowy, kursy z znanym momentem zapisu dla prawdziwego
+  EV/CLV oraz automatyczny dashboard z raportów.</li>
 </ol>
 
 <h2 id="linki">Linki</h2>
@@ -533,7 +556,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V012 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V013 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera danych meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>. Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
 </footer>
