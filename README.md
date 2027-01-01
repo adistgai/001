@@ -1,1 +1,71 @@
-# 001
+# DAWID — nowy system archiwum i analizy meczów
+
+Czyste repozytorium startowe: **kod w gitcie, dane JSON wyłącznie w Tigris Storage**.
+
+## Struktura
+
+```text
+.claude/skills/                # własne Agent Skills projektu
+  tigris-match-archive/        # konwencje danych, Tigris, sekrety, QC
+  model-discipline/            # walk-forward, devig, CLV, raportowanie
+.github/workflows/
+  test-tigris.yml              # ręczny test połączenia z CI
+skills/README.md               # lista zewnętrznych skilli do doinstalowania
+src/tigris_client.py           # klient S3 + diagnostyka połączenia
+tests/test_tigris_client.py    # testy konfiguracji bez sieci
+.env.example                   # wzór zmiennych środowiskowych
+requirements.txt               # minimalne zależności (Tigris)
+```
+
+## Start (lokalnie)
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env          # uzupełnij klucze i bucket (endpoint/region z .env.example,
+                              # klucze z panelu Tigris: Access Key ID = tid_..., Secret = tsec_...)
+python -m src.tigris_client --config-check
+python -m src.tigris_client --check
+python -m src.tigris_client --check --sample-key "matches/PL/2025/results.json"
+pytest -q
+```
+
+`--check` sprawdza kolejno: `list_buckets` → `head_bucket` → `list_objects_v2`
+→ opcjonalnie pobranie i parsowanie jednego pliku JSON. Raport nie wypisuje
+sekretów (wyświetlane jest tylko `set`/`missing`). `--config-check` nie wymaga
+sieci ani pakietu boto3. Opcje `--json` (raport maszynowy) i `--no-dotenv`
+(pomiń plik `.env`) działają przy obu trybach.
+
+Kody wyjścia: `0` = OK, `1` = diagnostyka wykazała błąd połączenia,
+`2` = brak wymaganej konfiguracji.
+
+## Start (GitHub Actions)
+
+1. Utwórz nowe repozytorium na nowym koncie i wypchnij ten katalog (bez `.env`).
+   Uwaga: workflow z przyciskiem *Run workflow* pojawia się w Actions dopiero,
+   gdy plik `.github/workflows/test-tigris.yml` jest na gałęzi domyślnej (`main`)
+   — najpierw scal branch roboczy do `main`.
+2. *Settings → Secrets and variables → Actions* → dodaj: `TIGRIS_ENDPOINT`,
+   `TIGRIS_REGION`, `TIGRIS_ACCESS_KEY_ID`, `TIGRIS_SECRET_ACCESS_KEY`,
+   `TIGRIS_BUCKET`, opcjonalnie `TIGRIS_PREFIX`.
+   (Klucze — `TIGRIS_ACCESS_KEY_ID`, `TIGRIS_SECRET_ACCESS_KEY` — trzymaj
+   w **Secrets**; pozostałe mogą być też w Variables, workflow obsługuje oba.)
+3. *Actions → Test Tigris connection → Run workflow*
+   (opcjonalnie podaj `prefix` i `sample_key`).
+
+Workflow najpierw uruchamia testy jednostkowe (`pytest -q`, bez sieci),
+potem `--config-check` i `--check`.
+
+## Dalej
+
+Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
+model Poisson/Dixon-Coles → silnik kursów (devig/EV/CLV) → dashboard.
+
+## Zasady dla agenta
+
+Zasady pracy w tym repo opisują `SKILL.md` w `.claude/skills/`
+(`tigris-match-archive` — dane, sekrety, QC; `model-discipline` —
+walk-forward, devig, CLV, raportowanie). Konwencje danych w skrócie:
+klucze `matches/{CC}/{season}/results.json` itd., dane JSON wyłącznie
+w Tigris, sekrety wyłącznie w zmiennych środowiskowych, żaden plik
+danych nie trafia do gita.
