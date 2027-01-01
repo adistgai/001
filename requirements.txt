@@ -1,0 +1,7 @@
+# Minimalne zależności startowe DAWID-a.
+# Tigris jest zgodny z S3 — wystarczający jest boto3.
+boto3>=1.34,<2
+
+# Testy lokalne (pytest -q). W produkcji loader/model ich nie potrzebuje,
+# ale trzymamy jedną listę, żeby instrukcja startowa działała wprost.
+pytest>=8,<9

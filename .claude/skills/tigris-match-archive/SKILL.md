@@ -1,0 +1,129 @@
+---
+name: tigris-match-archive
+description: Konwencje archiwum meczów DAWID w Tigris Storage (S3-compatible) — układ kluczy, format JSON, sekrety, QC i bezpieczne operacje na danych. Użyj zawsze, gdy pracujesz z loaderem/normalizacją, pobieraniem lub zapisem danych meczowych/kursowych, konfiguracją TIGRIS_* albo diagnostyką połączenia.
+---
+
+# Tigris Match Archive — konwencje DAWID
+
+## Zasada nadrzędna
+
+**Kod jest w gitcie, dane JSON wyłącznie w Tigris Storage.**
+
+- Do repozytorium trafiają tylko: kod, testy, konfiguracja (bez sekretów),
+  dokumentacja i `.env.example`.
+- Nigdy nie commituj: plików `.env`, zrzutów JSON, CSV z danymi meczowymi,
+  sekretów, kluczy API ani surowych odpowiedzi dostawców danych.
+- W `.gitignore` trzymaj co najmniej `.env`, `.venv/`, `__pycache__/`
+  i lokalne katalogi danych (jeśli się pojawią wyłącznie jako cache).
+
+## Sekrety i konfiguracja
+
+- Konfiguracja wyłącznie przez zmienne środowiskowe:
+  `TIGRIS_ENDPOINT`, `TIGRIS_REGION`, `TIGRIS_ACCESS_KEY_ID`,
+  `TIGRIS_SECRET_ACCESS_KEY`, `TIGRIS_BUCKET`, opcjonalnie `TIGRIS_PREFIX`.
+- Lokalnie: `.env` (niewersjonowany). W GitHub Actions: *Settings → Secrets
+  and variables → Actions*. Klucze trzymaj w **Secrets**, nie w Variables.
+- Sekrety **nigdy** nie trafiają do: logów, raportów diagnostycznych,
+  README, commitów, komunikatów błędów ani treści plików w repo.
+  Raporty pokazują co najwyżej `set`/`missing`.
+- `src/tigris_client.py` importuje `boto3` leniwie. `--config-check` działa
+  bez sieci i bez boto3; testy wstrzykują fake klienta S3 — nie pisz testów
+  wymagających prawdziwego Tigris ani prawdziwych kluczy.
+
+## Układ kluczy (bucket)
+
+Klucz = ścieżka S3, zawsze z `/`, bez wiodącego `/`, małe litery dla
+krajów/lig/źródeł, sezon jako rok startu (np. `2025` = sezon 2025/26):
+
+```text
+matches/{CC}/{season}/results.json      # np. matches/PL/2025/results.json
+matches/{CC}/{season}/fixtures.json     # nadchodzące mecze tej ligi/sezonu
+matches/{CC}/{season}/teams.json        # słownik drużyn tej ligi/sezonu
+odds/{book}/{CC}/{season}/YYYY-MM-DD.json
+raw/{source}/{CC}/{season}/YYYY-MM-DD.json   # surowe pobranie, przed normalizacją
+models/{model}/{version}/predictions/{CC}/{season}/YYYY-MM-DD.json
+```
+
+- `{CC}` = kod kraju ISO 3166-1 alfa-2 (PL, EN, DE, ES, IT, FR…),
+  `{season}` = rok rozpoczęcia sezonu, `{book}` = stabilny identyfikator
+  bukmachera małą literą (bez spacji).
+- Jeden plik = jeden logiczny zbiór na sezon (lub dzień dla odds/raw).
+  Nie zapisuj „całego archiwum” w jednym kluczu.
+- Nadpisanie klucza jest dozwolone tylko dla plików pochodnych
+  (normalizacja, predykcje); surowe pobrania (`raw/`) są append-only —
+  nowy fetch = nowy plik z datą, nigdy nadpisanie historii.
+- Zapisy pochodne muszą być idempotentne: ponowne uruchomienie loadera
+  dla tego samego zakresu daje ten sam klucz i tę samą treść (poza
+  świadomymi polami typu `fetched_at`).
+
+## Format JSON
+
+Każdy plik niesie `schema_version`; format listy rekordów:
+
+```json
+{
+  "schema_version": 1,
+  "league": "PL",
+  "season": 2025,
+  "source": "<dostawca>",
+  "fetched_at": "2026-01-01T12:00:00Z",
+  "updated_at": "2026-01-01T12:00:00Z",
+  "records": [
+    {
+      "match_id": "PL-2025-00123",
+      "date": "2025-08-02",
+      "home_team": "Lech Poznań",
+      "away_team": "Legia Warszawa",
+      "home_goals": 2,
+      "away_goals": 1
+    }
+  ]
+}
+```
+
+- `match_id` stabilny i unikalny w obrębie ligi/sezonu — raz nadany,
+  nie zmienia znaczenia; korekta wyniku = ten sam `match_id`, nowy
+  `updated_at`, wpis w QC (patrz niżej), nigdy cichy overwrite bez śladu.
+- Daty ISO `YYYY-MM-DD`, czasy ISO 8601 z `Z`. Wyniki `null`, gdy mecz
+  jeszcze się nie odbył — nie zgaduj `0`.
+- Nazwy drużyn przechowuj tak, jak podaje źródło, ale mapuj na stabilny
+  słownik `teams.json` (jedna drużyna = jeden kanoniczny zapis).
+- Kodowanie UTF-8, polskie znaki zapisuj wprost (nie `\uXXXX` w danych
+  źródłowych). Kursy zapisuj jako liczby dziesiętne, nikdy jako stringi.
+
+## QC przed zapisem i po zapisie
+
+Loader/normalizacja musi raportować (i nie zapisywać przy błędzie krytycznym):
+
+1. **Schemat:** obecne pola wymagane, typy zgodne, `schema_version` znany.
+2. **Unikalność:** brak duplikatów `match_id`; brak dwóch meczów tej samej
+   drużyny tego samego dnia w tej samej lidze.
+3. **Spójność:** `season` zgodny z datą meczu, liga zgodna z prefiksem klucza,
+   bramki ≥ 0 i całkowite, data nie w przyszłości dla wyników rozegranych.
+4. **Kompletność:** liczba rekordów vs. oczekiwana (rundy × mecze na rundę);
+   nagły spadek liczby rekordów względem poprzedniego zapisu = alarm.
+5. **Round-trip:** po zapisie pobierz plik z powrotem, sparsuj JSON
+   i porównaj liczbę rekordów oraz sumę kontrolną treści rekordów.
+
+Błąd krytyczny QC ⇒ raport z przyczynami, **brak zapisu** do `matches/`.
+Zapisz co najwyżej problematyczne surowe pobranie pod `raw/` i zgłoś.
+
+## Diagnostyka połączenia
+
+Kolejność kroków w `src/tigris_client.py --check` jest stała:
+`list_buckets` → `head_bucket` → `list_objects_v2` → opcjonalnie pobranie
+i parsowanie jednego pliku (`--sample-key`). Nie zmieniaj tej kolejności
+bez aktualizacji testów i workflow `test-tigris.yml`.
+
+Standardowy start weryfikacji:
+
+```bash
+python -m src.tigris_client --config-check
+python -m src.tigris_client --check
+python -m src.tigris_client --check --sample-key "matches/PL/2025/results.json"
+```
+
+Jeśli `--config-check` przechodzi, a `--check` pada: szukaj przyczyny
+po kroku z raportu (brak bucketa widocznego na liście ≠ brak dostępu —
+`head_bucket` rozstrzyga). Nigdy nie „naprawiaj” połączenia wypisaniem
+kluczy do logu ani commitem sekretu do repo.

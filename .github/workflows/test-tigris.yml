@@ -1,0 +1,65 @@
+name: Test Tigris connection
+
+# Ręczny test połączenia z Tigris Storage + szybkie testy jednostkowe (bez sieci).
+# Zmienne: Settings -> Secrets and variables -> Actions
+#   TIGRIS_ENDPOINT, TIGRIS_REGION, TIGRIS_ACCESS_KEY_ID,
+#   TIGRIS_SECRET_ACCESS_KEY, TIGRIS_BUCKET (opcjonalnie TIGRIS_PREFIX)
+# Dopuszczalne są zarówno Secrets, jak i Variables (poza kluczami — te trzymaj w Secrets).
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: "Prefiks do listowania (puste = TIGRIS_PREFIX z konfiguracji)"
+        required: false
+        type: string
+        default: ""
+      sample_key:
+        description: "Opcjonalny klucz JSON do pobrania, np. matches/PL/2025/results.json"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ inputs.prefix || secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+
+jobs:
+  test-tigris:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: python -m src.tigris_client --config-check --no-dotenv
+
+      - name: Connection check
+        run: |
+          if [ -n "${{ inputs.sample_key }}" ]; then
+            python -m src.tigris_client --check --no-dotenv --sample-key "${{ inputs.sample_key }}"
+          else
+            python -m src.tigris_client --check --no-dotenv
+          fi

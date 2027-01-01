@@ -1,0 +1,18 @@
+# Sekrety lokalne — nigdy nie commituj
+.env
+.env.*
+!.env.example
+
+# Środowisko i cache Pythona
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Dane lokalne (kanoniczne dane JSON trzymamy wyłącznie w Tigris Storage)
+data/
+*.local.json
+
+# Systemowe
+.DS_Store
