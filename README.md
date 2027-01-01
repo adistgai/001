@@ -114,6 +114,22 @@ python -m src.loader --country poland --write   # po akceptacji dry-run
 W Actions: *Actions → Loader normalization (dry-run default) → Run workflow*
 (`countries`, opcjonalnie `all_countries=true`; `write=true` tylko świadomie).
 
+## Analizy rozkładów (`src/analyses.py`)
+
+Czyta wyłącznie `normalized/v1/<kraj>.json` i liczy agregaty per kraj oraz
+per liga (1X2 HT/FT, średnie gole, rozkład sumy goli, BTTS, over/under,
+czyste konta, macierz HT→FT, strzelcy tylko na meczach `exact`, pokrycie
+i marża/devig `be_odds`). Domyślnie pomija kopie `duplicate=true`
+(`--include-duplicates` je włącza). Raport można opublikować do brancha
+`reports/analyses-<run_id>` (`publish_report=true` w workflow).
+
+```bash
+python -m src.analyses --country poland --country england
+python -m src.analyses --all-countries --json
+```
+
+W Actions: *Actions → Analyses distributions (normalized/v1) → Run workflow*.
+
 ## Dalej
 
 Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
