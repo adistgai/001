@@ -34,6 +34,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Iterator
 
+VERSION = "2.0 (raw + force + scisle wykrywanie sekretow)"
+
 DOTENV_PATH: str | None = None
 try:
     from dotenv import find_dotenv, load_dotenv
@@ -715,6 +717,8 @@ def main() -> int:
                     help="utworz plik .env w katalogu glownym projektu")
     ap.add_argument("--set-keys", action="store_true",
                     help="wpisz klucze do .env interaktywnie (bez Notatnika)")
+    ap.add_argument("--version", action="store_true",
+                    help="pokaz wersje skryptu i wyjdz")
     ap.add_argument("--raw", action="store_true",
                     help="wyslij pliki 1:1, bez pakowania i bez zmiany nazw")
     ap.add_argument("--force", action="store_true",
@@ -735,6 +739,9 @@ def main() -> int:
         return set_keys(args.provider)
     if args.buckets:
         return list_buckets(args.provider)
+    if args.version:
+        print(f"pack-and-upload.py wersja {VERSION}")
+        return 0
     if args.inspect:
         if not args.src:
             sys.exit("BLAD: --inspect wymaga --src <katalog>")
