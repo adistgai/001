@@ -74,14 +74,82 @@ Konsola → **Access Keys → Create access key**
 - Uprawnienie: **Editor** / **ReadWrite** (odczyt + zapis)
 - Skopiuj **Access Key ID** (zaczyna się od `tid_`) i **Secret** (zaczyna się od `tsec_`) — secret pokazuje się **raz**
 
-### 4. `.env`
+### 4. Gdzie wpisać te wartości — plik `.env`
+
+To **nie jest kod do wklejenia do skryptu**. To osobny **plik tekstowy o nazwie dokładnie `.env`** (kropka na początku, bez `.txt`), leżący w **katalogu głównym projektu** — tam, gdzie są `README.md`, `.env.example` i katalog `scripts/`, a **nie** w `scripts/`.
+
+```
+twoj-projekt/
+├── .env              ← TEN plik tworzysz (z Twoimi wartościami)
+├── .env.example      ← wzór, nie ruszaj
+├── README.md
+├── PROJEKT-MECZE-1GB.md
+└── scripts/
+    └── pack-and-upload.py
+```
+
+Zawartość pliku `.env` — podmień `...` na prawdziwe wartości z konsoli Tigris:
 ```env
 S3_ENDPOINT=https://t3.storage.dev
-S3_KEY_ID=tid_...
-S3_APP_KEY=tsec_...
+S3_KEY_ID=tid_twoj_prawdziwy_klucz
+S3_APP_KEY=tsec_twoj_prawdziwy_sekret
 S3_BUCKET=mecze-archiwum
 S3_REGION=auto
 ```
+
+**Jak utworzyć plik:**
+
+| System | Komenda |
+|---|---|
+| **Windows (PowerShell)** | `Copy-Item .env.example .env` — potem edytuj w Notatniku |
+| **macOS / Linux** | `cp .env.example .env` — potem edytuj (`nano .env`, `code .env`) |
+| **Bez terminala** | W edytorze: nowy plik → zapisz jako `.env` → wklej treść |
+
+> ⚠️ Notatnik w Windows lubi dopisać `.txt` → wyjdzie `.env.txt` i skrypt go **nie znajdzie**. Sprawdź nazwę.
+
+**Alternatywa bez pliku** — ustaw zmienne prosto w terminalu:
+
+```bash
+# macOS / Linux
+export S3_ENDPOINT=https://t3.storage.dev
+export S3_KEY_ID=tid_...
+export S3_APP_KEY=tsec_...
+export S3_BUCKET=mecze-archiwum
+export S3_REGION=auto
+```
+
+```powershell
+# Windows PowerShell
+$env:S3_ENDPOINT="https://t3.storage.dev"
+$env:S3_KEY_ID="tid_..."
+$env:S3_APP_KEY="tsec_..."
+$env:S3_BUCKET="mecze-archiwum"
+$env:S3_REGION="auto"
+```
+
+**Sprawdź, czy działa** (nic nie wysyła, tylko testuje połączenie):
+```bash
+python scripts/pack-and-upload.py --check --provider tigris
+```
+
+Poprawne wyjście:
+```
+Konfiguracja:
+  plik .env:   /home/ty/twoj-projekt/.env
+  S3_KEY_ID    tid_...56
+  S3_APP_KEY   tsec...90
+  S3_BUCKET    mecze-archiwum
+  endpoint:    https://t3.storage.dev
+  region:      auto
+  bucket:      mecze-archiwum
+
+Test polaczenia (listowanie obiektow)...
+  ✅ OK — polaczenie i uprawnienia dzialaja.
+```
+
+Jeśli zobaczysz `plik .env: NIE ZNALEZIONY` — plik jest w złym katalogu albo ma złą nazwę. Jeśli `brak biblioteki python-dotenv` — `pip install python-dotenv`.
+
+> 🔒 **Nie wklejaj wartości z `.env` do czatu, maila ani repo.** Plik `.env` jest już w `.gitignore`, więc Git go nie wyśle. Sekret (`tsec_...`) pokazuje się w konsoli Tigris tylko raz — jeśli go zgubisz, wygeneruj nowy klucz.
 
 > **Region musi być `auto`.** Tigris nie ma regionów — inna wartość daje `SignatureDoesNotMatch`. Endpoint `https://fly.storage.tigris.dev` też działa (starszy), ale kanoniczny to `https://t3.storage.dev` [1](https://www.tigrisdata.com/docs/web-console/).
 

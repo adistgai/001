@@ -33,11 +33,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable, Iterator
 
+DOTENV_PATH: str | None = None
 try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:  # dotenv jest opcjonalny
-    pass
+    from dotenv import find_dotenv, load_dotenv
+
+    # usecwd=True: szukaj od katalogu, z ktorego uruchomiono skrypt (nie od scripts/)
+    DOTENV_PATH = find_dotenv(usecwd=True)
+    if DOTENV_PATH:
+        load_dotenv(DOTENV_PATH)
+except ImportError:  # dotenv jest opcjonalny, ale bez niego .env jest ignorowany
+    DOTENV_INSTALLED = False
+else:
+    DOTENV_INSTALLED = True
 
 
 # ---------------------------------------------------------------- presety
@@ -252,6 +259,9 @@ ERROR_HINTS = {
     "NoSuchBucket": "bucket nie istnieje albo literowka w S3_BUCKET",
     "EndpointConnectionError": "zly lub nieosiagalny S3_ENDPOINT",
     "InvalidRegion": "region nie pasuje do endpointu",
+    "SSLError": "polaczenie przerwane — brak dostepu do sieci/firewall/proxy",
+    "ConnectionError": "brak polaczenia z endpointem (siec, VPN, firewall)",
+    "ConnectTimeoutError": "timeout — endpoint nie odpowiada",
 }
 
 
@@ -287,7 +297,8 @@ def write_manifest(out_root: Path, entries: Iterable[dict]) -> Path:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Pakuje JSON-y i wysyla do B2")
-    ap.add_argument("--src", required=True, help="katalog z plikami JSON")
+    ap.add_argument("--src", default=None,
+                    help="katalog z plikami JSON (nie wymagane przy --check)")
     ap.add_argument("--group", choices=["day", "month", "year"], default="month")
     ap.add_argument("--gzip", action="store_true", help="pakuj do .ndjson.gz")
     ap.add_argument("--out", default="build", help="katalog lokalny na paczki")
@@ -297,7 +308,52 @@ def main() -> int:
     ap.add_argument("--provider", choices=sorted(PROVIDERS), default=None,
                     help="preset dostawcy: tigris (bez karty), b2, r2, wasabi")
     ap.add_argument("--dry-run", action="store_true", help="tylko pokaz plan")
+    ap.add_argument("--check", action="store_true",
+                    help="tylko sprawdz polaczenie i uprawnienia (nic nie wysyla)")
     args = ap.parse_args()
+
+    # --- tryb --check: diagnoza konfiguracji ---
+    if args.check:
+        print("Konfiguracja:")
+        if not DOTENV_INSTALLED:
+            print("  plik .env:   POMINIETY — brak biblioteki python-dotenv")
+            print("              Zainstaluj: pip install python-dotenv")
+            print("              (albo ustaw zmienne w terminalu, patrz README)")
+        elif DOTENV_PATH:
+            print(f"  plik .env:   {DOTENV_PATH}")
+        else:
+            print("  plik .env:   NIE ZNALEZIONY (szukalem od biezacego katalogu w gore)")
+            print(f"              Utworz plik '.env' w katalogu: {os.getcwd()}")
+            print("              obok .env.example (nazwa dokladnie '.env', bez .txt)")
+        for var, shown, secret in (
+            ("S3_KEY_ID", env_first("S3_KEY_ID", "B2_KEY_ID"), True),
+            ("S3_APP_KEY", env_first("S3_APP_KEY", "B2_APP_KEY"), True),
+            ("S3_BUCKET", env_first("S3_BUCKET", "B2_BUCKET"), False),
+        ):
+            if shown:
+                if secret and len(shown) > 8:
+                    shown = shown[:4] + "..." + shown[-2:]
+                print(f"  {var:<12} {shown}")
+
+        client, bucket = make_s3_client(args.provider)
+        print(f"  endpoint:    {client.meta.endpoint_url}")
+        print(f"  region:      {client.meta.region_name}")
+        print(f"  bucket:      {bucket}")
+        print("\nTest polaczenia (listowanie obiektow)...")
+        try:
+            resp = client.list_objects_v2(Bucket=bucket, MaxKeys=5)
+            n = resp.get("KeyCount", 0)
+            print(f"  ✅ OK — polaczenie i uprawnienia dzialaja. "
+                  f"Obiektow widocznych: {n if n else '0 (bucket pusty)'}")
+            for obj in resp.get("Contents", []):
+                print(f"     {obj['Key']}")
+            return 0
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ❌ BLAD: {explain_error(exc)}")
+            return 1
+
+    if not args.src:
+        sys.exit("BLAD: podaj --src <katalog> albo uzyj --check")
 
     src = Path(args.src)
     if not src.is_dir():
