@@ -24,6 +24,7 @@
     background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
   .wrap { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
   .bar { display: flex; align-items: center; gap: 16px; padding: 10px 0 6px; flex-wrap: wrap; }
+  .ver { display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); vertical-align: middle; }
   .brand { font-weight: 800; letter-spacing: .08em; font-size: 18px;
     background: linear-gradient(90deg, var(--accent-2), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   nav { display: flex; gap: 2px; flex-wrap: wrap; margin-left: auto; }
@@ -135,7 +136,7 @@
 
 <header class="top">
   <div class="wrap bar">
-    <div class="brand">DAWID</div>
+    <div class="brand">DAWID <span class="ver" id="appVer"></span></div>
     <nav id="nav">
       <a href="#wykresy" class="active">Wykresy</a>
       <a href="#mecze">Mecze</a>
@@ -255,7 +256,7 @@ LIMIT 20;</textarea>
   </section>
 </main>
 
-<footer>DAWID · dane z Supabase (tylko odczyt)</footer>
+<footer>DAWID · dane z Supabase (tylko odczyt) · <span id="appVer2"></span></footer>
 
 <script src="config.js"></script>
 <script src="js/catalog.js"></script>
@@ -267,6 +268,9 @@ LIMIT 20;</textarea>
 
   // ---------- stałe i pomocnicze ----------
   var $ = function (id) { return document.getElementById(id); };
+  var APP_VERSION = "v2.4";
+  document.getElementById("appVer").textContent = APP_VERSION;
+  document.getElementById("appVer2").textContent = APP_VERSION;
   var SB = window.DAWID_SUPABASE_URL || "";
   var KEY = window.DAWID_SUPABASE_ANON_KEY || "";
   var HAS_GSAP = typeof window.gsap !== "undefined";
