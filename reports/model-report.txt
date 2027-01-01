@@ -1,0 +1,91 @@
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: england / Premier League
+  source_key: mecze/england.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=7393 [2007-08-11..2026-12-29], test_n=6393 [2010-02-07..2026-12-29], with_odds=6393, unseen_team_predictions=105
+  model_1x2: n=6393, log_loss=3.9645, brier=1.1643, accuracy=26.5%
+  baseline_freq_1x2: n=6393, log_loss=1.0674, brier=0.6454, accuracy=44.8%
+  book_devig_1x2: n=6393, log_loss=0.9641, brier=0.5717, accuracy=54.5%
+  model_on_odds_subset: n=6393, log_loss=3.9645, brier=1.1643, accuracy=26.5%
+  expected_goals: pred_home=0.322 actual_home=1.555, pred_away=0.251 actual_away=1.241
+  btts: model_log_loss=4.4007, baseline_log_loss=0.6926 (n=6393)
+  over25: model_log_loss=4.8618, baseline_log_loss=0.6916 (n=6393)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=640, pred=0.001, actual=0.4281
+    1x2_1 bin2: n=640, pred=0.0013, actual=0.4813
+    1x2_1 bin3: n=640, pred=0.0014, actual=0.5328
+    1x2_1 bin4: n=639, pred=0.0016, actual=0.5321
+    1x2_1 bin5: n=639, pred=0.0018, actual=0.5665
+    1x2_1 bin6: n=639, pred=0.0022, actual=0.5415
+    1x2_1 bin7: n=639, pred=0.24, actual=0.3646
+    1x2_1 bin8: n=639, pred=0.4034, actual=0.3646
+    1x2_1 bin9: n=639, pred=0.4675, actual=0.3521
+    1x2_1 bin10: n=639, pred=0.5794, actual=0.3146
+    1x2_X bin1: n=640, pred=0.3327, actual=0.2766
+    1x2_X bin2: n=640, pred=0.4133, actual=0.2719
+    1x2_X bin3: n=640, pred=0.4997, actual=0.2031
+    1x2_X bin4: n=639, pred=0.5578, actual=0.1987
+    1x2_X bin5: n=639, pred=0.6053, actual=0.2019
+    1x2_X bin6: n=639, pred=0.6577, actual=0.1925
+    1x2_X bin7: n=639, pred=0.9389, actual=0.2629
+    1x2_X bin8: n=639, pred=0.9969, actual=0.2535
+    1x2_X bin9: n=639, pred=0.9974, actual=0.2911
+    1x2_X bin10: n=639, pred=0.9979, actual=0.2848
+    1x2_2 bin1: n=640, pred=0.0006, actual=0.3219
+    1x2_2 bin2: n=640, pred=0.0009, actual=0.4219
+    1x2_2 bin3: n=640, pred=0.001, actual=0.4406
+    1x2_2 bin4: n=639, pred=0.0011, actual=0.41
+    1x2_2 bin5: n=639, pred=0.0013, actual=0.3584
+    1x2_2 bin6: n=639, pred=0.0016, actual=0.3052
+    1x2_2 bin7: n=639, pred=0.154, actual=0.1987
+    1x2_2 bin8: n=639, pred=0.2964, actual=0.2629
+    1x2_2 bin9: n=639, pred=0.3722, actual=0.1894
+    1x2_2 bin10: n=639, pred=0.4764, actual=0.1753
+    btts bin1: n=640, pred=0.0, actual=0.5125
+    btts bin2: n=640, pred=0.0, actual=0.5656
+    btts bin3: n=640, pred=0.0, actual=0.5297
+    btts bin4: n=639, pred=0.0001, actual=0.5133
+    btts bin5: n=639, pred=0.0008, actual=0.5227
+    btts bin6: n=639, pred=0.001, actual=0.5305
+    btts bin7: n=639, pred=0.0013, actual=0.5196
+    btts bin8: n=639, pred=0.0017, actual=0.4992
+    btts bin9: n=639, pred=0.0897, actual=0.507
+    btts bin10: n=639, pred=0.4595, actual=0.5462
+    over25 bin1: n=640, pred=0.0, actual=0.4781
+    over25 bin2: n=640, pred=0.0, actual=0.5094
+    over25 bin3: n=640, pred=0.0, actual=0.5281
+    over25 bin4: n=639, pred=0.0009, actual=0.5023
+    over25 bin5: n=639, pred=0.0092, actual=0.5696
+    over25 bin6: n=639, pred=0.0148, actual=0.5477
+    over25 bin7: n=639, pred=0.0219, actual=0.579
+    over25 bin8: n=639, pred=0.0343, actual=0.5822
+    over25 bin9: n=639, pred=0.1098, actual=0.5211
+    over25 bin10: n=639, pred=0.3828, actual=0.554
+  betting_hypothetical_flat1u: bets=6318, wins=1529, hit=24.2%, mean_odds=4.199, profit_units=-455.92, ROI=-7.22% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=330, model_ll=3.8953, baseline_ll=1.0617, book_ll=0.9922 (n_odds=330), bets=324, roi=-11.74%
+    2011: n=377, model_ll=3.9477, baseline_ll=1.0671, book_ll=0.974 (n_odds=377), bets=369, roi=-4.61%
+    2012: n=391, model_ll=3.8653, baseline_ll=1.063, book_ll=0.983 (n_odds=391), bets=380, roi=-4.56%
+    2013: n=372, model_ll=4.0225, baseline_ll=1.0717, book_ll=0.9537 (n_odds=372), bets=360, roi=-4.29%
+    2014: n=380, model_ll=4.1133, baseline_ll=1.0618, book_ll=0.9511 (n_odds=380), bets=376, roi=-17.14%
+    2015: n=380, model_ll=3.8325, baseline_ll=1.0786, book_ll=1.0139 (n_odds=380), bets=370, roi=-12.68%
+    2016: n=378, model_ll=3.6272, baseline_ll=1.0619, book_ll=0.9545 (n_odds=378), bets=360, roi=-7.31%
+    2017: n=401, model_ll=3.9755, baseline_ll=1.0583, book_ll=0.9241 (n_odds=401), bets=395, roi=-6.67%
+    2018: n=371, model_ll=4.1127, baseline_ll=1.0578, book_ll=0.9226 (n_odds=371), bets=371, roi=-8.58%
+    2019: n=379, model_ll=4.2567, baseline_ll=1.0554, book_ll=0.9485 (n_odds=379), bets=379, roi=-21.62%
+    2020: n=336, model_ll=3.7217, baseline_ll=1.0781, book_ll=0.9926 (n_odds=336), bets=336, roi=9.05%
+    2021: n=408, model_ll=3.9714, baseline_ll=1.0844, book_ll=0.9612 (n_odds=408), bets=408, roi=-11.88%
+    2022: n=361, model_ll=4.3364, baseline_ll=1.059, book_ll=0.9475 (n_odds=361), bets=361, roi=-9.03%
+    2023: n=412, model_ll=3.8821, baseline_ll=1.043, book_ll=0.9478 (n_odds=412), bets=412, roi=-20.48%
+    2024: n=372, model_ll=4.0611, baseline_ll=1.0818, book_ll=0.9322 (n_odds=372), bets=372, roi=3.86%
+    2025: n=378, model_ll=4.2407, baseline_ll=1.0651, book_ll=0.9557 (n_odds=378), bets=378, roi=-13.36%
+    2026: n=367, model_ll=3.5157, baseline_ll=1.1002, book_ll=1.0454 (n_odds=367), bets=367, roi=22.03%
+  latest_fit: fits=64, rho=-0.25, base_home=0.004, base_away=0.003, home_adv_log=0.288, train_n=7379 [2007-08-11..2026-12-20], teams=44
+    top_attack_home: [('Coventry', 1.205), ('Manchester City', 0.733), ('Liverpool', 0.559)]
+    top_attack_away: [('Manchester City', 0.68), ('Liverpool', 0.644), ('Arsenal', 0.615)]
+    weakest_defence_home: [('Aston Villa', 1.091), ('Birmingham', 1.091), ('Blackburn', 1.091)]
+    weakest_defence_away: [('Aston Villa', 1.091), ('Birmingham', 1.091), ('Blackburn', 1.091)]
+OK: True
