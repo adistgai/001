@@ -1,0 +1,274 @@
+Loader DAWID:
+  bucket: mecze-archiwum
+  dry_run: True
+  [albania] total=1568, accepted=1568, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1341, 'missing': 42, 'partial': 169, 'unplayed': 16}
+  [algeria] total=7132, accepted=7132, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3793, 'missing': 2337, 'partial': 899, 'unplayed': 103}
+  [andorra] total=875, accepted=875, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 710, 'missing': 13, 'partial': 113, 'unplayed': 39}
+  [angola] total=1523, accepted=1523, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 500, 'missing': 938, 'partial': 38, 'unplayed': 47}
+  [argentina] total=20092, accepted=20092, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 15218, 'missing': 2287, 'partial': 2153, 'unplayed': 434}
+  [armenia] total=1760, accepted=1760, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1392, 'missing': 20, 'partial': 260, 'unplayed': 88}
+  [australia] total=17689, accepted=17669, rejected=20, count_matches=True, written=False
+    scorers_completeness: {'exact': 13024, 'missing': 1619, 'partial': 2314, 'unplayed': 712}
+    rejection_reasons: {'duplicate_match_id': 20}
+  [austria] total=18324, accepted=18324, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 11084, 'missing': 4958, 'partial': 1703, 'unplayed': 579}
+  [azerbaijan] total=2545, accepted=2545, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2051, 'missing': 44, 'partial': 381, 'unplayed': 69}
+  [bahrain] total=1442, accepted=1442, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1036, 'missing': 265, 'partial': 139, 'unplayed': 2}
+  [bangladesh] total=907, accepted=907, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 671, 'missing': 8, 'partial': 108, 'unplayed': 120}
+  [belarus] total=938, accepted=938, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 806, 'missing': 11, 'partial': 119, 'unplayed': 2}
+  [belgium] total=11734, accepted=11578, rejected=156, count_matches=True, written=False
+    scorers_completeness: {'exact': 7494, 'missing': 2576, 'partial': 1402, 'unplayed': 106}
+    rejection_reasons: {'duplicate_match_id': 156}
+  [bolivia] total=4014, accepted=4014, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2966, 'missing': 323, 'partial': 673, 'unplayed': 52}
+  [bosnia-and-herzegovina] total=5296, accepted=5296, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4242, 'missing': 205, 'partial': 699, 'unplayed': 150}
+  [brazil] total=21874, accepted=21874, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 15228, 'missing': 3939, 'partial': 2506, 'unplayed': 201}
+  [bulgaria] total=7238, accepted=7238, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 5387, 'missing': 712, 'partial': 799, 'unplayed': 340}
+  [burkina-faso] total=1626, accepted=1626, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1230, 'missing': 280, 'partial': 105, 'unplayed': 11}
+  [cambodia] total=941, accepted=941, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 705, 'missing': 32, 'partial': 113, 'unplayed': 91}
+  [cameroon] total=2385, accepted=2385, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 970, 'missing': 1178, 'partial': 162, 'unplayed': 75}
+  [canada] total=919, accepted=919, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 682, 'missing': 15, 'partial': 133, 'unplayed': 89}
+  [chile] total=9940, accepted=9929, rejected=11, count_matches=True, written=False
+    scorers_completeness: {'exact': 6367, 'missing': 2284, 'partial': 1074, 'unplayed': 204}
+    rejection_reasons: {'duplicate_match_id': 11}
+  [china] total=7966, accepted=7965, rejected=1, count_matches=True, written=False
+    scorers_completeness: {'exact': 6492, 'missing': 212, 'partial': 1072, 'unplayed': 189}
+    rejection_reasons: {'duplicate_match_id': 1}
+  [colombia] total=9194, accepted=9194, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 6427, 'missing': 1241, 'partial': 1255, 'unplayed': 271}
+  [costa-rica] total=6664, accepted=6664, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4810, 'missing': 910, 'partial': 677, 'unplayed': 267}
+  [croatia] total=6022, accepted=6018, rejected=4, count_matches=True, written=False
+    scorers_completeness: {'exact': 4831, 'missing': 244, 'partial': 826, 'unplayed': 117}
+    rejection_reasons: {'duplicate_match_id': 4}
+  [cyprus] total=4410, accepted=4410, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2809, 'missing': 1022, 'partial': 535, 'unplayed': 44}
+  [czech-republic] total=14101, accepted=14101, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 10567, 'missing': 610, 'partial': 1877, 'unplayed': 1047}
+  [denmark] total=10394, accepted=10378, rejected=16, count_matches=True, written=False
+    scorers_completeness: {'exact': 7425, 'missing': 1868, 'partial': 986, 'unplayed': 99}
+    rejection_reasons: {'duplicate_match_id': 16}
+  [dominican-republic] total=432, accepted=432, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 362, 'missing': 9, 'partial': 48, 'unplayed': 13}
+  [ecuador] total=6629, accepted=6629, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4463, 'missing': 1258, 'partial': 782, 'unplayed': 126}
+  [egypt] total=3984, accepted=3984, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3253, 'missing': 113, 'partial': 613, 'unplayed': 5}
+  [el-salvador] total=2907, accepted=2907, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2339, 'missing': 28, 'partial': 365, 'unplayed': 175}
+  [england] total=70308, accepted=70308, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 51720, 'missing': 7921, 'partial': 7365, 'unplayed': 3302}
+  [estonia] total=5154, accepted=5140, rejected=14, count_matches=True, written=False
+    scorers_completeness: {'exact': 4014, 'missing': 104, 'partial': 834, 'unplayed': 188}
+    rejection_reasons: {'duplicate_match_id': 14}
+  [ethiopia] total=1671, accepted=1671, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1466, 'missing': 30, 'partial': 156, 'unplayed': 19}
+  [faroe-islands] total=2026, accepted=2026, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1293, 'missing': 537, 'partial': 193, 'unplayed': 3}
+  [finland] total=9751, accepted=7889, rejected=1862, count_matches=True, written=False
+    scorers_completeness: {'exact': 5626, 'missing': 1284, 'partial': 898, 'unplayed': 81}
+    rejection_reasons: {'duplicate_match_id': 1862}
+  [france] total=23515, accepted=23494, rejected=21, count_matches=True, written=False
+    scorers_completeness: {'exact': 16912, 'missing': 3507, 'partial': 2531, 'unplayed': 544}
+    rejection_reasons: {'duplicate_match_id': 21}
+  [gambia] total=1404, accepted=1404, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 864, 'missing': 354, 'partial': 179, 'unplayed': 7}
+  [georgia] total=1834, accepted=1834, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1428, 'missing': 25, 'partial': 288, 'unplayed': 93}
+  [germany] total=28083, accepted=28052, rejected=31, count_matches=True, written=False
+    scorers_completeness: {'exact': 22116, 'missing': 1454, 'partial': 3615, 'unplayed': 867}
+    rejection_reasons: {'duplicate_match_id': 31}
+  [ghana] total=4087, accepted=4087, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2566, 'missing': 881, 'partial': 433, 'unplayed': 207}
+  [greece] total=7283, accepted=7283, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 5385, 'missing': 817, 'partial': 903, 'unplayed': 178}
+  [guatemala] total=3444, accepted=3444, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3061, 'missing': 25, 'partial': 224, 'unplayed': 134}
+  [honduras] total=2519, accepted=2519, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1810, 'missing': 334, 'partial': 331, 'unplayed': 44}
+  [hong-kong] total=1053, accepted=1053, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 826, 'missing': 3, 'partial': 152, 'unplayed': 72}
+  [hungary] total=7778, accepted=7778, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 5630, 'missing': 993, 'partial': 1011, 'unplayed': 144}
+  [iceland] total=5948, accepted=5948, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4431, 'missing': 597, 'partial': 764, 'unplayed': 156}
+  [india] total=2752, accepted=2752, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2009, 'missing': 325, 'partial': 353, 'unplayed': 65}
+  [indonesia] total=4050, accepted=4050, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2972, 'missing': 59, 'partial': 604, 'unplayed': 415}
+  [iran] total=5770, accepted=5770, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4357, 'missing': 684, 'partial': 599, 'unplayed': 130}
+  [iraq] total=2473, accepted=2473, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2068, 'missing': 48, 'partial': 331, 'unplayed': 26}
+  [ireland] total=6267, accepted=6261, rejected=6, count_matches=True, written=False
+    scorers_completeness: {'exact': 4102, 'missing': 1388, 'partial': 599, 'unplayed': 172}
+    rejection_reasons: {'duplicate_match_id': 6}
+  [israel] total=12257, accepted=12257, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 8484, 'missing': 2114, 'partial': 1209, 'unplayed': 450}
+  [italy] total=41736, accepted=41324, rejected=412, count_matches=True, written=False
+    scorers_completeness: {'exact': 33697, 'missing': 2265, 'partial': 5006, 'unplayed': 356}
+    rejection_reasons: {'duplicate_match_id': 412}
+  [jamaica] total=2163, accepted=2163, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1658, 'missing': 215, 'partial': 223, 'unplayed': 67}
+  [japan] total=16531, accepted=16531, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 12746, 'missing': 2370, 'partial': 1377, 'unplayed': 38}
+  [jordan] total=1519, accepted=1519, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1124, 'missing': 250, 'partial': 142, 'unplayed': 3}
+  [kazakhstan] total=4279, accepted=4279, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3283, 'missing': 143, 'partial': 532, 'unplayed': 321}
+  [kenya] total=3229, accepted=3229, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2436, 'missing': 170, 'partial': 363, 'unplayed': 260}
+  [kosovo] total=1776, accepted=1776, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1510, 'missing': 37, 'partial': 218, 'unplayed': 11}
+  [kuwait] total=2103, accepted=2103, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1379, 'missing': 403, 'partial': 295, 'unplayed': 26}
+  [latvia] total=3449, accepted=3445, rejected=4, count_matches=True, written=False
+    scorers_completeness: {'exact': 2707, 'missing': 97, 'partial': 436, 'unplayed': 205}
+    rejection_reasons: {'duplicate_match_id': 4}
+  [lebanon] total=1070, accepted=1070, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 604, 'missing': 340, 'partial': 70, 'unplayed': 56}
+  [lithuania] total=3940, accepted=3935, rejected=5, count_matches=True, written=False
+    scorers_completeness: {'exact': 3146, 'missing': 114, 'partial': 532, 'unplayed': 143}
+    rejection_reasons: {'duplicate_match_id': 5}
+  [luxembourg] total=3033, accepted=3033, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1908, 'missing': 701, 'partial': 344, 'unplayed': 80}
+  [macao] total=260, accepted=260, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 192, 'missing': 24, 'partial': 44}
+  [malawi] total=1392, accepted=1392, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1103, 'missing': 159, 'partial': 127, 'unplayed': 3}
+  [malaysia] total=1278, accepted=1278, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1047, 'missing': 13, 'partial': 216, 'unplayed': 2}
+  [mali] total=1405, accepted=1405, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 394, 'missing': 934, 'partial': 69, 'unplayed': 8}
+  [malta] total=2400, accepted=2400, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1758, 'missing': 257, 'partial': 289, 'unplayed': 96}
+  [mexico] total=10031, accepted=10031, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 6466, 'missing': 2106, 'partial': 1314, 'unplayed': 145}
+  [moldova] total=937, accepted=937, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 778, 'missing': 10, 'partial': 120, 'unplayed': 29}
+  [montenegro] total=1953, accepted=1953, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1672, 'missing': 27, 'partial': 224, 'unplayed': 30}
+  [morocco] total=4064, accepted=4060, rejected=4, count_matches=True, written=False
+    scorers_completeness: {'exact': 2382, 'missing': 1035, 'partial': 637, 'unplayed': 6}
+    rejection_reasons: {'duplicate_match_id': 4}
+  [myanmar] total=816, accepted=816, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 592, 'missing': 128, 'partial': 74, 'unplayed': 22}
+  [netherlands] total=16300, accepted=16189, rejected=111, count_matches=True, written=False
+    scorers_completeness: {'exact': 11677, 'missing': 1928, 'partial': 1971, 'unplayed': 613}
+    rejection_reasons: {'duplicate_match_id': 111}
+  [new-zealand] total=686, accepted=686, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 463, 'missing': 85, 'partial': 120, 'unplayed': 18}
+  [nicaragua] total=1286, accepted=1286, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1097, 'missing': 14, 'partial': 151, 'unplayed': 24}
+  [nigeria] total=3806, accepted=3806, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2852, 'missing': 151, 'partial': 499, 'unplayed': 304}
+  [north-macedonia] total=1623, accepted=1623, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1305, 'missing': 29, 'partial': 202, 'unplayed': 87}
+  [northern-ireland] total=1932, accepted=1930, rejected=2, count_matches=True, written=False
+    scorers_completeness: {'exact': 1338, 'missing': 394, 'partial': 191, 'unplayed': 7}
+    rejection_reasons: {'duplicate_match_id': 2}
+  [norway] total=19710, accepted=19710, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 14417, 'missing': 2627, 'partial': 2356, 'unplayed': 310}
+  [oman] total=2082, accepted=2082, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1308, 'missing': 545, 'partial': 191, 'unplayed': 38}
+  [panama] total=1756, accepted=1756, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1507, 'missing': 26, 'partial': 138, 'unplayed': 85}
+  [paraguay] total=5627, accepted=5627, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4644, 'missing': 215, 'partial': 699, 'unplayed': 69}
+  [peru] total=6276, accepted=6276, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4326, 'missing': 726, 'partial': 999, 'unplayed': 225}
+  [philippines] total=530, accepted=530, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 431, 'missing': 11, 'partial': 54, 'unplayed': 34}
+  [poland] total=23517, accepted=23517, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 17145, 'missing': 2078, 'partial': 3409, 'unplayed': 885}
+  [portugal] total=15448, accepted=15436, rejected=12, count_matches=True, written=False
+    scorers_completeness: {'exact': 10391, 'missing': 2807, 'partial': 1813, 'unplayed': 425}
+    rejection_reasons: {'duplicate_match_id': 12}
+  [qatar] total=2465, accepted=2465, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1674, 'missing': 299, 'partial': 487, 'unplayed': 5}
+  [romania] total=9008, accepted=9005, rejected=3, count_matches=True, written=False
+    scorers_completeness: {'exact': 6459, 'missing': 973, 'partial': 1232, 'unplayed': 341}
+    rejection_reasons: {'duplicate_match_id': 3}
+  [russia] total=11444, accepted=11444, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 8293, 'missing': 1249, 'partial': 1444, 'unplayed': 458}
+  [rwanda] total=2343, accepted=2343, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1124, 'missing': 932, 'partial': 121, 'unplayed': 166}
+  [san-marino] total=1106, accepted=1106, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 928, 'missing': 7, 'partial': 170, 'unplayed': 1}
+  [saudi-arabia] total=5601, accepted=5597, rejected=4, count_matches=True, written=False
+    scorers_completeness: {'exact': 4115, 'missing': 644, 'partial': 824, 'unplayed': 14}
+    rejection_reasons: {'duplicate_match_id': 4}
+  [scotland] total=13891, accepted=13733, rejected=158, count_matches=True, written=False
+    scorers_completeness: {'exact': 10065, 'missing': 1804, 'partial': 1594, 'unplayed': 270}
+    rejection_reasons: {'duplicate_match_id': 158}
+  [senegal] total=1961, accepted=1961, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 946, 'missing': 903, 'partial': 108, 'unplayed': 4}
+  [serbia] total=6737, accepted=6737, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 5585, 'missing': 115, 'partial': 937, 'unplayed': 100}
+  [singapore] total=2708, accepted=2708, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1385, 'missing': 1011, 'partial': 248, 'unplayed': 64}
+  [slovakia] total=6099, accepted=6099, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4611, 'missing': 442, 'partial': 866, 'unplayed': 180}
+  [slovenia] total=4741, accepted=4741, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3414, 'missing': 588, 'partial': 509, 'unplayed': 230}
+  [south-africa] total=7303, accepted=7303, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4850, 'missing': 1865, 'partial': 537, 'unplayed': 51}
+  [south-korea] total=8593, accepted=8593, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 6562, 'missing': 1067, 'partial': 794, 'unplayed': 170}
+  [spain] total=85580, accepted=84226, rejected=1354, count_matches=True, written=False
+    scorers_completeness: {'exact': 45345, 'missing': 30531, 'partial': 5934, 'unplayed': 2416}
+    rejection_reasons: {'duplicate_match_id': 1354}
+  [sweden] total=25381, accepted=25282, rejected=99, count_matches=True, written=False
+    scorers_completeness: {'exact': 14230, 'missing': 8540, 'partial': 1846, 'unplayed': 666}
+    rejection_reasons: {'duplicate_match_id': 99}
+  [switzerland] total=11140, accepted=11139, rejected=1, count_matches=True, written=False
+    scorers_completeness: {'exact': 5981, 'missing': 3737, 'partial': 1106, 'unplayed': 315}
+    rejection_reasons: {'duplicate_match_id': 1}
+  [taiwan] total=294, accepted=294, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 260, 'missing': 8, 'partial': 25, 'unplayed': 1}
+  [tanzania] total=2668, accepted=2668, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2077, 'missing': 398, 'partial': 180, 'unplayed': 13}
+  [thailand] total=5441, accepted=5441, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3963, 'missing': 661, 'partial': 749, 'unplayed': 68}
+  [tunisia] total=4262, accepted=4260, rejected=2, count_matches=True, written=False
+    scorers_completeness: {'exact': 2979, 'missing': 664, 'partial': 572, 'unplayed': 45}
+    rejection_reasons: {'duplicate_match_id': 2}
+  [turkey] total=15703, accepted=15703, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 12478, 'missing': 944, 'partial': 1997, 'unplayed': 284}
+  [uganda] total=2280, accepted=2280, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1837, 'missing': 67, 'partial': 281, 'unplayed': 95}
+  [ukraine] total=7242, accepted=7230, rejected=12, count_matches=True, written=False
+    scorers_completeness: {'exact': 4781, 'missing': 1038, 'partial': 873, 'unplayed': 538}
+    rejection_reasons: {'duplicate_match_id': 12}
+  [united-arab-emirates] total=4067, accepted=4067, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3191, 'missing': 203, 'partial': 566, 'unplayed': 107}
+  [uruguay] total=6755, accepted=6755, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 4760, 'missing': 1145, 'partial': 781, 'unplayed': 69}
+  [usa] total=14248, accepted=14248, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 10248, 'missing': 1034, 'partial': 2093, 'unplayed': 873}
+  [uzbekistan] total=2021, accepted=2021, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 1645, 'missing': 44, 'partial': 320, 'unplayed': 12}
+  [venezuela] total=4839, accepted=4839, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 3940, 'missing': 89, 'partial': 613, 'unplayed': 197}
+  [vietnam] total=2870, accepted=2870, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2385, 'missing': 40, 'partial': 352, 'unplayed': 93}
+  [wales] total=3923, accepted=3923, rejected=0, count_matches=True, written=False
+    scorers_completeness: {'exact': 2600, 'missing': 864, 'partial': 390, 'unplayed': 69}
+OK: False
