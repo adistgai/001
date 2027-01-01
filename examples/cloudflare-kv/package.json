@@ -1,0 +1,17 @@
+{
+  "name": "json-kv-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "dry-run": "wrangler deploy --dry-run",
+    "kv:create": "wrangler kv namespace create JSON_STORE",
+    "secret": "wrangler secret put AUTH_TOKEN",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

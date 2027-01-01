@@ -2,8 +2,13 @@ name = "json-kv-worker"
 main = "worker-kv.js"
 compatibility_date = "2026-01-01"
 
-# KV - bez karty na planie Workers Free
-# Utworz namespace: npx wrangler kv namespace create JSON_STORE
+# KV dziala na planie Workers Free — BEZ karty.
+# Utworz namespace i wklej jego id ponizej:
+#   npx wrangler kv namespace create JSON_STORE
 [[kv_namespaces]]
 binding = "JSON_STORE"
 id = "WKLEJ-TUTAJ-ID-Z-KROKU-CREATE"
+
+# Po deployu Worker bedzie pod: https://json-kv-worker.<twoj-subdomain>.workers.dev
+# Sekret ustawiasz osobno (nie trzymaj go w tym pliku!):
+#   npx wrangler secret put AUTH_TOKEN
