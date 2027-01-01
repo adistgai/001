@@ -86,7 +86,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V014</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V015</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -518,9 +518,21 @@ spoza treningu (beniaminek = parametry neutralne).</p>
   <p class="muted" id="pickerCopyStatus" role="status"></p>
   <span class="out-label">Odpowiednik lokalnie (CLI)</span>
   <pre id="pickerCli"># zaznacz ligi powyżej…</pre>
-  <p class="muted">W Actions: wybierz <code>preset=custom</code>, wklej listę w pole <code>leagues</code>, ustaw
-  opcjonalnie <code>publish_report=true</code> i kliknij Run workflow — wybrane ligi policzą się automatycznie w jednym runie.
-  Presety z listy rozwijanej (np. <code>top5_europe</code>) działają bez wklejania.</p>
+  <p><b>Co dalej po kliknięciu „Otwórz workflow”:</b></p>
+  <ol>
+    <li>Kliknij <b>Otwórz workflow Model pilot</b> powyżej — otworzy stronę workflow w GitHubie w nowej karcie.</li>
+    <li>Po prawej u góry kliknij zielony przycisk <b>Run workflow</b> (jeśli go nie widać, upewnij się, że jesteś zalogowany
+    w GitHubie — workflow działa z gałęzi <code>main</code>).</li>
+    <li>W formularzu zostaw <b>Use workflow from → Branch: main</b> bez zmian.</li>
+    <li><b>preset</b> ustaw na <code>custom</code> i w pole <b>leagues</b> wklej listę skopiowaną tutaj przyciskiem „Kopiuj listę”.
+    (Albo wybierz gotowy preset z listy, np. <code>top5_europe</code> — wtedy pole <code>leagues</code> jest ignorowane.)</li>
+    <li><code>min_train</code> (1000), <code>refit_every</code> (100) i <code>bet_min_edge</code> (0.05) zostaw domyślne,
+    <code>include_duplicates</code> odznaczone, a <b>publish_report</b> zaznacz (raport zapisze się w repo).</li>
+    <li>Kliknij zielony <b>Run workflow</b> na dole formularza. Po ok. 20–60 sekundach run się kończy: liczby zobaczysz w logu kroku
+    „Model walk-forward (leagues from list)”, a pełny raport trafi do brancha <code>reports/model-&lt;numer runa&gt;</code>
+    (plik <code>reports/model-report.txt</code>). Strona DAWID sama się tym runem nie nadpisuje — liczby z nowego raportu
+    przepisujemy przy kolejnej aktualizacji strony.</li>
+  </ol>
 </div>
 <p>Dowód działania schematu — preset <code>top5_europe</code>, run <code>53179505957</code> (raport <code>reports/model-53179505957</code>, wszystkie ligi OK):</p>
 <div class="tablewrap"><table>
@@ -608,7 +620,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V014 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V015 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, a katalog w panelu wyboru lig zawiera wyłącznie
   agregaty (nazwa ligi, liczba rozegranych meczów, poziom). Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
