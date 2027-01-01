@@ -1,0 +1,344 @@
+Sonda schematu: mecze/poland.json
+  size_mb: 28.53
+  last_modified: 2027-01-01T15:02:52Z
+  top_level_type: object
+  top_level_keys: generated_at, demo, count, matches
+  provenance: generated_at='2026-12-31T08:34:12Z', demo=False, count=23517
+  matches: records=23517, scanned=23517, dict_records=23517
+  count_field_matches: True
+  pola rekordów:
+    away_team: types=string, presence=23517, nulls=0
+    be_odds_away: types=null,number, presence=23517, nulls=3497
+    be_odds_books: types=integer, presence=23517, nulls=0
+    be_odds_by_book: types=array, presence=19946, nulls=0
+    be_odds_draw: types=null,number, presence=23517, nulls=3497
+    be_odds_home: types=null,number, presence=23517, nulls=3497
+    country: types=string, presence=23517, nulls=0
+    ft_away: types=integer,null, presence=23517, nulls=885
+    ft_home: types=integer,null, presence=23517, nulls=885
+    goals: types=array, presence=23517, nulls=0
+    home_team: types=string, presence=23517, nulls=0
+    ht_away: types=integer,null, presence=23517, nulls=1709
+    ht_home: types=integer,null, presence=23517, nulls=1709
+    kickoff_time: types=string, presence=23517, nulls=0
+    league: types=string, presence=23517, nulls=0
+    match_date: types=string, presence=23517, nulls=0
+    match_url: types=string, presence=23517, nulls=0
+    odds_away: types=null,number, presence=23517, nulls=3497
+    odds_books: types=integer, presence=23517, nulls=0
+    odds_draw: types=null,number, presence=23517, nulls=3497
+    odds_home: types=null,number, presence=23517, nulls=3497
+    op_odds_away: types=null, presence=23517, nulls=23517
+    op_odds_books: types=integer, presence=23517, nulls=0
+    op_odds_draw: types=null, presence=23517, nulls=23517
+    op_odds_home: types=null, presence=23517, nulls=23517
+    source: types=string, presence=23517, nulls=0
+    source_match_id: types=string, presence=23517, nulls=0
+    stage: types=string, presence=23517, nulls=0
+  pola tablicowe (typy elementów):
+    be_odds_by_book: object
+    goals: object
+  zakresy dat:
+    match_date: 2007-07-27 .. 2026-12-17 (n=23517)
+  liczności wartości (distinct):
+    country: distinct=1
+    league: distinct=7
+    source: distinct=1
+    stage: distinct=7
+  wartości kategoryczne:
+    country: ['POLAND']
+    league: ['Division 1', 'Division 2', 'Ekstraklasa', 'III Liga – Group I', 'III Liga – Group II', 'III Liga – Group III', 'III Liga – Group IV']
+    stage: ['Championship Group', 'Main', 'Play Offs', 'Promotion - Play Offs', 'Relegation', 'Relegation - Play Offs', 'Relegation Group']
+    ht_home: [0, 1, 2, 3, 4, 5, 6, 7]
+    ht_away: [0, 1, 2, 3, 4, 5, 7]
+    ft_home: [0, 1, 15, 2, 3, 4, 5, 6, 7, 8, 9]
+    ft_away: [0, 1, 10, 2, 3, 4, 5, 6, 7, 8, 9]
+    odds_books: [0, 1, 2, 3, 4, 5]
+    be_odds_books: [0, 1, 2, 3, 4, 5]
+    op_odds_books: [0]
+    source: ['betexplorer']
+  wartości pól kandydackich (<=50 distinct):
+    country: ['POLAND']
+    league: ['Division 1', 'Division 2', 'Ekstraklasa', 'III Liga – Group I', 'III Liga – Group II', 'III Liga – Group III', 'III Liga – Group IV']
+    source: ['betexplorer']
+    stage: ['Championship Group', 'Main', 'Play Offs', 'Promotion - Play Offs', 'Relegation', 'Relegation - Play Offs', 'Relegation Group']
+  strzelcy (goals):
+    entries_total: 54629
+    completeness: {'exact': 15581, 'missing': 3642, 'partial': 3409, 'unplayed_empty': 885}
+    deficit_len_minus_ft: {'-3': 14, '-2': 282, '-1': 3113, '0': 15581}
+    element_key_sets: [{'keys': ['minute', 'own_goal', 'penalty', 'player', 'team'], 'count': 54629}]
+    minute_formats: {'digits': 51158, 'stoppage': 3471}
+    minute_base: 1..90, stoppage_max: 26
+    penalty_true: 0, own_goal_true: 0
+    sides: {'away': 26421, 'home': 28208}, distinct_players: 6226
+    top_players: [('Sabillo Kamil', 114), ('Antkowiak Hubert', 113), ('Paluchowski Adrian', 113), ('Jesus Imaz Balleste', 108), ('Robak Marcin', 106), ('Czubak Karol', 105), ('Swiderski Daniel', 101), ('Fidziukiewicz Michal', 101), ('Drozdowicz Emil', 100), ('Hanzel Dawid', 97), ('Jankowski Maciej', 92), ('Soltysinski Szymon', 89), ('Retlewski Dawid', 88), ('Bilinski Kamil', 88), ('Mikael Ishak', 87)]
+  kursy:
+    odds: nonnull={'home': 20020, 'draw': 20020, 'away': 20020}, complete_triples=20020, books_distribution={'0': 3497, '1': 16474, '2': 966, '3': 373, '4': 857, '5': 1350}
+    be_odds: nonnull={'home': 20020, 'draw': 20020, 'away': 20020}, complete_triples=20020, books_distribution={'0': 3497, '1': 16474, '2': 966, '3': 373, '4': 857, '5': 1350}
+    op_odds: nonnull={}, complete_triples=0, books_distribution={'0': 23517}
+    comparisons: {'odds_vs_be': {'comparable': 20020, 'equal': 20020}, 'odds_vs_by_book_max': {'comparable': 19946, 'equal': 16401}, 'be_vs_by_book_max': {'comparable': 19946, 'equal': 16401}}
+    be_odds_by_book: matches=19946, entries=29629, distinct_books=5, books_per_match={'1': 16400, '2': 966, '3': 373, '4': 857, '5': 1350}
+    books: [('Interwetten', 19917), ('Betano.de', 3126), ('bet-at-home.de', 2927), ('Neobet', 2307), ('Bet365.de', 1352)]
+    entry_key_sets: [{'keys': ['away', 'book', 'draw', 'home'], 'count': 29629}]
+    be_odds_books_consistent: 19946, be_odds_books_mismatch: 0
+  duplikaty source_match_id: distinct=23517, duplicate_ids=0, extra=0, missing=0
+OK: True
+
+Sonda schematu: mecze/england.json
+  size_mb: 84.65
+  last_modified: 2027-01-01T15:01:19Z
+  top_level_type: object
+  top_level_keys: generated_at, demo, count, matches
+  provenance: generated_at='2026-12-30T22:32:40Z', demo=False, count=70308
+  matches: records=70308, scanned=70308, dict_records=70308
+  count_field_matches: True
+  pola rekordów:
+    away_team: types=string, presence=70308, nulls=0
+    be_odds_away: types=null,number, presence=70308, nulls=4324
+    be_odds_books: types=integer, presence=70308, nulls=0
+    be_odds_by_book: types=array, presence=65718, nulls=0
+    be_odds_draw: types=null,number, presence=70308, nulls=4324
+    be_odds_home: types=null,number, presence=70308, nulls=4324
+    country: types=string, presence=70308, nulls=0
+    ft_away: types=integer,null, presence=70308, nulls=3302
+    ft_home: types=integer,null, presence=70308, nulls=3302
+    goals: types=array, presence=70308, nulls=0
+    home_team: types=string, presence=70308, nulls=0
+    ht_away: types=integer,null, presence=70308, nulls=10465
+    ht_home: types=integer,null, presence=70308, nulls=10465
+    kickoff_time: types=string, presence=70308, nulls=0
+    league: types=string, presence=70308, nulls=0
+    match_date: types=string, presence=70308, nulls=0
+    match_url: types=string, presence=70308, nulls=0
+    odds_away: types=null,number, presence=70308, nulls=4324
+    odds_books: types=integer, presence=70308, nulls=0
+    odds_draw: types=null,number, presence=70308, nulls=4324
+    odds_home: types=null,number, presence=70308, nulls=4324
+    op_odds_away: types=null, presence=70308, nulls=70308
+    op_odds_books: types=integer, presence=70308, nulls=0
+    op_odds_draw: types=null, presence=70308, nulls=70308
+    op_odds_home: types=null, presence=70308, nulls=70308
+    source: types=string, presence=70308, nulls=0
+    source_match_id: types=string, presence=70308, nulls=0
+    stage: types=string, presence=70308, nulls=0
+  pola tablicowe (typy elementów):
+    be_odds_by_book: object
+    goals: object
+  zakresy dat:
+    match_date: 2007-08-11 .. 2026-12-29 (n=70308)
+  liczności wartości (distinct):
+    country: distinct=1
+    league: distinct=11
+    source: distinct=1
+    stage: distinct=2
+  wartości kategoryczne:
+    country: ['ENGLAND']
+    league: ['Championship', 'Isthmian League Premier Division', 'League One', 'League Two', 'NPL Premier Division', 'National League', 'National League North', 'National League South', 'Premier League', 'Southern League Premier Central', 'Southern League Premier South']
+    stage: ['Main', 'Play Offs']
+    ht_home: [0, 1, 2, 3, 4, 5, 6, 7]
+    ht_away: [0, 1, 2, 3, 4, 5, 6, 7]
+    ft_home: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    ft_away: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    odds_books: [0, 1, 2, 3, 4, 5]
+    be_odds_books: [0, 1, 2, 3, 4, 5]
+    op_odds_books: [0]
+    source: ['betexplorer']
+  wartości pól kandydackich (<=50 distinct):
+    country: ['ENGLAND']
+    league: ['Championship', 'Isthmian League Premier Division', 'League One', 'League Two', 'NPL Premier Division', 'National League', 'National League North', 'National League South', 'Premier League', 'Southern League Premier Central', 'Southern League Premier South']
+    source: ['betexplorer']
+    stage: ['Main', 'Play Offs']
+  strzelcy (goals):
+    entries_total: 154272
+    completeness: {'exact': 47240, 'missing': 12401, 'partial': 7365, 'unplayed_empty': 3302}
+    deficit_len_minus_ft: {'-3': 15, '-2': 487, '-1': 6863, '0': 47240}
+    element_key_sets: [{'keys': ['minute', 'own_goal', 'penalty', 'player', 'team'], 'count': 154272}]
+    minute_formats: {'digits': 142743, 'stoppage': 11529}
+    minute_base: 1..91, stoppage_max: 20
+    penalty_true: 0, own_goal_true: 0
+    sides: {'away': 73441, 'home': 80831}, distinct_players: 12189
+    top_players: [('Kane Harry', 208), ('Madden Patrick', 181), ('Pearce Ollie', 176), ('Vardy Jamie', 172), ('Salah Mohamed', 170), ('Aguero Sergio', 166), ('Sharp Billy', 165), ('Taylor Glen', 163), ('Collins James', 163), ('Wood Chris', 162), ('Harvey Tyler', 159), ('Henderson Ian', 159), ('Marquis John', 157), ('Mullin Paul', 157), ('Watkins Ollie', 157)]
+  kursy:
+    odds: nonnull={'home': 65984, 'draw': 65984, 'away': 65984}, complete_triples=65984, books_distribution={'0': 4324, '1': 53715, '2': 4505, '3': 492, '4': 1287, '5': 5985}
+    be_odds: nonnull={'home': 65984, 'draw': 65984, 'away': 65984}, complete_triples=65984, books_distribution={'0': 4324, '1': 53715, '2': 4505, '3': 492, '4': 1287, '5': 5985}
+    op_odds: nonnull={}, complete_triples=0, books_distribution={'0': 70308}
+    comparisons: {'odds_vs_be': {'comparable': 65984, 'equal': 65984}, 'odds_vs_by_book_max': {'comparable': 65718, 'equal': 53464}, 'be_vs_by_book_max': {'comparable': 65718, 'equal': 53464}}
+    be_odds_by_book: matches=65718, entries=99008, distinct_books=5, books_per_match={'1': 53449, '2': 4505, '3': 492, '4': 1287, '5': 5985}
+    books: [('Interwetten', 65711), ('Neobet', 10537), ('Betano.de', 8526), ('bet-at-home.de', 8182), ('Bet365.de', 6052)]
+    entry_key_sets: [{'keys': ['away', 'book', 'draw', 'home'], 'count': 99008}]
+    be_odds_books_consistent: 65718, be_odds_books_mismatch: 0
+  duplikaty source_match_id: distinct=70308, duplicate_ids=0, extra=0, missing=0
+OK: True
+
+Sonda schematu: mecze/usa.json
+  size_mb: 17.93
+  last_modified: 2027-01-01T15:04:07Z
+  top_level_type: object
+  top_level_keys: generated_at, demo, count, matches
+  provenance: generated_at='2026-12-31T18:30:36Z', demo=False, count=14248
+  matches: records=14248, scanned=14248, dict_records=14248
+  count_field_matches: True
+  pola rekordów:
+    away_team: types=string, presence=14248, nulls=0
+    be_odds_away: types=null,number, presence=14248, nulls=654
+    be_odds_books: types=integer, presence=14248, nulls=0
+    be_odds_by_book: types=array, presence=13594, nulls=0
+    be_odds_draw: types=null,number, presence=14248, nulls=654
+    be_odds_home: types=null,number, presence=14248, nulls=654
+    country: types=string, presence=14248, nulls=0
+    ft_away: types=integer,null, presence=14248, nulls=873
+    ft_home: types=integer,null, presence=14248, nulls=873
+    goals: types=array, presence=14248, nulls=0
+    home_team: types=string, presence=14248, nulls=0
+    ht_away: types=integer,null, presence=14248, nulls=874
+    ht_home: types=integer,null, presence=14248, nulls=874
+    kickoff_time: types=string, presence=14248, nulls=0
+    league: types=string, presence=14248, nulls=0
+    match_date: types=string, presence=14248, nulls=0
+    match_url: types=string, presence=14248, nulls=0
+    odds_away: types=null,number, presence=14248, nulls=654
+    odds_books: types=integer, presence=14248, nulls=0
+    odds_draw: types=null,number, presence=14248, nulls=654
+    odds_home: types=null,number, presence=14248, nulls=654
+    op_odds_away: types=null, presence=14248, nulls=14248
+    op_odds_books: types=integer, presence=14248, nulls=0
+    op_odds_draw: types=null, presence=14248, nulls=14248
+    op_odds_home: types=null, presence=14248, nulls=14248
+    source: types=string, presence=14248, nulls=0
+    source_match_id: types=string, presence=14248, nulls=0
+    stage: types=string, presence=14248, nulls=0
+  pola tablicowe (typy elementów):
+    be_odds_by_book: object
+    goals: object
+  zakresy dat:
+    match_date: 2007-04-07 .. 2026-12-19 (n=14248)
+  liczności wartości (distinct):
+    country: distinct=1
+    league: distinct=4
+    source: distinct=1
+    stage: distinct=5
+  wartości kategoryczne:
+    country: ['USA']
+    league: ['MLS', 'MLS Next Pro', 'USL', 'USL League One']
+    stage: ['All Stars', 'Main', 'Play Offs', 'Play-in', 'Qualification - Play Offs']
+    ht_home: [0, 1, 2, 3, 4, 5]
+    ht_away: [0, 1, 2, 3, 4, 5]
+    ft_home: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    ft_away: [0, 1, 2, 3, 4, 5, 6, 7]
+    odds_books: [0, 1, 2, 3, 4, 5]
+    be_odds_books: [0, 1, 2, 3, 4, 5]
+    op_odds_books: [0]
+    source: ['betexplorer']
+  wartości pól kandydackich (<=50 distinct):
+    country: ['USA']
+    league: ['MLS', 'MLS Next Pro', 'USL', 'USL League One']
+    source: ['betexplorer']
+    stage: ['All Stars', 'Main', 'Play Offs', 'Play-in', 'Qualification - Play Offs']
+  strzelcy (goals):
+    entries_total: 34279
+    completeness: {'exact': 9477, 'missing': 1805, 'partial': 2093, 'unplayed_empty': 873}
+    deficit_len_minus_ft: {'-4': 1, '-3': 18, '-2': 186, '-1': 1888, '0': 9477}
+    element_key_sets: [{'keys': ['minute', 'own_goal', 'penalty', 'player', 'team'], 'count': 34279}]
+    minute_formats: {'digits': 31183, 'stoppage': 3096}
+    minute_base: 1..90, stoppage_max: 18
+    penalty_true: 0, own_goal_true: 0
+    sides: {'away': 15456, 'home': 18823}, distinct_players: 4345
+    top_players: [('Wondolowski Chris', 129), ('Martinez Josef', 120), ('Kamara Kei', 116), ('Wright-Phillips Bradley', 115), ('White Brian', 113), ('Zardes Gyasi', 100), ('Mukhtar Hany', 89), ('Bouanga Denis', 85), ('Bruin Will', 85), ('Dwyer Dom', 84), ('Messi Lionel', 82), ('Morris Jordan', 79), ('Rossi Diego', 79), ('Fagundez Diego', 79), ('Sapong C.J.', 77)]
+  kursy:
+    odds: nonnull={'home': 13594, 'draw': 13594, 'away': 13594}, complete_triples=13594, books_distribution={'0': 654, '1': 9095, '2': 1079, '3': 548, '4': 1751, '5': 1121}
+    be_odds: nonnull={'home': 13594, 'draw': 13594, 'away': 13594}, complete_triples=13594, books_distribution={'0': 654, '1': 9095, '2': 1079, '3': 548, '4': 1751, '5': 1121}
+    op_odds: nonnull={}, complete_triples=0, books_distribution={'0': 14248}
+    comparisons: {'odds_vs_be': {'comparable': 13594, 'equal': 13594}, 'odds_vs_by_book_max': {'comparable': 13594, 'equal': 9097}, 'be_vs_by_book_max': {'comparable': 13594, 'equal': 9097}}
+    be_odds_by_book: matches=13594, entries=25506, distinct_books=5, books_per_match={'1': 9095, '2': 1079, '3': 548, '4': 1751, '5': 1121}
+    books: [('Interwetten', 13584), ('bet-at-home.de', 4112), ('Betano.de', 3779), ('Neobet', 2910), ('Bet365.de', 1121)]
+    entry_key_sets: [{'keys': ['away', 'book', 'draw', 'home'], 'count': 25506}]
+    be_odds_books_consistent: 13594, be_odds_books_mismatch: 0
+  duplikaty source_match_id: distinct=14248, duplicate_ids=0, extra=0, missing=0
+OK: True
+
+Sonda schematu: mecze/cyprus.json
+  size_mb: 5.12
+  last_modified: 2027-01-01T15:00:50Z
+  top_level_type: object
+  top_level_keys: generated_at, demo, count, matches
+  provenance: generated_at='2026-12-30T19:11:23Z', demo=False, count=4410
+  matches: records=4410, scanned=4410, dict_records=4410
+  count_field_matches: True
+  pola rekordów:
+    away_team: types=string, presence=4410, nulls=0
+    be_odds_away: types=null,number, presence=4410, nulls=253
+    be_odds_books: types=integer, presence=4410, nulls=0
+    be_odds_by_book: types=array, presence=4157, nulls=0
+    be_odds_draw: types=null,number, presence=4410, nulls=253
+    be_odds_home: types=null,number, presence=4410, nulls=253
+    country: types=string, presence=4410, nulls=0
+    ft_away: types=integer,null, presence=4410, nulls=44
+    ft_home: types=integer,null, presence=4410, nulls=44
+    goals: types=array, presence=4410, nulls=0
+    home_team: types=string, presence=4410, nulls=0
+    ht_away: types=integer,null, presence=4410, nulls=1087
+    ht_home: types=integer,null, presence=4410, nulls=1087
+    kickoff_time: types=string, presence=4410, nulls=0
+    league: types=string, presence=4410, nulls=0
+    match_date: types=string, presence=4410, nulls=0
+    match_url: types=string, presence=4410, nulls=0
+    odds_away: types=null,number, presence=4410, nulls=253
+    odds_books: types=integer, presence=4410, nulls=0
+    odds_draw: types=null,number, presence=4410, nulls=253
+    odds_home: types=null,number, presence=4410, nulls=253
+    op_odds_away: types=null, presence=4410, nulls=4410
+    op_odds_books: types=integer, presence=4410, nulls=0
+    op_odds_draw: types=null, presence=4410, nulls=4410
+    op_odds_home: types=null, presence=4410, nulls=4410
+    source: types=string, presence=4410, nulls=0
+    source_match_id: types=string, presence=4410, nulls=0
+    stage: types=string, presence=4410, nulls=0
+  pola tablicowe (typy elementów):
+    be_odds_by_book: object
+    goals: object
+  zakresy dat:
+    match_date: 2007-09-01 .. 2026-12-21 (n=4410)
+  liczności wartości (distinct):
+    country: distinct=1
+    league: distinct=1
+    source: distinct=1
+    stage: distinct=5
+  wartości kategoryczne:
+    country: ['CYPRUS']
+    league: ['Cyprus League']
+    stage: ['Championship Group', 'Main', 'Placement Group', 'Relegation', 'Relegation Group']
+    ht_home: [0, 1, 2, 3, 4, 5]
+    ht_away: [0, 1, 2, 3, 4]
+    ft_home: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    ft_away: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    odds_books: [0, 1, 2, 3, 4]
+    be_odds_books: [0, 1, 2, 3, 4]
+    op_odds_books: [0]
+    source: ['betexplorer']
+  wartości pól kandydackich (<=50 distinct):
+    country: ['CYPRUS']
+    league: ['Cyprus League']
+    source: ['betexplorer']
+    stage: ['Championship Group', 'Main', 'Placement Group', 'Relegation', 'Relegation Group']
+  strzelcy (goals):
+    entries_total: 8315
+    completeness: {'exact': 2479, 'missing': 1352, 'partial': 535, 'unplayed_empty': 44}
+    deficit_len_minus_ft: {'-3': 5, '-2': 50, '-1': 480, '0': 2479}
+    element_key_sets: [{'keys': ['minute', 'own_goal', 'penalty', 'player', 'team'], 'count': 8315}]
+    minute_formats: {'digits': 7601, 'stoppage': 714}
+    minute_base: 1..90, stoppage_max: 20
+    penalty_true: 0, own_goal_true: 0
+    sides: {'away': 4060, 'home': 4255}, distinct_players: 1499
+    top_players: [('Trickovski Ivan', 105), ('Papoulis Fotis', 88), ('Derbyshire Matt', 65), ('Sadik Berat', 61), ('Makris Andreas', 54), ('Jairo', 53), ('Schembri Andre', 53), ('Pittas Ioannis', 51), ('Sotiriou Pieros', 49), ('Zelaya Emilio', 47), ('Semedo Willy', 46), ('Efrem Georgios', 46), ('Alves Andre', 45), ('Maglica Anton', 44), ('Taulemesse Florian', 42)]
+  kursy:
+    odds: nonnull={'home': 4157, 'draw': 4157, 'away': 4157}, complete_triples=4157, books_distribution={'0': 253, '1': 3237, '2': 286, '3': 52, '4': 582}
+    be_odds: nonnull={'home': 4157, 'draw': 4157, 'away': 4157}, complete_triples=4157, books_distribution={'0': 253, '1': 3237, '2': 286, '3': 52, '4': 582}
+    op_odds: nonnull={}, complete_triples=0, books_distribution={'0': 4410}
+    comparisons: {'odds_vs_be': {'comparable': 4157, 'equal': 4157}, 'odds_vs_by_book_max': {'comparable': 4157, 'equal': 3237}, 'be_vs_by_book_max': {'comparable': 4157, 'equal': 3237}}
+    be_odds_by_book: matches=4157, entries=6293, distinct_books=4, books_per_match={'1': 3237, '2': 286, '3': 52, '4': 582}
+    books: [('Interwetten', 4147), ('Betano.de', 845), ('bet-at-home.de', 716), ('Neobet', 585)]
+    entry_key_sets: [{'keys': ['away', 'book', 'draw', 'home'], 'count': 6293}]
+    be_odds_books_consistent: 4157, be_odds_books_mismatch: 0
+  duplikaty source_match_id: distinct=4410, duplicate_ids=0, extra=0, missing=0
+OK: True
+OK: True
