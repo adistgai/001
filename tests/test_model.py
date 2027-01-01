@@ -1,5 +1,7 @@
 """Testy modelu pilotowego Poisson/Dixon-Coles — syntetyka, bez sieci."""
 
+import io
+import json
 import math
 from datetime import date, timedelta
 
@@ -13,9 +15,15 @@ from src.model import (
     brier_score,
     devig_probs,
     fit_poisson_dc,
+    format_league_list_text,
+    format_model_batch_text,
+    list_leagues,
     log_loss,
+    main,
+    parse_league_spec,
     poisson_pmf_list,
     predict_match,
+    run_model_batch,
     select_matches,
     simulate_betting,
     walk_forward_predictions,
@@ -330,3 +338,113 @@ def test_analyze_payload_insufficient_data_is_not_ok():
     assert report["ok"] is False
     assert report["data"]["test_n"] == 0
     assert report["failures"]
+
+
+def records_from_matches(matches):
+    return [
+        {
+            "match_date": m.date,
+            "home_team": m.home,
+            "away_team": m.away,
+            "league": m.league or "Premier League",
+            "ft_home": m.home_goals,
+            "ft_away": m.away_goals,
+            "duplicate": False,
+            "match_id": f"src:{i}",
+            "be_odds": (
+                {"home": m.odds[0], "draw": m.odds[1], "away": m.odds[2]}
+                if m.odds
+                else {"home": None, "draw": None, "away": None}
+            ),
+        }
+        for i, m in enumerate(matches)
+    ]
+
+
+class FakeS3Client:
+    def __init__(self, objects):
+        self.objects = dict(objects)
+        self.get_counts = {}
+
+    def get_object(self, *, Bucket, Key):
+        self.get_counts[Key] = self.get_counts.get(Key, 0) + 1
+        return {"Body": io.BytesIO(self.objects[Key])}
+
+    def list_objects_v2(self, *, Bucket, Prefix):
+        return {
+            "Contents": [
+                {"Key": key} for key in sorted(self.objects) if key.startswith(Prefix)
+            ]
+        }
+
+
+def envelope_bytes(records):
+    return json.dumps({"source_key": "normalized/v1/x.json", "matches": records}).encode()
+
+
+def test_parse_league_spec():
+    assert parse_league_spec(" England : Premier League ") == ("england", "Premier League")
+    assert parse_league_spec("poland:Ekstraklasa") == ("poland", "Ekstraklasa")
+    for bad in ("england", ":Premier League", "england:", "eng land:Premier League"):
+        with pytest.raises(ValueError):
+            parse_league_spec(bad)
+
+
+def test_list_leagues_catalog_with_specs():
+    records = [
+        record(0),
+        record(1),
+        record(2, ft_home=None, ft_away=None),
+        record(3, league="Championship"),
+        record(4, league="Championship"),
+        record(5, duplicate=True),
+    ]
+    client = FakeS3Client({"normalized/v1/england.json": envelope_bytes(records)})
+    catalog = list_leagues(client, "bucket", country_slug="england")
+    assert catalog["ok"] is True
+    rows = {row["league"]: row for row in catalog["countries"][0]["leagues"]}
+    assert rows["Premier League"]["eligible_matches"] == 2
+    assert rows["Premier League"]["with_odds"] == 2
+    assert rows["Premier League"]["spec"] == "england:Premier League"
+    assert rows["Premier League"]["level"] == "L1"
+    assert rows["Championship"]["eligible_matches"] == 2
+    assert rows["Championship"]["level"] == "L2"
+    text = format_league_list_text(catalog)
+    assert "england:Premier League" in text
+    assert "england:Championship" in text
+
+
+def test_run_model_batch_continues_after_failures_and_caches_country():
+    england_records = records_from_matches(synthetic_league())
+    england_records += [record(200 + i, league="Championship") for i in range(5)]
+    client = FakeS3Client({"normalized/v1/england.json": envelope_bytes(england_records)})
+    batch = run_model_batch(
+        client,
+        "bucket",
+        ["england:Premier League", "england:Championship", "poland:Ekstraklasa"],
+        min_train=40,
+        refit_every=20,
+    )
+    assert batch["ok"] is False
+    assert [r["league"] for r in batch["reports"]] == ["Premier League", "Championship"]
+    assert batch["reports"][0]["ok"] is True
+    assert batch["reports"][0]["data"]["test_n"] > 0
+    assert batch["reports"][1]["ok"] is False
+    assert any(f.startswith("poland:Ekstraklasa:") for f in batch["failures"])
+    assert any(f.startswith("england:Championship:") for f in batch["failures"])
+    # Payload Anglii pobrany raz mimo dwóch lig z tego kraju.
+    assert client.get_counts["normalized/v1/england.json"] == 1
+    text = format_model_batch_text(batch)
+    assert "england:Premier League" in text
+    assert "poland:Ekstraklasa" in text
+
+
+def test_cli_selection_modes_validation():
+    with pytest.raises(SystemExit):
+        main([])
+    with pytest.raises(SystemExit):
+        main(["--country", "england"])
+    with pytest.raises(SystemExit):
+        main(["--list-leagues", "--league-spec", "england:Premier League"])
+    with pytest.raises(SystemExit):
+        main(["--league-spec", "england"])

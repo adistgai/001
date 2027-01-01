@@ -1,22 +1,33 @@
 name: Model pilot Poisson/Dixon-Coles
 
-# Ręczny pilotaż modelu (etap 4): walk-forward Poissona/Dixona-Colesa dla jednej ligi
-# z normalized/v1 (tylko odczyt). Domyślnie pomija rekordy duplicate=true.
+# Ręczny pilotaż modelu (etap 4): walk-forward Poissona/Dixona-Colesa dla lig
+# z normalized/v1 (tylko odczyt). Schemat wyboru: preset z listy (dropdown)
+# albo preset=custom + własna lista specyfikacji kraj:Liga w polu leagues
+# (katalog lig: python -m src.model --list-leagues). Wybrane ligi lecą
+# automatycznie w jednym runie jako batch. Domyślnie bez duplicate=true.
 # Sekrety jak w test-tigris.yml: Settings -> Secrets and variables -> Actions.
 
 on:
   workflow_dispatch:
     inputs:
-      country:
-        description: "Slug kraju z normalized/v1/"
+      preset:
+        description: "Liga/ligi z listy (custom = własna lista w polu leagues)"
         required: true
+        type: choice
+        default: "premier_league"
+        options:
+          - premier_league
+          - ekstraklasa
+          - mls
+          - cyprus_league
+          - championship
+          - top5_europe
+          - custom
+      leagues:
+        description: "Lista kraj:Liga oddzielonych przecinkami — tylko przy preset=custom (katalog: --list-leagues)"
+        required: false
         type: string
-        default: "england"
-      league:
-        description: "Dokładna nazwa ligi (pilotaż jednej ligi)"
-        required: true
-        type: string
-        default: "Premier League"
+        default: "england:Premier League"
       min_train:
         description: "Min. meczów treningowych przed pierwszą predykcją"
         required: false
@@ -79,9 +90,29 @@ jobs:
       - name: Config check (no secrets printed)
         run: python -m src.tigris_client --config-check --no-dotenv
 
-      - name: Model walk-forward (one league)
+      - name: Model walk-forward (leagues from list)
         run: |
-          ARGS=(--country "${{ inputs.country }}" --league "${{ inputs.league }}" --min-train "${{ inputs.min_train }}" --refit-every "${{ inputs.refit_every }}" --bet-min-edge "${{ inputs.bet_min_edge }}")
+          LEAGUES="${{ inputs.leagues }}"
+          case "${{ inputs.preset }}" in
+            premier_league) LEAGUES="england:Premier League" ;;
+            ekstraklasa) LEAGUES="poland:Ekstraklasa" ;;
+            mls) LEAGUES="usa:MLS" ;;
+            cyprus_league) LEAGUES="cyprus:Cyprus League" ;;
+            championship) LEAGUES="england:Championship" ;;
+            top5_europe) LEAGUES="england:Premier League,germany:Bundesliga,spain:LaLiga,italy:Serie A,france:Ligue 1" ;;
+            custom) ;;
+            *) echo "Nieznany preset: ${{ inputs.preset }}"; exit 1 ;;
+          esac
+          echo "Wybrane ligi: $LEAGUES"
+          ARGS=()
+          IFS=',' read -ra SPECS <<< "$LEAGUES"
+          for spec in "${SPECS[@]}"; do
+            spec="$(echo "$spec" | xargs)"
+            if [ -n "$spec" ]; then
+              ARGS+=(--league-spec "$spec")
+            fi
+          done
+          ARGS+=(--min-train "${{ inputs.min_train }}" --refit-every "${{ inputs.refit_every }}" --bet-min-edge "${{ inputs.bet_min_edge }}")
           if [ "${{ inputs.include_duplicates }}" = "true" ]; then
             ARGS+=(--include-duplicates)
           fi
