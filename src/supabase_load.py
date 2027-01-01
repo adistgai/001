@@ -25,11 +25,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import sys
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Mapping, Sequence
+from datetime import date as _cal_date
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -92,7 +94,25 @@ def get_supabase_settings(environ: Mapping[str, str] | None = None) -> tuple[str
 def _odds_value(value: Any) -> float | None:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         return None
-    return float(value)
+    result = float(value)
+    return result if math.isfinite(result) else None
+
+
+def _clean_text(value: Any) -> str | None:
+    """Czyszczenie tekstu do Postgrasa: bez NUL-i (odrzuca je typ text)."""
+    text = _clean_str(value)
+    if text is None:
+        return None
+    text = text.replace("\x00", "").strip()
+    return text or None
+
+
+def _valid_calendar_date(value: str) -> bool:
+    try:
+        _cal_date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
 
 
 def synthetic_match_id(country: str, date: str, league: str, home: str, away: str) -> str:
@@ -106,9 +126,16 @@ def match_row(record: Mapping[str, Any], country_slug: str) -> dict[str, Any] | 
     base = compact_row(record)
     if base is None:
         return None
-    date, league, home, away, ht_home, ht_away, ft_home, ft_away = base
-    match_id = _clean_str(record.get("match_id")) or synthetic_match_id(
-        country_slug, date, league, home, away
+    date_str, league, home, away, ht_home, ht_away, ft_home, ft_away = base
+    if not _valid_calendar_date(date_str):
+        return None
+    home = _clean_text(home)
+    away = _clean_text(away)
+    league = _clean_text(league) or "?"
+    if home is None or away is None:
+        return None
+    match_id = _clean_text(record.get("match_id")) or synthetic_match_id(
+        country_slug, date_str, league, home, away
     )
     be_odds = record.get("be_odds")
     if not isinstance(be_odds, Mapping):
@@ -116,7 +143,7 @@ def match_row(record: Mapping[str, Any], country_slug: str) -> dict[str, Any] | 
     return {
         "country": country_slug,
         "match_id": match_id,
-        "date": date,
+        "date": date_str,
         "league": league,
         "home": home,
         "away": away,
@@ -124,7 +151,7 @@ def match_row(record: Mapping[str, Any], country_slug: str) -> dict[str, Any] | 
         "ht_away": ht_away,
         "ft_home": ft_home,
         "ft_away": ft_away,
-        "kickoff_time": _clean_str(record.get("kickoff_time")),
+        "kickoff_time": _clean_text(record.get("kickoff_time")),
         "odds_home": _odds_value(be_odds.get("home")),
         "odds_draw": _odds_value(be_odds.get("draw")),
         "odds_away": _odds_value(be_odds.get("away")),
@@ -157,12 +184,18 @@ def rows_from_payload(
             skipped += 1
             continue
         rows.append(row)
+    deduped: dict[tuple[str, str], dict[str, Any]] = {}
+    for row in rows:
+        deduped[(row["country"], row["match_id"])] = row
+    deduped_count = len(rows) - len(deduped)
+    rows = list(deduped.values())
     if limit and limit > 0 and len(rows) > limit:
         rows = sorted(rows, key=lambda r: r["date"], reverse=True)[:limit]
     stats = {
         "records_in_file": len(records),
         "duplicates_skipped": duplicates_skipped,
         "skipped_unplayed_or_invalid": skipped,
+        "duplicate_match_ids_deduped": deduped_count,
     }
     return rows, stats
 
@@ -243,6 +276,25 @@ class SupabaseRestClient:
         ) from last_error
 
 
+def upsert_resilient(
+    client: SupabaseRestClient, rows: Sequence[Mapping[str, Any]]
+) -> tuple[int, int]:
+    """Upsert z bisekcją paczki przy błędzie: pojedynczy wadliwy wiersz
+    (np. odrzucany przez Postgrasa) nie gubi całego kraju ani paczki.
+    Zwraca (zapisane, pominięte_wadliwe)."""
+    if not rows:
+        return 0, 0
+    try:
+        return client.upsert(rows), 0
+    except SupabaseLoadError:
+        if len(rows) == 1:
+            return 0, 1
+        mid = len(rows) // 2
+        saved_a, bad_a = upsert_resilient(client, rows[:mid])
+        saved_b, bad_b = upsert_resilient(client, rows[mid:])
+        return saved_a + saved_b, bad_a + bad_b
+
+
 def run_supabase_load(
     s3_client: Any,
     bucket: str,
@@ -273,11 +325,14 @@ def run_supabase_load(
             )
             upserted = 0
             batches = 0
+            skipped_bad = 0
             if not dry_run:
                 assert supabase is not None  # sprawdzone powyżej
                 for start in range(0, len(rows), batch_size):
                     chunk = rows[start : start + batch_size]
-                    upserted += supabase.upsert(chunk)
+                    saved, bad = upsert_resilient(supabase, chunk)
+                    upserted += saved
+                    skipped_bad += bad
                     batches += 1
         except Exception as exc:  # noqa: BLE001 — błąd jednego kraju nie zatrzymuje reszty
             failures.append(f"{slug}: {type(exc).__name__}: {exc}")
@@ -290,6 +345,7 @@ def run_supabase_load(
                 **stats,
                 "rows": len(rows),
                 "upserted": upserted,
+                "skipped_bad_rows": skipped_bad,
                 "batches": batches,
             }
         )
@@ -325,7 +381,8 @@ def format_text(report: Mapping[str, Any]) -> str:
             f"  [{entry['country_slug']}] records={entry['records_in_file']} "
             f"duplicates_skipped={entry['duplicates_skipped']} "
             f"skipped={entry['skipped_unplayed_or_invalid']} rows={entry['rows']} "
-            f"upserted={entry['upserted']} batches={entry['batches']}"
+            f"upserted={entry['upserted']} skipped_bad={entry.get('skipped_bad_rows', 0)} "
+            f"batches={entry['batches']}"
         )
     for failure in report.get("failures", []):
         lines.append(f"[FAIL] {failure}")
