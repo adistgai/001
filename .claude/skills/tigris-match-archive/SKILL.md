@@ -56,6 +56,27 @@ models/{model}/{version}/predictions/{CC}/{season}/YYYY-MM-DD.json
   dla tego samego zakresu daje ten sam klucz i tę samą treść (poza
   świadomymi polami typu `fetched_at`).
 
+## Stan faktyczny archiwum źródłowego (odkryty 2027-01-01)
+
+Bucket `mecze-archiwum` (połączenie potwierdzone w CI, runy `test-tigris`)
+nie trzyma jeszcze danych w docelowym układzie powyżej — faktyczny stan:
+
+- prefiks `mecze/`, jeden obiekt per kraj: `mecze/<slug>.json`
+  (np. `mecze/poland.json`, ~29,91 MB, `application/json`),
+- plik per kraj = obiekt JSON o kluczach `generated_at`, `demo`, `count`,
+  `matches[]` (pełne kursy),
+- manifest/indeks per kraj (slug jak w kluczach obiektów, m.in. osobne
+  `england`/`scotland`/`wales`/`usa`): `date` (2026-12-30 / 2026-12-31),
+  `note` = „FAZA 2 lokalnie (DE), pelne kursy --all-odds”,
+  `origin` = `local-de`.
+
+Traktuj ten układ jako **surową warstwę wejściową (read-only)**: inwentaryzacja
+i sonda schematu idą przez `src/inventory.py` (`--list` bez pobierania treści,
+`--probe-key` dla schematu `matches`). Normalizacja zapisuje dopiero
+pochodne pod docelowymi kluczami powyżej, z zachowaną proweniencją
+(`generated_at` pliku + `date`/`note`/`origin` manifestu). Nigdy nie
+nadpisuj obiektów `mecze/<kraj>.json` ani manifestu.
+
 ## Format JSON
 
 Każdy plik niesie `schema_version`; format listy rekordów:

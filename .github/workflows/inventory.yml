@@ -1,0 +1,79 @@
+name: Tigris inventory and schema probe
+
+# Ręczna inwentaryzacja bucketa (samo listowanie, bez pobierania treści)
+# oraz sonda schematu wskazanych plików JSON (np. mecze/poland.json).
+# Sekrety jak w test-tigris.yml: Settings -> Secrets and variables -> Actions
+#   TIGRIS_ENDPOINT, TIGRIS_REGION, TIGRIS_ACCESS_KEY_ID,
+#   TIGRIS_SECRET_ACCESS_KEY, TIGRIS_BUCKET (opcjonalnie TIGRIS_PREFIX)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Tryb: list = inwentaryzacja, probe = sonda schematu plików"
+        required: true
+        type: choice
+        options:
+          - list
+          - probe
+        default: list
+      prefix:
+        description: "Prefiks do listowania (tryb list; domyślnie mecze/)"
+        required: false
+        type: string
+        default: "mecze/"
+      probe_keys:
+        description: "Klucze do sondy, oddzielone przecinkami (tryb probe), np. mecze/poland.json,mecze/england.json"
+        required: false
+        type: string
+        default: "mecze/poland.json"
+
+permissions:
+  contents: read
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: python -m src.tigris_client --config-check --no-dotenv
+
+      - name: Inventory or schema probe
+        run: |
+          if [ "${{ inputs.mode }}" = "probe" ]; then
+            IFS=',' read -ra KEYS <<< "${{ inputs.probe_keys }}"
+            ARGS=()
+            for key in "${KEYS[@]}"; do
+              key="$(echo "$key" | xargs)"
+              if [ -n "$key" ]; then ARGS+=(--probe-key "$key"); fi
+            done
+            python -m src.inventory "${ARGS[@]}" --no-dotenv
+          else
+            python -m src.inventory --list --prefix "${{ inputs.prefix }}" --no-dotenv
+          fi
