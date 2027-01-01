@@ -236,18 +236,22 @@ def _clamp_exp_arg(value: float) -> float:
 def _lambdas(
     fit: FitResult, home: str, away: str
 ) -> tuple[float, float]:
+    # defence_home[k] = słabość obrony k u siebie (więcej = więcej traci);
+    # defence_away[k] = słabość na wyjeździe. Słabość obrony przeciwnika
+    # podnosi λ, więc ją dodajemy: λ gospodarza zależy od defence_away gościa,
+    # a λ gościa od defence_home gospodarza.
     lam_home = math.exp(
         _clamp_exp_arg(
             fit.base_home
             + fit.attack_home.get(home, 0.0)
-            - fit.defence_home.get(away, 0.0)
+            + fit.defence_away.get(away, 0.0)
         )
     )
     lam_away = math.exp(
         _clamp_exp_arg(
             fit.base_away
             + fit.attack_away.get(away, 0.0)
-            - fit.defence_away.get(home, 0.0)
+            + fit.defence_home.get(home, 0.0)
         )
     )
     return lam_home, lam_away
@@ -397,8 +401,8 @@ def fit_poisson_dc(
 
     def lam_pair(hi: int, ai: int) -> tuple[float, float]:
         return (
-            math.exp(_clamp_exp_arg(base_home + att_home[hi] - def_home[ai])),
-            math.exp(_clamp_exp_arg(base_away + att_away[ai] - def_away[hi])),
+            math.exp(_clamp_exp_arg(base_home + att_home[hi] + def_away[ai])),
+            math.exp(_clamp_exp_arg(base_away + att_away[ai] + def_home[hi])),
         )
 
     cycles = 0
@@ -465,15 +469,18 @@ def fit_poisson_dc(
         att_away = [v - mean_att_away for v in att_away]
         def_home = [v - mean_def_home for v in def_home]
         def_away = [v - mean_def_away for v in def_away]
-        base_home += mean_att_home - mean_def_home
-        base_away += mean_att_away - mean_def_away
+        # λh = bh + att_home + defence_away; λa = ba + attack_away + defence_home.
+        # Po centrowaniu (odejmujemy średnie) bazy pochłaniają sumy tych średnich,
+        # żeby lambdy się nie zmieniły.
+        base_home += mean_att_home + mean_def_away
+        base_away += mean_att_away + mean_def_home
         if max_delta < _FIT_TOL:
             break
 
     def lam_final(hi: int, ai: int) -> tuple[float, float]:
         return (
-            math.exp(_clamp_exp_arg(base_home + att_home[hi] - def_home[ai])),
-            math.exp(_clamp_exp_arg(base_away + att_away[ai] - def_away[hi])),
+            math.exp(_clamp_exp_arg(base_home + att_home[hi] + def_away[ai])),
+            math.exp(_clamp_exp_arg(base_away + att_away[ai] + def_home[hi])),
         )
 
     pair_stats = []

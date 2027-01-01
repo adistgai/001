@@ -141,6 +141,81 @@ def test_fit_recovers_strong_home_team():
     assert pred["p_home"] > pred["p_away"]
 
 
+def test_fit_keeps_home_and_away_defence_separate():
+    # Wall traci 0 goli u siebie, wiele na wyjeździe; Leaky odwrotnie.
+    pattern = [
+        ("Wall", "Attacker", 2, 0),
+        ("Attacker", "Wall", 3, 1),
+        ("Leaky", "Attacker", 0, 3),
+        ("Attacker", "Leaky", 1, 0),
+        ("Wall", "Attacker", 1, 0),
+        ("Attacker", "Wall", 2, 1),
+        ("Leaky", "Attacker", 1, 2),
+        ("Attacker", "Leaky", 0, 0),
+    ]
+    train = [
+        match(day, home, away, hg, ag)
+        for day in range(64)
+        for home, away, hg, ag in [pattern[day % len(pattern)]]
+    ]
+    fit = fit_poisson_dc(train)
+    assert fit.defence_home["Wall"] < fit.defence_home["Leaky"]
+    assert fit.defence_away["Wall"] > fit.defence_away["Leaky"]
+    # Attacker strzela mniej na wyjeździe u Walla niż u Leaky'ego...
+    assert predict_match(fit, "Wall", "Attacker")["lam_away"] < predict_match(
+        fit, "Leaky", "Attacker"
+    )["lam_away"]
+    # ...a u siebie więcej przeciw Wall (słaba obrona wyjazdowa) niż przeciw Leaky.
+    assert predict_match(fit, "Attacker", "Wall")["lam_home"] > predict_match(
+        fit, "Attacker", "Leaky"
+    )["lam_home"]
+
+
+def test_fit_on_many_teams_recovers_goal_levels():
+    import random
+
+    rng = random.Random(42)
+    teams = [f"T{i}" for i in range(20)]
+    true_att = {team: rng.uniform(-0.5, 0.5) for team in teams}
+    true_def = {team: rng.uniform(-0.5, 0.5) for team in teams}
+
+    def poisson(lam):
+        limit = math.exp(-lam)
+        k, p = 0, 1.0
+        while True:
+            p *= rng.random()
+            if p <= limit:
+                return k
+            k += 1
+
+    matches = []
+    day = 0
+    for _season in range(6):
+        for home in teams:
+            for away in teams:
+                if home == away:
+                    continue
+                lam_home = math.exp(math.log(1.45) + true_att[home] - true_def[away])
+                lam_away = math.exp(math.log(1.15) + true_att[away] - true_def[home])
+                matches.append(
+                    match(day, home, away, poisson(lam_home), poisson(lam_away))
+                )
+                day += 1
+    fit = fit_poisson_dc(matches)
+    assert 1.0 < math.exp(fit.base_home) < 1.9
+    assert 0.8 < math.exp(fit.base_away) < 1.7
+    pred_home = sum(
+        predict_match(fit, m.home, m.away)["lam_home"] for m in matches
+    ) / len(matches)
+    pred_away = sum(
+        predict_match(fit, m.home, m.away)["lam_away"] for m in matches
+    ) / len(matches)
+    actual_home = sum(m.home_goals for m in matches) / len(matches)
+    actual_away = sum(m.away_goals for m in matches) / len(matches)
+    assert 0.85 < pred_home / actual_home < 1.15
+    assert 0.85 < pred_away / actual_away < 1.15
+
+
 def test_select_matches_filters_duplicates_unplayed_and_league():
     records = [
         record(0),
