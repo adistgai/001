@@ -1,0 +1,2087 @@
+Analizy DAWID (normalized/v1):
+  bucket: mecze-archiwum
+  include_duplicates: False
+  [albania] records_in_file=1568, used=1568, played=1552, unplayed=16, duplicate_marked=0
+    FT: 1=42.0% (652), X=29.1% (451), 2=28.9% (449)
+    HT: 1=31.4%, X=47.6%, 2=21.0%
+    goals_avg: FT home=1.244, away=0.999, total=2.244; HT home=0.558, away=0.41
+    total_goals_dist: {'0': 169, '1': 380, '2': 405, '3': 302, '4': 165, '5': 87, '6+': 44}
+    BTTS=45.7%, over1.5=64.6%, over2.5=38.5%, over3.5=19.1%, clean_home=36.2%, clean_away=29.0%
+    HT->FT: {'1->1': 385, '1->2': 26, '1->X': 76, '2->1': 27, '2->2': 231, '2->X': 68, 'X->1': 240, 'X->2': 192, 'X->X': 307}
+    scorers_completeness: {'exact': 1341, 'missing': 42, 'partial': 169, 'unplayed': 16}
+    scorers_exact: matches=1341, goal_entries=2860, distinct_players=589, top=[('Balaj Bekim', 50), ('Vila Lorenco', 41), ('Xhixha Redon', 41), ('Bregu Dejvi', 41), ('Guindo Saliou', 38), ('Lushkja Regi', 32), ('Kallaku Sherif', 31), ('Shkurtaj Vasil', 31), ('Seferi Taulant', 26), ('Mensah Alfred', 25)]
+    odds_be: complete=1171 (75.5% played), mean_overround=10.59%, devig 1/X/2=42.1%/28.5%/29.4%
+    by_book: matches=1171 (75.5% played)
+    leagues:
+      [Abissnet Superiore] played=1552, FT 1/X/2=42.0%/29.1%/28.9%, avg_total=2.244, BTTS=45.7%, over2.5=38.5%
+    levels:
+      [unclassified] played=1552, FT 1/X/2=42.0%/29.1%/28.9%, avg_total=2.244, BTTS=45.7%, over2.5=38.5%
+  [algeria] records_in_file=7132, used=7132, played=7029, unplayed=103, duplicate_marked=0
+    FT: 1=52.5% (3693), X=27.4% (1927), 2=20.0% (1409)
+    HT: 1=35.6%, X=48.9%, 2=15.5%
+    goals_avg: FT home=1.384, away=0.819, total=2.203; HT home=0.613, away=0.347
+    total_goals_dist: {'0': 853, '1': 1825, '2': 1660, '3': 1373, '4': 722, '5': 377, '6+': 219}
+    BTTS=42.9%, over1.5=61.9%, over2.5=38.3%, over3.5=18.8%, clean_home=45.6%, clean_away=23.7%
+    HT->FT: {'1->1': 1986, '1->2': 67, '1->X': 269, '2->1': 121, '2->2': 667, '2->X': 225, 'X->1': 1297, 'X->2': 570, 'X->X': 1326}
+    scorers_completeness: {'exact': 3793, 'missing': 2337, 'partial': 899, 'unplayed': 103}
+    scorers_exact: matches=3793, goal_entries=6756, distinct_players=1560, top=[('Merzougui Kheiredine', 52), ('Benayad Mourad', 45), ('Hachoud Abderrahmane', 44), ('Naidji Zakaria', 44), ('Belkacemi Ismail', 44), ('Abid Amine', 43), ('Frioui Samy', 43), ('Nadji Rachid', 39), ('Mahious Aimen', 37), ('Souibaa Mohamed', 37)]
+    odds_be: complete=5548 (78.9% played), mean_overround=10.8%, devig 1/X/2=48.8%/28.2%/23.0%
+    by_book: matches=5541 (78.8% played)
+    leagues:
+      [Ligue 1] played=3587, FT 1/X/2=51.5%/29.2%/19.3%, avg_total=2.146, BTTS=42.7%, over2.5=36.7%
+      [Ligue 2] played=3442, FT 1/X/2=53.6%/25.6%/20.8%, avg_total=2.263, BTTS=43.1%, over2.5=39.9%
+    levels:
+      [L1] played=3587, FT 1/X/2=51.5%/29.2%/19.3%, avg_total=2.146, BTTS=42.7%, over2.5=36.7%
+      [unclassified] played=3442, FT 1/X/2=53.6%/25.6%/20.8%, avg_total=2.263, BTTS=43.1%, over2.5=39.9%
+  [andorra] records_in_file=875, used=875, played=836, unplayed=39, duplicate_marked=0
+    FT: 1=40.7% (340), X=21.4% (179), 2=37.9% (317)
+    HT: 1=32.1%, X=38.4%, 2=29.5%
+    goals_avg: FT home=1.53, away=1.438, total=2.968; HT home=0.661, away=0.615
+    total_goals_dist: {'0': 55, '1': 119, '2': 205, '3': 173, '4': 132, '5': 76, '6+': 76}
+    BTTS=46.1%, over1.5=79.2%, over2.5=54.7%, over3.5=34.0%, clean_home=30.9%, clean_away=29.7%
+    HT->FT: {'1->1': 215, '1->2': 17, '1->X': 35, '2->1': 13, '2->2': 202, '2->X': 31, 'X->1': 111, 'X->2': 97, 'X->X': 112}
+    scorers_completeness: {'exact': 710, 'missing': 13, 'partial': 113, 'unplayed': 39}
+    scorers_exact: matches=710, goal_entries=2011, distinct_players=480, top=[('Lopez Guillaume', 85), ('Piloto Rodrigo', 38), ('Andreu Sascha', 37), ('Soldevila Genis', 30), ('Novoa Cristian', 29), ('Berlanga Domi', 28), ('Artigas Gerard', 26), ('Chouaib Faysal', 23), ('Leon Armando', 23), ('Najera Diego', 23)]
+    odds_be: complete=674 (80.6% played), mean_overround=10.13%, devig 1/X/2=42.0%/20.5%/37.5%
+    by_book: matches=674 (80.6% played)
+    leagues:
+      [Primera Divisio] played=836, FT 1/X/2=40.7%/21.4%/37.9%, avg_total=2.968, BTTS=46.1%, over2.5=54.7%
+    levels:
+      [unclassified] played=836, FT 1/X/2=40.7%/21.4%/37.9%, avg_total=2.968, BTTS=46.1%, over2.5=54.7%
+  [angola] records_in_file=1523, used=1523, played=1476, unplayed=47, duplicate_marked=0
+    FT: 1=45.4% (670), X=29.5% (436), 2=25.1% (370)
+    HT: 1=33.2%, X=46.9%, 2=19.8%
+    goals_avg: FT home=1.258, away=0.843, total=2.102; HT home=0.586, away=0.367
+    total_goals_dist: {'0': 193, '1': 372, '2': 393, '3': 280, '4': 137, '5': 65, '6+': 36}
+    BTTS=39.4%, over1.5=61.7%, over2.5=35.1%, over3.5=16.1%, clean_home=43.6%, clean_away=30.0%
+    HT->FT: {'1->1': 326, '1->2': 7, '1->X': 59, '2->1': 18, '2->2': 161, '2->X': 55, 'X->1': 177, 'X->2': 118, 'X->X': 259}
+    scorers_completeness: {'exact': 500, 'missing': 938, 'partial': 38, 'unplayed': 47}
+    scorers_exact: matches=500, goal_entries=706, distinct_players=264, top=[('Kaporal', 17), ('Mussa', 13), ('Benarfa', 13), ('Julinho', 12), ('Tiago Azulao', 12), ('Dabanda', 11), ('Betinho', 10), ('Karanga', 9), ('Emmanuel', 9), ('Aparicio Pedro', 9)]
+    odds_be: complete=535 (36.2% played), mean_overround=10.5%, devig 1/X/2=46.6%/27.4%/26.0%
+    by_book: matches=535 (36.2% played)
+    leagues:
+      [Girabola] played=1476, FT 1/X/2=45.4%/29.5%/25.1%, avg_total=2.102, BTTS=39.4%, over2.5=35.1%
+    levels:
+      [unclassified] played=1476, FT 1/X/2=45.4%/29.5%/25.1%, avg_total=2.102, BTTS=39.4%, over2.5=35.1%
+  [argentina] records_in_file=20092, used=20092, played=19658, unplayed=434, duplicate_marked=0
+    FT: 1=43.7% (8592), X=30.9% (6071), 2=25.4% (4995)
+    HT: 1=31.2%, X=48.5%, 2=20.3%
+    goals_avg: FT home=1.235, away=0.895, total=2.13; HT home=0.546, away=0.395
+    total_goals_dist: {'0': 2626, '1': 4663, '2': 5246, '3': 3757, '4': 2028, '5': 878, '6+': 460}
+    BTTS=42.6%, over1.5=62.9%, over2.5=36.2%, over3.5=17.1%, clean_home=41.6%, clean_away=29.2%
+    HT->FT: {'1->1': 4927, '1->2': 246, '1->X': 960, '2->1': 409, '2->2': 2694, '2->X': 886, 'X->1': 3252, 'X->2': 2053, 'X->X': 4223}
+    scorers_completeness: {'exact': 15218, 'missing': 2287, 'partial': 2153, 'unplayed': 434}
+    scorers_exact: matches=15218, goal_entries=29265, distinct_players=5301, top=[('Rodriguez Luis', 76), ('Fernandez Nicolas', 66), ('Vegetti Pablo', 65), ('Aguirre Diego', 64), ('Herrera Jonathan', 62), ('Avalos Gabriel', 60), ('Romero Braian', 58), ('Magnin Pablo', 56), ('Sand Jose', 56), ('Velazquez Javier', 55)]
+    odds_be: complete=19219 (97.8% played), mean_overround=10.35%, devig 1/X/2=42.2%/30.2%/27.5%
+    by_book: matches=18840 (95.8% played)
+    leagues:
+      [Torneo Betano] played=7231, FT 1/X/2=43.8%/29.6%/26.6%, avg_total=2.248, BTTS=45.3%, over2.5=39.4%
+      [Primera B Nacional] played=4467, FT 1/X/2=43.0%/32.8%/24.2%, avg_total=2.069, BTTS=42.0%, over2.5=33.7%
+      [Torneo Federal] played=3614, FT 1/X/2=50.2%/29.5%/20.3%, avg_total=2.062, BTTS=38.9%, over2.5=34.9%
+      [Primera B] played=2886, FT 1/X/2=38.9%/32.7%/28.3%, avg_total=2.05, BTTS=42.6%, over2.5=34.6%
+      [Primera C] played=1460, FT 1/X/2=38.6%/31.3%/30.1%, avg_total=2.062, BTTS=39.9%, over2.5=34.9%
+    levels:
+      [unclassified] played=19658, FT 1/X/2=43.7%/30.9%/25.4%, avg_total=2.13, BTTS=42.6%, over2.5=36.2%
+  [armenia] records_in_file=1760, used=1760, played=1672, unplayed=88, duplicate_marked=0
+    FT: 1=42.2% (706), X=23.1% (386), 2=34.7% (580)
+    HT: 1=31.3%, X=43.2%, 2=25.4%
+    goals_avg: FT home=1.395, away=1.193, total=2.588; HT home=0.617, away=0.516
+    total_goals_dist: {'0': 146, '1': 340, '2': 384, '3': 366, '4': 222, '5': 115, '6+': 99}
+    BTTS=45.8%, over1.5=70.9%, over2.5=48.0%, over3.5=26.1%, clean_home=33.9%, clean_away=29.1%
+    HT->FT: {'1->1': 425, '1->2': 32, '1->X': 67, '2->1': 33, '2->2': 325, '2->X': 67, 'X->1': 248, 'X->2': 223, 'X->X': 252}
+    scorers_completeness: {'exact': 1392, 'missing': 20, 'partial': 260, 'unplayed': 88}
+    scorers_exact: matches=1392, goal_entries=3296, distinct_players=721, top=[('Otubanjo Yusuf', 59), ('Manasyan Mihran', 47), ('Harutyunyan Gegham', 45), ('Desire Jonel', 37), ('Miranyan Artur', 35), ('Yenne Tenton', 34), ('Yedigaryan Artak', 33), ('Kone Mory', 31), ('Nenadovic Uros', 30), ('Badoyan Zaven', 29)]
+    odds_be: complete=1476 (88.3% played), mean_overround=10.82%, devig 1/X/2=41.0%/25.0%/34.0%
+    by_book: matches=1476 (88.3% played)
+    leagues:
+      [Premier League] played=1672, FT 1/X/2=42.2%/23.1%/34.7%, avg_total=2.588, BTTS=45.8%, over2.5=48.0%
+    levels:
+      [L1] played=1672, FT 1/X/2=42.2%/23.1%/34.7%, avg_total=2.588, BTTS=45.8%, over2.5=48.0%
+  [australia] records_in_file=17689, used=17669, played=16957, unplayed=712, duplicate_marked=20
+    FT: 1=44.4% (7536), X=18.8% (3184), 2=36.8% (6237)
+    HT: 1=34.8%, X=34.9%, 2=30.3%
+    goals_avg: FT home=1.803, away=1.588, total=3.392; HT home=0.796, away=0.709
+    total_goals_dist: {'0': 636, '1': 2157, '2': 3081, '3': 3798, '4': 2888, '5': 2128, '6+': 2269}
+    BTTS=59.3%, over1.5=83.5%, over2.5=65.4%, over3.5=43.0%, clean_home=24.3%, clean_away=20.2%
+    HT->FT: {'1->1': 4529, '1->2': 451, '1->X': 683, '2->1': 510, '2->2': 3711, '2->X': 708, 'X->1': 2175, 'X->2': 1802, 'X->X': 1691}
+    scorers_completeness: {'exact': 13024, 'missing': 1619, 'partial': 2314, 'unplayed': 712}
+    scorers_exact: matches=13024, goal_entries=41721, distinct_players=6180, top=[('Crowley Braedyn', 138), ('Pengelly Andrew', 128), ('Nicol Daryl', 125), ('Urosevski Alec', 120), ('Salmon Alex', 109), ('Morton Nicholas', 105), ('Maclaren Jamie', 101), ('Thurtell Matt', 100), ('Berisha Besart', 100), ('Fornaroli Bruno', 92)]
+    odds_be: complete=15193 (89.6% played), mean_overround=10.09%, devig 1/X/2=42.3%/22.6%/35.1%
+    by_book: matches=15175 (89.5% played)
+    leagues:
+      [A-League] played=2784, FT 1/X/2=44.8%/24.0%/31.1%, avg_total=2.922, BTTS=58.0%, over2.5=56.4%
+      [NPL Victoria] played=2018, FT 1/X/2=44.2%/19.1%/36.7%, avg_total=3.124, BTTS=55.3%, over2.5=59.7%
+      [NPL NSW] played=1685, FT 1/X/2=44.0%/19.8%/36.1%, avg_total=3.134, BTTS=55.8%, over2.5=60.1%
+      [NPL Queensland] played=1553, FT 1/X/2=43.9%/15.7%/40.4%, avg_total=3.801, BTTS=61.5%, over2.5=72.5%
+      [NPL Western Australia] played=1436, FT 1/X/2=42.5%/20.2%/37.3%, avg_total=3.513, BTTS=61.1%, over2.5=68.2%
+      [NPL South Australia] played=1375, FT 1/X/2=42.8%/20.5%/36.7%, avg_total=3.314, BTTS=59.6%, over2.5=64.7%
+      [NPL Northern NSW] played=1169, FT 1/X/2=41.5%/16.6%/41.9%, avg_total=3.464, BTTS=59.5%, over2.5=67.8%
+      [NPL ACT] played=809, FT 1/X/2=46.2%/14.2%/39.6%, avg_total=3.833, BTTS=61.1%, over2.5=74.7%
+      [Northern NSW State League] played=788, FT 1/X/2=44.4%/15.6%/40.0%, avg_total=3.739, BTTS=61.3%, over2.5=71.2%
+      [NPL Tasmania] played=765, FT 1/X/2=46.8%/11.4%/41.8%, avg_total=4.255, BTTS=59.5%, over2.5=77.4%
+      [NSW League One] played=724, FT 1/X/2=43.9%/21.8%/34.3%, avg_total=3.286, BTTS=61.6%, over2.5=64.2%
+      [Victoria Premier League] played=545, FT 1/X/2=47.3%/18.9%/33.8%, avg_total=3.501, BTTS=62.9%, over2.5=69.0%
+      [SA State League] played=414, FT 1/X/2=51.0%/14.3%/34.8%, avg_total=3.329, BTTS=57.0%, over2.5=66.4%
+      [Queensland Premier League] played=403, FT 1/X/2=48.6%/15.9%/35.5%, avg_total=3.675, BTTS=62.8%, over2.5=71.2%
+      [WA State League] played=403, FT 1/X/2=46.4%/16.1%/37.5%, avg_total=3.531, BTTS=66.0%, over2.5=69.5%
+      [Capital Premier League] played=86, FT 1/X/2=41.9%/14.0%/44.2%, avg_total=4.267, BTTS=66.3%, over2.5=80.2%
+    levels:
+      [unclassified] played=16957, FT 1/X/2=44.4%/18.8%/36.8%, avg_total=3.392, BTTS=59.3%, over2.5=65.4%
+  [austria] records_in_file=18324, used=18324, played=17745, unplayed=579, duplicate_marked=0
+    FT: 1=45.3% (8039), X=22.9% (4063), 2=31.8% (5643)
+    HT: 1=35.4%, X=38.1%, 2=26.5%
+    goals_avg: FT home=1.735, away=1.377, total=3.112; HT home=0.77, away=0.615
+    total_goals_dist: {'0': 1004, '1': 2338, '2': 3833, '3': 3778, '4': 3142, '5': 1818, '6+': 1832}
+    BTTS=55.4%, over1.5=81.2%, over2.5=59.6%, over3.5=38.3%, clean_home=28.7%, clean_away=21.5%
+    HT->FT: {'1->1': 4595, '1->2': 366, '1->X': 764, '2->1': 412, '2->2': 3115, '2->X': 772, 'X->1': 2269, 'X->2': 1736, 'X->X': 2165}
+    scorers_completeness: {'exact': 11084, 'missing': 4958, 'partial': 1703, 'unplayed': 579}
+    scorers_exact: matches=11084, goal_entries=31756, distinct_players=4125, top=[('Ronivaldo', 131), ('Tadic Dario', 121), ('Alar Deni', 102), ('Soriano Jonathan', 94), ('Pink Markus', 90), ('Pecirep Darijo', 89), ('Peham David', 88), ('Wimmleitner Fabian', 88), ('Hosiner Philipp', 88), ('Hirschhofer Thomas', 86)]
+    odds_be: complete=16802 (94.7% played), mean_overround=10.51%, devig 1/X/2=43.6%/24.5%/32.0%
+    by_book: matches=16802 (94.7% played)
+    leagues:
+      [2 Liga] played=4077, FT 1/X/2=43.5%/23.2%/33.4%, avg_total=2.953, BTTS=55.2%, over2.5=57.4%
+      [Regionalliga East] played=3858, FT 1/X/2=44.8%/23.5%/31.6%, avg_total=3.132, BTTS=56.5%, over2.5=60.6%
+      [Tipico Bundesliga] played=3637, FT 1/X/2=43.7%/25.4%/30.9%, avg_total=2.885, BTTS=53.0%, over2.5=54.5%
+      [Regionalliga Central] played=3367, FT 1/X/2=47.7%/21.1%/31.2%, avg_total=3.296, BTTS=56.6%, over2.5=61.8%
+      [Regionalliga West] played=2806, FT 1/X/2=47.8%/20.6%/31.6%, avg_total=3.391, BTTS=55.8%, over2.5=65.2%
+    levels:
+      [unclassified] played=17745, FT 1/X/2=45.3%/22.9%/31.8%, avg_total=3.112, BTTS=55.4%, over2.5=59.6%
+  [azerbaijan] records_in_file=2545, used=2545, played=2476, unplayed=69, duplicate_marked=0
+    FT: 1=42.8% (1060), X=24.8% (613), 2=32.4% (803)
+    HT: 1=32.1%, X=43.4%, 2=24.5%
+    goals_avg: FT home=1.399, away=1.164, total=2.564; HT home=0.625, away=0.492
+    total_goals_dist: {'0': 214, '1': 487, '2': 603, '3': 523, '4': 351, '5': 179, '6+': 119}
+    BTTS=46.2%, over1.5=71.7%, over2.5=47.3%, over3.5=26.2%, clean_home=34.4%, clean_away=28.1%
+    HT->FT: {'1->1': 637, '1->2': 50, '1->X': 107, '2->1': 62, '2->2': 444, '2->X': 100, 'X->1': 361, 'X->2': 306, 'X->X': 405}
+    scorers_completeness: {'exact': 2051, 'missing': 44, 'partial': 381, 'unplayed': 69}
+    scorers_exact: matches=2051, goal_entries=4887, distinct_players=957, top=[('Volkovi Davit', 57), ('Mickels Joy-Lance', 56), ('Ozobic Filip', 52), ('Emreli Mahir', 49), ('Qurbanly Musa', 42), ('Zoubir Abdellah', 41), ('Alasgarov Namiq', 38), ('Tagiyev Elshad', 38), ('Ramazanov Agabala', 38), ('Leandro Andrade', 34)]
+    odds_be: complete=2216 (89.5% played), mean_overround=10.45%, devig 1/X/2=41.3%/25.6%/33.0%
+    by_book: matches=2216 (89.5% played)
+    leagues:
+      [Premier League] played=1804, FT 1/X/2=41.6%/25.7%/32.6%, avg_total=2.463, BTTS=45.6%, over2.5=45.1%
+      [I Liqa] played=672, FT 1/X/2=46.0%/22.2%/31.8%, avg_total=2.835, BTTS=47.9%, over2.5=53.3%
+    levels:
+      [L1] played=1804, FT 1/X/2=41.6%/25.7%/32.6%, avg_total=2.463, BTTS=45.6%, over2.5=45.1%
+      [unclassified] played=672, FT 1/X/2=46.0%/22.2%/31.8%, avg_total=2.835, BTTS=47.9%, over2.5=53.3%
+  [bahrain] records_in_file=1442, used=1442, played=1440, unplayed=2, duplicate_marked=0
+    FT: 1=36.5% (525), X=26.9% (388), 2=36.6% (527)
+    HT: 1=27.2%, X=44.8%, 2=28.0%
+    goals_avg: FT home=1.351, away=1.29, total=2.64; HT home=0.559, away=0.573
+    total_goals_dist: {'0': 128, '1': 259, '2': 348, '3': 307, '4': 193, '5': 125, '6+': 80}
+    BTTS=52.4%, over1.5=73.1%, over2.5=49.0%, over3.5=27.6%, clean_home=28.3%, clean_away=28.1%
+    HT->FT: {'1->1': 279, '1->2': 37, '1->X': 76, '2->1': 43, '2->2': 286, '2->X': 74, 'X->1': 203, 'X->2': 203, 'X->X': 238}
+    scorers_completeness: {'exact': 1036, 'missing': 265, 'partial': 139, 'unplayed': 2}
+    scorers_exact: matches=1036, goal_entries=2542, distinct_players=641, top=[('Al Romaihi Mohamed', 57), ('Abdullatif Ismaeel', 51), ('Thiago Fernandes', 48), ('Abduljabbar Mahdi', 44), ('Al Aswad Komail', 44), ('Al Husaini Sami', 43), ('Juninho Piauiense', 41), ('Al Humaidan Mahdi', 39), ('Al Hashash Abdullah', 31), ('Al Malood Abdulwahab', 27)]
+    odds_be: complete=1290 (89.6% played), mean_overround=10.85%, devig 1/X/2=38.0%/26.4%/35.6%
+    by_book: matches=1289 (89.5% played)
+    leagues:
+      [Premier League] played=1440, FT 1/X/2=36.5%/26.9%/36.6%, avg_total=2.64, BTTS=52.4%, over2.5=49.0%
+    levels:
+      [L1] played=1440, FT 1/X/2=36.5%/26.9%/36.6%, avg_total=2.64, BTTS=52.4%, over2.5=49.0%
+  [bangladesh] records_in_file=907, used=907, played=787, unplayed=120, duplicate_marked=0
+    FT: 1=39.4% (310), X=25.3% (199), 2=35.3% (278)
+    HT: 1=31.4%, X=40.5%, 2=28.1%
+    goals_avg: FT home=1.525, away=1.418, total=2.943; HT home=0.677, away=0.642
+    total_goals_dist: {'0': 59, '1': 117, '2': 198, '3': 148, '4': 106, '5': 79, '6+': 80}
+    BTTS=51.3%, over1.5=77.6%, over2.5=52.5%, over3.5=33.7%, clean_home=30.2%, clean_away=25.9%
+    HT->FT: {'1->1': 204, '1->2': 10, '1->X': 33, '2->1': 10, '2->2': 167, '2->X': 44, 'X->1': 96, 'X->2': 101, 'X->X': 122}
+    scorers_completeness: {'exact': 671, 'missing': 8, 'partial': 108, 'unplayed': 120}
+    scorers_exact: matches=671, goal_entries=1863, distinct_players=423, top=[('Diabate Souleymane', 78), ('Dorielton', 42), ('Robinho', 35), ('Hossain Rakib', 29), ('Babou Pa', 28), ('Nwadialu Sunday', 26), ('Onwrebe Raphael', 24), ('Kingsley Eleta', 24), ('Fahim Mohammed', 22), ('Solomon King', 22)]
+    odds_be: complete=682 (86.7% played), mean_overround=10.19%, devig 1/X/2=40.9%/23.0%/36.2%
+    by_book: matches=682 (86.7% played)
+    leagues:
+      [Premier League] played=787, FT 1/X/2=39.4%/25.3%/35.3%, avg_total=2.943, BTTS=51.3%, over2.5=52.5%
+    levels:
+      [L1] played=787, FT 1/X/2=39.4%/25.3%/35.3%, avg_total=2.943, BTTS=51.3%, over2.5=52.5%
+  [belarus] records_in_file=938, used=938, played=936, unplayed=2, duplicate_marked=0
+    FT: 1=42.3% (396), X=23.4% (219), 2=34.3% (321)
+    HT: 1=32.4%, X=40.9%, 2=26.7%
+    goals_avg: FT home=1.385, away=1.173, total=2.558; HT home=0.63, away=0.527
+    total_goals_dist: {'0': 75, '1': 203, '2': 227, '3': 186, '4': 122, '5': 75, '6+': 48}
+    BTTS=45.5%, over1.5=70.3%, over2.5=46.0%, over3.5=26.2%, clean_home=33.3%, clean_away=29.2%
+    HT->FT: {'1->1': 250, '1->2': 18, '1->X': 35, '2->1': 23, '2->2': 182, '2->X': 45, 'X->1': 123, 'X->2': 121, 'X->X': 139}
+    scorers_completeness: {'exact': 806, 'missing': 11, 'partial': 119, 'unplayed': 2}
+    scorers_exact: matches=806, goal_entries=1937, distinct_players=462, top=[('Kortsov Egor', 36), ('Gordeychuk Mikhail', 28), ('Kovalevich Denis', 27), ('Savitskiy Pavel', 26), ('Zubovich Egor', 24), ('Vardanyan Karen', 22), ('Simanenka Timofey', 21), ('Solovey Andrey', 21), ('Shestyuk Aleksandr', 21), ('Effaghe Rody', 21)]
+    odds_be: complete=867 (92.6% played), mean_overround=10.61%, devig 1/X/2=41.0%/25.5%/33.5%
+    by_book: matches=823 (87.9% played)
+    leagues:
+      [Vysshaya Liga] played=936, FT 1/X/2=42.3%/23.4%/34.3%, avg_total=2.558, BTTS=45.5%, over2.5=46.0%
+    levels:
+      [unclassified] played=936, FT 1/X/2=42.3%/23.4%/34.3%, avg_total=2.558, BTTS=45.5%, over2.5=46.0%
+  [belgium] records_in_file=11734, used=11578, played=11472, unplayed=106, duplicate_marked=156
+    FT: 1=44.2% (5070), X=24.8% (2845), 2=31.0% (3557)
+    HT: 1=33.6%, X=40.7%, 2=25.7%
+    goals_avg: FT home=1.568, away=1.269, total=2.837; HT home=0.68, away=0.551
+    total_goals_dist: {'0': 758, '1': 1781, '2': 2643, '3': 2611, '4': 1887, '5': 1052, '6+': 740}
+    BTTS=55.2%, over1.5=77.9%, over2.5=54.8%, over3.5=32.1%, clean_home=29.4%, clean_away=22.0%
+    HT->FT: {'1->1': 2420, '1->2': 220, '1->X': 447, '2->1': 265, '2->2': 1635, '2->X': 461, 'X->1': 1347, 'X->2': 1034, 'X->X': 1354}
+    scorers_completeness: {'exact': 7494, 'missing': 2576, 'partial': 1402, 'unplayed': 106}
+    scorers_exact: matches=7494, goal_entries=19481, distinct_players=3162, top=[('Vossen Jelle', 116), ('Vanaken Hans', 112), ('Harbaoui Hamdi', 84), ('De Belder Dylan', 77), ('Mbokani Dieumerci', 67), ('Perbet Jeremy', 66), ('Depoitre Laurent', 65), ('Gano Zinho', 65), ('Refaelov Lior', 65), ('Mertens Lennart', 62)]
+    odds_be: complete=9785 (85.3% played), mean_overround=10.13%, devig 1/X/2=43.4%/25.6%/31.0%
+    by_book: matches=9784 (85.3% played)
+    leagues:
+      [Jupiler League] played=6082, FT 1/X/2=45.5%/24.4%/30.1%, avg_total=2.851, BTTS=55.4%, over2.5=54.8%
+      [Proximus League] played=4541, FT 1/X/2=42.7%/25.6%/31.6%, avg_total=2.774, BTTS=54.6%, over2.5=54.2%
+      [National Division 1 – ACFF] played=481, FT 1/X/2=40.3%/24.9%/34.7%, avg_total=2.892, BTTS=53.6%, over2.5=54.3%
+      [National Division 1 – VV] played=368, FT 1/X/2=45.4%/20.9%/33.7%, avg_total=3.329, BTTS=61.4%, over2.5=64.1%
+    levels:
+      [L1] played=849, FT 1/X/2=42.5%/23.2%/34.3%, avg_total=3.081, BTTS=57.0%, over2.5=58.5%
+      [unclassified] played=10623, FT 1/X/2=44.3%/24.9%/30.7%, avg_total=2.818, BTTS=55.0%, over2.5=54.5%
+  [bolivia] records_in_file=4014, used=4014, played=3962, unplayed=52, duplicate_marked=0
+    FT: 1=55.0% (2178), X=21.9% (868), 2=23.1% (916)
+    HT: 1=41.0%, X=38.4%, 2=20.6%
+    goals_avg: FT home=1.905, away=1.14, total=3.045; HT home=0.827, away=0.485
+    total_goals_dist: {'0': 228, '1': 587, '2': 861, '3': 876, '4': 591, '5': 422, '6+': 397}
+    BTTS=55.6%, over1.5=79.4%, over2.5=57.7%, over3.5=35.6%, clean_home=33.9%, clean_away=16.3%
+    HT->FT: {'1->1': 1353, '1->2': 85, '1->X': 187, '2->1': 150, '2->2': 495, '2->X': 169, 'X->1': 674, 'X->2': 336, 'X->X': 512}
+    scorers_completeness: {'exact': 2966, 'missing': 323, 'partial': 673, 'unplayed': 52}
+    scorers_exact: matches=2966, goal_entries=8343, distinct_players=1084, top=[('Reinoso Jair', 118), ('Saucedo Carlos', 103), ('Alvarez Gilbert', 99), ('Castillo Jose', 91), ('Callejon Juanmi', 90), ('Ramallo Rodrigo', 82), ('Riquelme Marcos', 72), ('Prost Martin', 71), ('Tobar Tommy', 69), ('Vargas Rodrigo', 69)]
+    odds_be: complete=3851 (97.2% played), mean_overround=11.14%, devig 1/X/2=52.0%/23.3%/24.7%
+    by_book: matches=3851 (97.2% played)
+    leagues:
+      [Division Profesional] played=3962, FT 1/X/2=55.0%/21.9%/23.1%, avg_total=3.045, BTTS=55.6%, over2.5=57.7%
+    levels:
+      [unclassified] played=3962, FT 1/X/2=55.0%/21.9%/23.1%, avg_total=3.045, BTTS=55.6%, over2.5=57.7%
+  [bosnia-and-herzegovina] records_in_file=5296, used=5296, played=5146, unplayed=150, duplicate_marked=0
+    FT: 1=52.7% (2711), X=23.4% (1202), 2=24.0% (1233)
+    HT: 1=39.0%, X=41.3%, 2=19.7%
+    goals_avg: FT home=1.561, away=0.965, total=2.526; HT home=0.724, away=0.423
+    total_goals_dist: {'0': 444, '1': 1079, '2': 1238, '3': 1105, '4': 669, '5': 349, '6+': 262}
+    BTTS=44.5%, over1.5=70.4%, over2.5=46.3%, over3.5=24.9%, clean_home=41.3%, clean_away=22.9%
+    HT->FT: {'1->1': 1704, '1->2': 61, '1->X': 195, '2->1': 105, '2->2': 698, '2->X': 189, 'X->1': 835, 'X->2': 451, 'X->X': 789}
+    scorers_completeness: {'exact': 4242, 'missing': 205, 'partial': 699, 'unplayed': 150}
+    scorers_exact: matches=4242, goal_entries=9983, distinct_players=1899, top=[('Bilbija Nemanja', 153), ('Krpic Sulejman', 74), ('Sikanjic Milan', 66), ('Ahmetovic Mersudin', 60), ('Hebibovic Anel', 54), ('Wagner', 52), ('Ramic Mirsad', 51), ('Velkoski Krste', 47), ('Dilaver Haris', 46), ('Mehmedovic Eldin', 45)]
+    odds_be: complete=3509 (68.2% played), mean_overround=10.73%, devig 1/X/2=48.4%/25.1%/26.5%
+    by_book: matches=3505 (68.1% played)
+    leagues:
+      [WWIN Liga BiH] played=2925, FT 1/X/2=49.5%/25.6%/24.9%, avg_total=2.383, BTTS=42.4%, over2.5=42.6%
+      [Prva Liga – RS] played=1232, FT 1/X/2=60.1%/18.9%/21.0%, avg_total=2.762, BTTS=45.4%, over2.5=51.6%
+      [Prva Liga – FbiH] played=989, FT 1/X/2=52.8%/22.3%/24.9%, avg_total=2.657, BTTS=49.7%, over2.5=50.8%
+    levels:
+      [unclassified] played=5146, FT 1/X/2=52.7%/23.4%/24.0%, avg_total=2.526, BTTS=44.5%, over2.5=46.3%
+  [brazil] records_in_file=21874, used=21874, played=21673, unplayed=201, duplicate_marked=0
+    FT: 1=48.0% (10404), X=27.9% (6047), 2=24.1% (5222)
+    HT: 1=34.6%, X=45.7%, 2=19.7%
+    goals_avg: FT home=1.432, away=0.972, total=2.404; HT home=0.639, away=0.424
+    total_goals_dist: {'0': 2045, '1': 4693, '2': 5492, '3': 4697, '4': 2631, '5': 1289, '6+': 826}
+    BTTS=48.4%, over1.5=68.9%, over2.5=43.6%, over3.5=21.9%, clean_home=38.1%, clean_away=23.0%
+    HT->FT: {'1->1': 5855, '1->2': 341, '1->X': 1111, '2->1': 502, '2->2': 2682, '2->X': 969, 'X->1': 3735, 'X->2': 2091, 'X->X': 3828}
+    scorers_completeness: {'exact': 15228, 'missing': 3939, 'partial': 2506, 'unplayed': 201}
+    scorers_exact: matches=15228, goal_entries=32565, distinct_players=4782, top=[('Vitinho', 111), ('Juninho', 109), ('Fred', 107), ('Gabriel Barbosa', 106), ('Robinho', 98), ('Paulinho', 96), ('Bruno Henrique', 96), ('Joao Paulo', 96), ('Pedro', 89), ('Luciano', 89)]
+    odds_be: complete=20352 (93.9% played), mean_overround=10.19%, devig 1/X/2=45.3%/28.0%/26.6%
+    by_book: matches=20352 (93.9% played)
+    leagues:
+      [Serie A] played=7599, FT 1/X/2=49.0%/26.8%/24.2%, avg_total=2.484, BTTS=49.7%, over2.5=45.8%
+      [Serie B] played=7222, FT 1/X/2=48.5%/27.1%/24.5%, avg_total=2.384, BTTS=48.9%, over2.5=43.6%
+      [Serie D] played=4398, FT 1/X/2=46.2%/29.2%/24.5%, avg_total=2.384, BTTS=46.3%, over2.5=42.1%
+      [Serie C] played=2454, FT 1/X/2=46.7%/31.3%/22.0%, avg_total=2.252, BTTS=46.6%, over2.5=39.1%
+    levels:
+      [L1] played=7599, FT 1/X/2=49.0%/26.8%/24.2%, avg_total=2.484, BTTS=49.7%, over2.5=45.8%
+      [unclassified] played=14074, FT 1/X/2=47.5%/28.5%/24.1%, avg_total=2.361, BTTS=47.7%, over2.5=42.4%
+  [bulgaria] records_in_file=7238, used=7238, played=6898, unplayed=340, duplicate_marked=0
+    FT: 1=47.0% (3239), X=24.1% (1665), 2=28.9% (1994)
+    HT: 1=34.2%, X=43.6%, 2=22.3%
+    goals_avg: FT home=1.428, away=1.033, total=2.461; HT home=0.638, away=0.451
+    total_goals_dist: {'0': 656, '1': 1438, '2': 1733, '3': 1423, '4': 866, '5': 489, '6+': 293}
+    BTTS=43.1%, over1.5=69.6%, over2.5=44.5%, over3.5=23.9%, clean_home=39.4%, clean_away=26.9%
+    HT->FT: {'1->1': 1799, '1->2': 82, '1->X': 251, '2->1': 116, '2->2': 1024, '2->X': 251, 'X->1': 1007, 'X->2': 695, 'X->X': 1016}
+    scorers_completeness: {'exact': 5387, 'missing': 712, 'partial': 799, 'unplayed': 340}
+    scorers_exact: matches=5387, goal_entries=12281, distinct_players=1866, top=[('Keseru Claudiu', 98), ('Kamburov Martin', 98), ('Iliev Atanas', 79), ('Yordanov Preslav', 67), ('Petkov Zhivko', 65), ('Mladenov Daniel', 65), ('Marcelinho', 62), ('Karagaren Birsent', 60), ('Nedelev Todor', 59), ('Yordanov Tonislav', 58)]
+    odds_be: complete=5808 (84.2% played), mean_overround=10.6%, devig 1/X/2=45.1%/25.7%/29.2%
+    by_book: matches=5618 (81.4% played)
+    leagues:
+      [Efbet League] played=4483, FT 1/X/2=46.7%/23.3%/30.0%, avg_total=2.476, BTTS=42.7%, over2.5=45.1%
+      [Vtora Liga] played=2415, FT 1/X/2=47.5%/25.7%/26.8%, avg_total=2.433, BTTS=44.0%, over2.5=43.4%
+    levels:
+      [unclassified] played=6898, FT 1/X/2=47.0%/24.1%/28.9%, avg_total=2.461, BTTS=43.1%, over2.5=44.5%
+  [burkina-faso] records_in_file=1626, used=1626, played=1615, unplayed=11, duplicate_marked=0
+    FT: 1=34.3% (554), X=34.6% (559), 2=31.1% (502)
+    HT: 1=25.2%, X=51.6%, 2=23.2%
+    goals_avg: FT home=0.954, away=0.877, total=1.832; HT home=0.428, away=0.401
+    total_goals_dist: {'0': 296, '1': 453, '2': 409, '3': 253, '4': 123, '5': 55, '6+': 26}
+    BTTS=36.1%, over1.5=53.6%, over2.5=28.3%, over3.5=12.6%, clean_home=42.4%, clean_away=39.9%
+    HT->FT: {'1->1': 317, '1->2': 12, '1->X': 70, '2->1': 27, '2->2': 271, '2->X': 70, 'X->1': 202, 'X->2': 206, 'X->X': 411}
+    scorers_completeness: {'exact': 1230, 'missing': 280, 'partial': 105, 'unplayed': 11}
+    scorers_exact: matches=1230, goal_entries=1993, distinct_players=565, top=[('Dah Hassamy Sansan', 20), ('Kabre Housseini', 17), ('Koutiama Yves', 17), ('Batiebo Michel', 17), ('Konate Damassi', 16), ('Traore Aboubacar', 16), ('Sow Ibrahima', 15), ('Kiemde Frank Aziz', 15), ('Wisdom James', 15), ('Ouattara Papus', 15)]
+    odds_be: complete=574 (35.5% played), mean_overround=9.94%, devig 1/X/2=39.0%/31.4%/29.6%
+    by_book: matches=574 (35.5% played)
+    leagues:
+      [Premier League] played=1615, FT 1/X/2=34.3%/34.6%/31.1%, avg_total=1.832, BTTS=36.1%, over2.5=28.3%
+    levels:
+      [L1] played=1615, FT 1/X/2=34.3%/34.6%/31.1%, avg_total=1.832, BTTS=36.1%, over2.5=28.3%
+  [cambodia] records_in_file=941, used=941, played=850, unplayed=91, duplicate_marked=0
+    FT: 1=40.4% (343), X=18.5% (157), 2=41.2% (350)
+    HT: 1=31.8%, X=37.6%, 2=30.6%
+    goals_avg: FT home=1.8, away=1.741, total=3.541; HT home=0.792, away=0.758
+    total_goals_dist: {'0': 36, '1': 103, '2': 160, '3': 161, '4': 140, '5': 97, '6+': 153}
+    BTTS=59.8%, over1.5=83.6%, over2.5=64.8%, over3.5=45.9%, clean_home=22.2%, clean_away=22.2%
+    HT->FT: {'1->1': 219, '1->2': 20, '1->X': 31, '2->1': 19, '2->2': 204, '2->X': 37, 'X->1': 105, 'X->2': 126, 'X->X': 89}
+    scorers_completeness: {'exact': 705, 'missing': 32, 'partial': 113, 'unplayed': 91}
+    scorers_exact: matches=705, goal_entries=2340, distinct_players=448, top=[('Haber Marcus', 68), ('Nieto Andres', 55), ('Mat Noron', 35), ('Lim Pisoth', 35), ('Sieng Chanthea', 31), ('Cristian', 30), ('Mbarga Privat', 29), ('Ndongo Louis Willy', 26), ('Minagawa Yusuke', 24), ('Kinoshita Reiya', 23)]
+    odds_be: complete=759 (89.3% played), mean_overround=10.07%, devig 1/X/2=42.0%/20.2%/37.8%
+    by_book: matches=759 (89.3% played)
+    leagues:
+      [CPL] played=850, FT 1/X/2=40.4%/18.5%/41.2%, avg_total=3.541, BTTS=59.8%, over2.5=64.8%
+    levels:
+      [unclassified] played=850, FT 1/X/2=40.4%/18.5%/41.2%, avg_total=3.541, BTTS=59.8%, over2.5=64.8%
+  [cameroon] records_in_file=2385, used=2385, played=2310, unplayed=75, duplicate_marked=0
+    FT: 1=41.0% (947), X=30.9% (713), 2=28.1% (650)
+    HT: 1=27.9%, X=49.8%, 2=22.3%
+    goals_avg: FT home=1.195, away=0.955, total=2.15; HT home=0.526, away=0.443
+    total_goals_dist: {'0': 331, '1': 556, '2': 575, '3': 434, '4': 226, '5': 117, '6+': 71}
+    BTTS=42.5%, over1.5=61.6%, over2.5=36.7%, over3.5=17.9%, clean_home=39.6%, clean_away=32.3%
+    HT->FT: {'1->1': 442, '1->2': 22, '1->X': 87, '2->1': 34, '2->2': 329, '2->X': 77, 'X->1': 299, 'X->2': 217, 'X->X': 469}
+    scorers_completeness: {'exact': 970, 'missing': 1178, 'partial': 162, 'unplayed': 75}
+    scorers_exact: matches=970, goal_entries=1567, distinct_players=629, top=[('Kooh Jules', 23), ('Blaise Ndiforchu', 21), ('Kache Boris', 19), ('Edzimbii Patrick', 17), ('Nji Richmond', 17), ('Sindjo Brice', 16), ('Eyango Jean', 15), ('Yougouda Carlos', 13), ('Kada Marius', 13), ('Daura Serges', 13)]
+    odds_be: complete=1958 (84.8% played), mean_overround=10.73%, devig 1/X/2=40.5%/30.7%/28.8%
+    by_book: matches=1956 (84.7% played)
+    leagues:
+      [Elite One] played=2310, FT 1/X/2=41.0%/30.9%/28.1%, avg_total=2.15, BTTS=42.5%, over2.5=36.7%
+    levels:
+      [unclassified] played=2310, FT 1/X/2=41.0%/30.9%/28.1%, avg_total=2.15, BTTS=42.5%, over2.5=36.7%
+  [canada] records_in_file=919, used=919, played=830, unplayed=89, duplicate_marked=0
+    FT: 1=44.1% (366), X=25.9% (215), 2=30.0% (249)
+    HT: 1=31.7%, X=41.8%, 2=26.5%
+    goals_avg: FT home=1.466, away=1.224, total=2.69; HT home=0.596, away=0.553
+    total_goals_dist: {'0': 52, '1': 151, '2': 201, '3': 194, '4': 131, '5': 58, '6+': 43}
+    BTTS=54.7%, over1.5=75.5%, over2.5=51.3%, over3.5=28.0%, clean_home=29.4%, clean_away=22.2%
+    HT->FT: {'1->1': 210, '1->2': 11, '1->X': 42, '2->1': 26, '2->2': 149, '2->X': 45, 'X->1': 130, 'X->2': 89, 'X->X': 128}
+    scorers_completeness: {'exact': 682, 'missing': 15, 'partial': 133, 'unplayed': 89}
+    scorers_exact: matches=682, goal_entries=1708, distinct_players=350, top=[('Campbell Terran', 42), ('Diaz Alejandro', 40), ('Salter Samuel', 38), ('Warschewski Tobias', 33), ('Musse Ali', 31), ('Camargo Sergio', 30), ('Borges Tristan', 29), ('Wright Brian', 28), ('Tabla Ballou', 27), ('Ongaro Easton', 24)]
+    odds_be: complete=788 (94.9% played), mean_overround=9.94%, devig 1/X/2=41.5%/26.7%/31.9%
+    by_book: matches=788 (94.9% played)
+    leagues:
+      [Canadian Premier League] played=830, FT 1/X/2=44.1%/25.9%/30.0%, avg_total=2.69, BTTS=54.7%, over2.5=51.3%
+    levels:
+      [unclassified] played=830, FT 1/X/2=44.1%/25.9%/30.0%, avg_total=2.69, BTTS=54.7%, over2.5=51.3%
+  [chile] records_in_file=9940, used=9929, played=9725, unplayed=204, duplicate_marked=11
+    FT: 1=45.2% (4395), X=26.1% (2541), 2=28.7% (2789)
+    HT: 1=33.3%, X=43.8%, 2=22.9%
+    goals_avg: FT home=1.506, away=1.169, total=2.675; HT home=0.661, away=0.503
+    total_goals_dist: {'0': 720, '1': 1813, '2': 2304, '3': 2159, '4': 1365, '5': 812, '6+': 552}
+    BTTS=54.8%, over1.5=74.0%, over2.5=50.3%, over3.5=28.1%, clean_home=30.9%, clean_away=21.7%
+    HT->FT: {'1->1': 2528, '1->2': 210, '1->X': 495, '2->1': 265, '2->2': 1496, '2->X': 455, 'X->1': 1587, 'X->2': 1075, 'X->X': 1587}
+    scorers_completeness: {'exact': 6367, 'missing': 2284, 'partial': 1074, 'unplayed': 204}
+    scorers_exact: matches=6367, goal_entries=15246, distinct_players=2098, top=[('Rubio Patricio', 104), ('Paredes Esteban', 90), ('Zampedri Fernando', 89), ('Ramos Alvaro', 82), ('Benegas Leandro', 78), ('Altamirano Lionel', 72), ('Sosa Gonzalo', 71), ('Tapia Gonzalo', 69), ('Gotti Gustavo', 68), ('Larrivey Joaquin', 66)]
+    odds_be: complete=8581 (88.2% played), mean_overround=11.24%, devig 1/X/2=43.4%/27.4%/29.2%
+    by_book: matches=8499 (87.4% played)
+    leagues:
+      [Primera Division] played=5619, FT 1/X/2=46.0%/25.0%/29.0%, avg_total=2.792, BTTS=56.9%, over2.5=53.3%
+      [Primera B] played=3028, FT 1/X/2=44.9%/28.7%/26.5%, avg_total=2.491, BTTS=51.5%, over2.5=45.4%
+      [Segunda Division] played=1078, FT 1/X/2=41.7%/25.1%/33.1%, avg_total=2.582, BTTS=53.5%, over2.5=48.1%
+    levels:
+      [L1] played=5619, FT 1/X/2=46.0%/25.0%/29.0%, avg_total=2.792, BTTS=56.9%, over2.5=53.3%
+      [unclassified] played=4106, FT 1/X/2=44.1%/27.7%/28.2%, avg_total=2.515, BTTS=52.0%, over2.5=46.1%
+  [china] records_in_file=7966, used=7965, played=7776, unplayed=189, duplicate_marked=1
+    FT: 1=43.8% (3406), X=26.5% (2063), 2=29.7% (2307)
+    HT: 1=33.1%, X=42.4%, 2=24.5%
+    goals_avg: FT home=1.486, away=1.192, total=2.678; HT home=0.651, away=0.526
+    total_goals_dist: {'0': 638, '1': 1405, '2': 1839, '3': 1709, '4': 1071, '5': 619, '6+': 495}
+    BTTS=52.9%, over1.5=73.7%, over2.5=50.1%, over3.5=28.1%, clean_home=31.7%, clean_away=23.6%
+    HT->FT: {'1->1': 2045, '1->2': 145, '1->X': 381, '2->1': 183, '2->2': 1326, '2->X': 398, 'X->1': 1178, 'X->2': 836, 'X->X': 1284}
+    scorers_completeness: {'exact': 6492, 'missing': 212, 'partial': 1072, 'unplayed': 189}
+    scorers_exact: matches=6492, goal_entries=16245, distinct_players=2517, top=[('Mushekwi Nyasha', 145), ('Wu Lei', 126), ('Elkeson', 101), ('Tan Long', 89), ('Taty Maritu Oscar', 67), ('Zahavi Eran', 67), ('Ricardo Goulart', 63), ('Cryzan', 62), ('Acheampong Frank', 60), ('Gao Lin', 60)]
+    odds_be: complete=7265 (93.4% played), mean_overround=10.32%, devig 1/X/2=43.1%/25.3%/31.6%
+    by_book: matches=7265 (93.4% played)
+    leagues:
+      [Super League] played=3511, FT 1/X/2=45.6%/25.9%/28.5%, avg_total=2.89, BTTS=57.2%, over2.5=55.3%
+      [Jia League] played=2677, FT 1/X/2=44.1%/25.9%/30.0%, avg_total=2.639, BTTS=52.1%, over2.5=49.0%
+      [Yi League] played=1588, FT 1/X/2=39.4%/29.0%/31.7%, avg_total=2.278, BTTS=44.7%, over2.5=40.3%
+    levels:
+      [unclassified] played=7776, FT 1/X/2=43.8%/26.5%/29.7%, avg_total=2.678, BTTS=52.9%, over2.5=50.1%
+  [colombia] records_in_file=9194, used=9194, played=8923, unplayed=271, duplicate_marked=0
+    FT: 1=46.5% (4152), X=29.6% (2641), 2=23.9% (2130)
+    HT: 1=34.2%, X=46.1%, 2=19.7%
+    goals_avg: FT home=1.383, away=0.957, total=2.34; HT home=0.641, away=0.433
+    total_goals_dist: {'0': 884, '1': 1989, '2': 2314, '3': 1855, '4': 1104, '5': 500, '6+': 277}
+    BTTS=48.6%, over1.5=67.8%, over2.5=41.9%, over3.5=21.1%, clean_home=38.0%, clean_away=23.3%
+    HT->FT: {'1->1': 2424, '1->2': 149, '1->X': 478, '2->1': 183, '2->2': 1120, '2->X': 457, 'X->1': 1542, 'X->2': 860, 'X->X': 1706}
+    scorers_completeness: {'exact': 6427, 'missing': 1241, 'partial': 1255, 'unplayed': 271}
+    scorers_exact: matches=6427, goal_entries=13480, distinct_players=1993, top=[('Moreno Dayro', 133), ('Perez Marco', 90), ('Castro Leonardo', 86), ('Cano German', 86), ('Caicedo Juan', 77), ('Morelo Wilson', 76), ('Duque Jefferson', 73), ('Del Valle Ayron', 64), ('Rangel Michael', 61), ('Uribe Fernando', 61)]
+    odds_be: complete=8447 (94.7% played), mean_overround=10.86%, devig 1/X/2=45.1%/28.4%/26.5%
+    by_book: matches=8447 (94.7% played)
+    leagues:
+      [Liga Aguila] played=7145, FT 1/X/2=47.1%/29.7%/23.1%, avg_total=2.355, BTTS=49.4%, over2.5=42.5%
+      [Torneo Aguila] played=1778, FT 1/X/2=44.1%/29.1%/26.8%, avg_total=2.28, BTTS=45.3%, over2.5=39.5%
+    levels:
+      [unclassified] played=8923, FT 1/X/2=46.5%/29.6%/23.9%, avg_total=2.34, BTTS=48.6%, over2.5=41.9%
+  [costa-rica] records_in_file=6664, used=6664, played=6397, unplayed=267, duplicate_marked=0
+    FT: 1=46.7% (2988), X=25.8% (1650), 2=27.5% (1759)
+    HT: 1=35.8%, X=40.2%, 2=24.0%
+    goals_avg: FT home=1.605, away=1.192, total=2.797; HT home=0.724, away=0.532
+    total_goals_dist: {'0': 414, '1': 1083, '2': 1511, '3': 1473, '4': 925, '5': 553, '6+': 438}
+    BTTS=55.6%, over1.5=76.6%, over2.5=53.0%, over3.5=30.0%, clean_home=30.8%, clean_away=20.1%
+    HT->FT: {'1->1': 1564, '1->2': 103, '1->X': 303, '2->1': 158, '2->2': 864, '2->X': 300, 'X->1': 855, 'X->2': 548, 'X->X': 813}
+    scorers_completeness: {'exact': 4810, 'missing': 910, 'partial': 677, 'unplayed': 267}
+    scorers_exact: matches=4810, goal_entries=12539, distinct_players=1522, top=[('Venegas Johan', 116), ('Hernandez Marcel', 116), ('Rodriguez Ariel', 116), ('McDonald Jonathan', 112), ('Arrieta Jairo', 100), ('Nunez Anderson', 91), ('Moya Jonathan', 91), ('Ruiz Yendrick', 89), ('Montiel Rodolfo', 81), ('Colindres Daniel', 79)]
+    odds_be: complete=5038 (78.8% played), mean_overround=10.71%, devig 1/X/2=44.1%/26.0%/29.9%
+    by_book: matches=5038 (78.8% played)
+    leagues:
+      [Primera Division] played=3819, FT 1/X/2=47.0%/26.4%/26.6%, avg_total=2.698, BTTS=53.5%, over2.5=50.8%
+      [Liga de Ascenso] played=2578, FT 1/X/2=46.3%/24.9%/28.8%, avg_total=2.943, BTTS=58.6%, over2.5=56.2%
+    levels:
+      [L1] played=3819, FT 1/X/2=47.0%/26.4%/26.6%, avg_total=2.698, BTTS=53.5%, over2.5=50.8%
+      [unclassified] played=2578, FT 1/X/2=46.3%/24.9%/28.8%, avg_total=2.943, BTTS=58.6%, over2.5=56.2%
+  [croatia] records_in_file=6022, used=6018, played=5901, unplayed=117, duplicate_marked=4
+    FT: 1=46.5% (2746), X=24.8% (1465), 2=28.6% (1690)
+    HT: 1=35.2%, X=41.4%, 2=23.4%
+    goals_avg: FT home=1.507, away=1.12, total=2.627; HT home=0.675, away=0.49
+    total_goals_dist: {'0': 461, '1': 1112, '2': 1435, '3': 1276, '4': 859, '5': 452, '6+': 306}
+    BTTS=48.8%, over1.5=73.3%, over2.5=49.0%, over3.5=27.4%, clean_home=34.9%, clean_away=24.1%
+    HT->FT: {'1->1': 1640, '1->2': 108, '1->X': 299, '2->1': 167, '2->2': 933, '2->X': 260, 'X->1': 902, 'X->2': 624, 'X->X': 884}
+    scorers_completeness: {'exact': 4831, 'missing': 244, 'partial': 826, 'unplayed': 117}
+    scorers_exact: matches=4831, goal_entries=11945, distinct_players=2113, top=[('Maric Nikola', 77), ('Caktas Mijo', 77), ('Livaja Marko', 76), ('Andrijasevic Franko', 67), ('Soudani El Arbi', 67), ('Orsic Mislav', 62), ('Krstanovic Ivan', 60), ('Gavranovic Mario', 60), ('Cop Duje', 58), ('Beljo Dion', 57)]
+    odds_be: complete=5367 (91.0% played), mean_overround=10.48%, devig 1/X/2=44.6%/25.9%/29.5%
+    by_book: matches=5367 (91.0% played)
+    leagues:
+      [HNL] played=2635, FT 1/X/2=45.4%/25.3%/29.3%, avg_total=2.62, BTTS=48.5%, over2.5=49.0%
+      [Prva NL] played=2179, FT 1/X/2=47.4%/25.9%/26.7%, avg_total=2.484, BTTS=48.0%, over2.5=45.9%
+      [Druga NL] played=1087, FT 1/X/2=47.5%/21.5%/31.0%, avg_total=2.929, BTTS=51.1%, over2.5=55.4%
+    levels:
+      [unclassified] played=5901, FT 1/X/2=46.5%/24.8%/28.6%, avg_total=2.627, BTTS=48.8%, over2.5=49.0%
+  [cyprus] records_in_file=4410, used=4410, played=4366, unplayed=44, duplicate_marked=0
+    FT: 1=44.1% (1924), X=23.6% (1029), 2=32.4% (1413)
+    HT: 1=32.3%, X=39.6%, 2=28.1%
+    goals_avg: FT home=1.466, away=1.212, total=2.678; HT home=0.649, away=0.563
+    total_goals_dist: {'0': 330, '1': 807, '2': 1014, '3': 1005, '4': 631, '5': 317, '6+': 262}
+    BTTS=48.9%, over1.5=74.0%, over2.5=50.7%, over3.5=27.7%, clean_home=32.8%, clean_away=25.9%
+    HT->FT: {'1->1': 874, '1->2': 69, '1->X': 131, '2->1': 94, '2->2': 679, '2->X': 161, 'X->1': 481, 'X->2': 346, 'X->X': 488}
+    scorers_completeness: {'exact': 2809, 'missing': 1022, 'partial': 535, 'unplayed': 44}
+    scorers_exact: matches=2809, goal_entries=6881, distinct_players=1407, top=[('Trickovski Ivan', 81), ('Papoulis Fotis', 73), ('Derbyshire Matt', 53), ('Sadik Berat', 49), ('Makris Andreas', 47), ('Jairo', 47), ('Schembri Andre', 43), ('Sotiriou Pieros', 41), ('Zelaya Emilio', 41), ('Alves Andre', 41)]
+    odds_be: complete=4137 (94.8% played), mean_overround=11.2%, devig 1/X/2=42.6%/25.0%/32.4%
+    by_book: matches=4137 (94.8% played)
+    leagues:
+      [Cyprus League] played=4366, FT 1/X/2=44.1%/23.6%/32.4%, avg_total=2.678, BTTS=48.9%, over2.5=50.7%
+    levels:
+      [L1] played=4366, FT 1/X/2=44.1%/23.6%/32.4%, avg_total=2.678, BTTS=48.9%, over2.5=50.7%
+  [czech-republic] records_in_file=14101, used=14101, played=13054, unplayed=1047, duplicate_marked=0
+    FT: 1=47.2% (6161), X=23.7% (3099), 2=29.1% (3794)
+    HT: 1=36.4%, X=39.2%, 2=24.4%
+    goals_avg: FT home=1.624, away=1.197, total=2.822; HT home=0.741, away=0.543
+    total_goals_dist: {'0': 934, '1': 2166, '2': 2989, '3': 2818, '4': 2029, '5': 1174, '6+': 944}
+    BTTS=51.7%, over1.5=76.3%, over2.5=53.4%, over3.5=31.8%, clean_home=33.0%, clean_away=22.5%
+    HT->FT: {'1->1': 3817, '1->2': 240, '1->X': 578, '2->1': 318, '2->2': 2215, '2->X': 573, 'X->1': 1876, 'X->2': 1258, 'X->X': 1861}
+    scorers_completeness: {'exact': 10567, 'missing': 610, 'partial': 1877, 'unplayed': 1047}
+    scorers_exact: matches=10567, goal_entries=27944, distinct_players=3654, top=[('Lafata David', 129), ('Reznicek Jakub', 115), ('Krc Ales', 101), ('Komenda Tomas', 96), ('Dedic Rene', 89), ('Chramosta Jan', 88), ('Skoda Milan', 86), ('Silny Jan', 80), ('Tecl Stanislav', 80), ('Chory Tomas', 78)]
+    odds_be: complete=12140 (93.0% played), mean_overround=10.71%, devig 1/X/2=45.6%/25.1%/29.3%
+    by_book: matches=12139 (93.0% played)
+    leagues:
+      [1 Liga] played=5036, FT 1/X/2=46.9%/25.1%/27.9%, avg_total=2.644, BTTS=48.8%, over2.5=49.4%
+      [Division 2] played=4355, FT 1/X/2=47.0%/25.4%/27.5%, avg_total=2.679, BTTS=51.2%, over2.5=50.1%
+      [MSFL] played=2639, FT 1/X/2=46.4%/21.2%/32.4%, avg_total=3.206, BTTS=56.1%, over2.5=62.3%
+      [CFL – Group B] played=520, FT 1/X/2=52.1%/15.2%/32.7%, avg_total=3.287, BTTS=57.7%, over2.5=62.7%
+      [CFL – Group A] played=504, FT 1/X/2=50.6%/17.1%/32.3%, avg_total=3.347, BTTS=56.5%, over2.5=64.9%
+    levels:
+      [L2] played=4355, FT 1/X/2=47.0%/25.4%/27.5%, avg_total=2.679, BTTS=51.2%, over2.5=50.1%
+      [unclassified] played=8699, FT 1/X/2=47.3%/22.9%/29.8%, avg_total=2.894, BTTS=52.0%, over2.5=55.0%
+  [denmark] records_in_file=10394, used=10378, played=10279, unplayed=99, duplicate_marked=16
+    FT: 1=42.4% (4355), X=25.5% (2625), 2=32.1% (3299)
+    HT: 1=33.5%, X=39.8%, 2=26.6%
+    goals_avg: FT home=1.536, away=1.308, total=2.844; HT home=0.685, away=0.571
+    total_goals_dist: {'0': 682, '1': 1605, '2': 2411, '3': 2255, '4': 1672, '5': 933, '6+': 721}
+    BTTS=55.2%, over1.5=77.8%, over2.5=54.3%, over3.5=32.4%, clean_home=28.7%, clean_away=22.8%
+    HT->FT: {'1->1': 2168, '1->2': 205, '1->X': 478, '2->1': 233, '2->2': 1565, '2->X': 464, 'X->1': 1170, 'X->2': 955, 'X->X': 1261}
+    scorers_completeness: {'exact': 7425, 'missing': 1868, 'partial': 986, 'unplayed': 99}
+    scorers_exact: matches=7425, goal_entries=19653, distinct_players=2624, top=[('Mortensen Patrick', 120), ('Helenius Nicklas', 86), ('Jacobsen Anders', 82), ('Schwartz Ronnie', 75), ('Albers Andreas', 75), ('Kjaer Jeppe', 67), ("N'Doye Dame", 67), ('Dalgaard Thomas', 65), ('Christensen Frederik', 64), ('Gytkjaer Frederik', 64)]
+    odds_be: complete=9789 (95.2% played), mean_overround=10.74%, devig 1/X/2=41.9%/25.9%/32.3%
+    by_book: matches=9789 (95.2% played)
+    leagues:
+      [Superliga] played=4023, FT 1/X/2=43.3%/26.1%/30.6%, avg_total=2.782, BTTS=55.7%, over2.5=53.3%
+      [1st Division] played=3934, FT 1/X/2=41.7%/25.9%/32.4%, avg_total=2.843, BTTS=54.1%, over2.5=54.4%
+      [2nd Division] played=1267, FT 1/X/2=40.6%/24.3%/35.0%, avg_total=2.868, BTTS=55.6%, over2.5=55.1%
+      [3rd Division] played=1055, FT 1/X/2=43.6%/23.4%/33.0%, avg_total=3.052, BTTS=56.5%, over2.5=57.0%
+    levels:
+      [L1] played=3934, FT 1/X/2=41.7%/25.9%/32.4%, avg_total=2.843, BTTS=54.1%, over2.5=54.4%
+      [L2] played=1267, FT 1/X/2=40.6%/24.3%/35.0%, avg_total=2.868, BTTS=55.6%, over2.5=55.1%
+      [L3] played=1055, FT 1/X/2=43.6%/23.4%/33.0%, avg_total=3.052, BTTS=56.5%, over2.5=57.0%
+      [unclassified] played=4023, FT 1/X/2=43.3%/26.1%/30.6%, avg_total=2.782, BTTS=55.7%, over2.5=53.3%
+  [dominican-republic] records_in_file=432, used=432, played=419, unplayed=13, duplicate_marked=0
+    FT: 1=42.0% (176), X=27.2% (114), 2=30.8% (129)
+    HT: 1=34.8%, X=40.6%, 2=24.6%
+    goals_avg: FT home=1.396, away=1.208, total=2.604; HT home=0.685, away=0.554
+    total_goals_dist: {'0': 49, '1': 83, '2': 75, '3': 92, '4': 65, '5': 30, '6+': 25}
+    BTTS=46.8%, over1.5=68.5%, over2.5=50.6%, over3.5=28.6%, clean_home=35.6%, clean_away=29.4%
+    HT->FT: {'1->1': 119, '1->2': 4, '1->X': 23, '2->1': 8, '2->2': 79, '2->X': 16, 'X->1': 49, 'X->2': 46, 'X->X': 75}
+    scorers_completeness: {'exact': 362, 'missing': 9, 'partial': 48, 'unplayed': 13}
+    scorers_exact: matches=362, goal_entries=891, distinct_players=234, top=[('Jamesley Daniel', 36), ('Beccera Oscar', 30), ('Espinal Luis', 29), ('Correa Rivaldo', 27), ('Ascona Gustavo', 26), ('Angeles Juan', 19), ('Diaz Juan', 18), ('Batista Darly', 15), ('Gomez Anyelo', 14), ('Peralta Yunior Manuel', 13)]
+    odds_be: complete=323 (77.1% played), mean_overround=10.71%, devig 1/X/2=41.4%/25.7%/32.9%
+    by_book: matches=323 (77.1% played)
+    leagues:
+      [LDF] played=419, FT 1/X/2=42.0%/27.2%/30.8%, avg_total=2.604, BTTS=46.8%, over2.5=50.6%
+    levels:
+      [unclassified] played=419, FT 1/X/2=42.0%/27.2%/30.8%, avg_total=2.604, BTTS=46.8%, over2.5=50.6%
+  [ecuador] records_in_file=6629, used=6629, played=6503, unplayed=126, duplicate_marked=0
+    FT: 1=46.7% (3039), X=28.0% (1823), 2=25.2% (1641)
+    HT: 1=34.9%, X=44.1%, 2=21.0%
+    goals_avg: FT home=1.447, away=1.004, total=2.451; HT home=0.655, away=0.444
+    total_goals_dist: {'0': 616, '1': 1340, '2': 1629, '3': 1398, '4': 835, '5': 428, '6+': 257}
+    BTTS=49.3%, over1.5=69.9%, over2.5=44.9%, over3.5=23.4%, clean_home=36.7%, clean_away=23.5%
+    HT->FT: {'1->1': 1827, '1->2': 98, '1->X': 341, '2->1': 167, '2->2': 885, '2->X': 316, 'X->1': 1043, 'X->2': 658, 'X->X': 1166}
+    scorers_completeness: {'exact': 4463, 'missing': 1258, 'partial': 782, 'unplayed': 126}
+    scorers_exact: matches=4463, goal_entries=9916, distinct_players=1567, top=[('Cifuentes Jhon', 85), ('Corozo Janner', 68), ('Estrada Michael', 63), ('Bolanos Miler', 60), ('Diaz Damian', 59), ('Parrales Miguel', 59), ('Garces Carlos', 58), ('Angulo Daniel', 58), ('Sornoza Junior', 57), ('Valencia Daniel', 57)]
+    odds_be: complete=5986 (92.0% played), mean_overround=11.34%, devig 1/X/2=45.3%/27.2%/27.5%
+    by_book: matches=5986 (92.0% played)
+    leagues:
+      [Serie A] played=5136, FT 1/X/2=47.0%/26.9%/26.1%, avg_total=2.513, BTTS=50.4%, over2.5=46.6%
+      [Serie B] played=1367, FT 1/X/2=45.8%/32.2%/22.0%, avg_total=2.221, BTTS=45.1%, over2.5=38.4%
+    levels:
+      [L1] played=5136, FT 1/X/2=47.0%/26.9%/26.1%, avg_total=2.513, BTTS=50.4%, over2.5=46.6%
+      [unclassified] played=1367, FT 1/X/2=45.8%/32.2%/22.0%, avg_total=2.221, BTTS=45.1%, over2.5=38.4%
+  [egypt] records_in_file=3984, used=3984, played=3979, unplayed=5, duplicate_marked=0
+    FT: 1=36.1% (1438), X=33.9% (1349), 2=30.0% (1192)
+    HT: 1=27.1%, X=50.0%, 2=22.9%
+    goals_avg: FT home=1.167, away=1.034, total=2.201; HT home=0.506, away=0.444
+    total_goals_dist: {'0': 548, '1': 856, '2': 1030, '3': 797, '4': 434, '5': 215, '6+': 99}
+    BTTS=46.6%, over1.5=64.7%, over2.5=38.8%, over3.5=18.8%, clean_home=35.9%, clean_away=31.3%
+    HT->FT: {'1->1': 803, '1->2': 61, '1->X': 213, '2->1': 71, '2->2': 632, '2->X': 209, 'X->1': 564, 'X->2': 498, 'X->X': 926}
+    scorers_completeness: {'exact': 3253, 'missing': 113, 'partial': 613, 'unplayed': 5}
+    scorers_exact: matches=3253, goal_entries=6459, distinct_players=1363, top=[('Hassan Hossam', 52), ('Mansy Nasser', 49), ('Sherif Mohamed', 48), ('Zizo', 46), ('Bambo Karim', 43), ('El Shahat Hussein', 42), ('Jaziri Seifeddine', 42), ('Hamdi Marwan', 39), ('Hamdi Mohamed', 37), ('Rayan Ahmed', 37)]
+    odds_be: complete=3935 (98.9% played), mean_overround=10.31%, devig 1/X/2=38.3%/30.3%/31.4%
+    by_book: matches=3935 (98.9% played)
+    leagues:
+      [Premier League] played=2815, FT 1/X/2=35.7%/33.7%/30.6%, avg_total=2.264, BTTS=47.8%, over2.5=40.1%
+      [Division 2] played=1164, FT 1/X/2=37.2%/34.5%/28.4%, avg_total=2.048, BTTS=43.7%, over2.5=35.7%
+    levels:
+      [L1] played=2815, FT 1/X/2=35.7%/33.7%/30.6%, avg_total=2.264, BTTS=47.8%, over2.5=40.1%
+      [L2] played=1164, FT 1/X/2=37.2%/34.5%/28.4%, avg_total=2.048, BTTS=43.7%, over2.5=35.7%
+  [el-salvador] records_in_file=2907, used=2907, played=2732, unplayed=175, duplicate_marked=0
+    FT: 1=40.8% (1116), X=29.8% (815), 2=29.3% (801)
+    HT: 1=30.1%, X=45.7%, 2=24.2%
+    goals_avg: FT home=1.372, away=1.131, total=2.503; HT home=0.593, away=0.498
+    total_goals_dist: {'0': 283, '1': 531, '2': 652, '3': 559, '4': 377, '5': 220, '6+': 110}
+    BTTS=51.6%, over1.5=70.2%, over2.5=46.3%, over3.5=25.9%, clean_home=33.1%, clean_away=25.7%
+    HT->FT: {'1->1': 631, '1->2': 47, '1->X': 144, '2->1': 65, '2->2': 453, '2->X': 143, 'X->1': 419, 'X->2': 301, 'X->X': 528}
+    scorers_completeness: {'exact': 2339, 'missing': 28, 'partial': 365, 'unplayed': 175}
+    scorers_exact: matches=2339, goal_entries=5430, distinct_players=774, top=[('Zelaya Rodolfo', 83), ('Mauricio Emerson', 65), ('Munoz Nicolas', 59), ('Argueta Juan Carlos', 58), ('Mercado Michell', 55), ('Williams Jomal', 55), ('Portillo Juan', 55), ('Salazar Carlos', 54), ('Diaz Bladimir', 54), ('Medrano Edgar', 50)]
+    odds_be: complete=2553 (93.4% played), mean_overround=10.33%, devig 1/X/2=42.6%/27.8%/29.7%
+    by_book: matches=2553 (93.4% played)
+    leagues:
+      [Primera Division] played=2732, FT 1/X/2=40.8%/29.8%/29.3%, avg_total=2.503, BTTS=51.6%, over2.5=46.3%
+    levels:
+      [L1] played=2732, FT 1/X/2=40.8%/29.8%/29.3%, avg_total=2.503, BTTS=51.6%, over2.5=46.3%
+  [england] records_in_file=70308, used=70308, played=67006, unplayed=3302, duplicate_marked=0
+    FT: 1=43.4% (29099), X=25.2% (16885), 2=31.4% (21022)
+    HT: 1=33.6%, X=40.4%, 2=26.0%
+    goals_avg: FT home=1.506, away=1.235, total=2.741; HT home=0.675, away=0.55
+    total_goals_dist: {'0': 4480, '1': 11768, '2': 16027, '3': 15059, '4': 9972, '5': 5689, '6+': 4011}
+    BTTS=53.6%, over1.5=75.8%, over2.5=51.8%, over3.5=29.4%, clean_home=30.1%, clean_away=23.0%
+    HT->FT: {'1->1': 15628, '1->2': 1356, '1->X': 3116, '2->1': 1704, '2->2': 10742, '2->X': 3117, 'X->1': 8654, 'X->2': 6831, 'X->X': 8694}
+    scorers_completeness: {'exact': 51720, 'missing': 7921, 'partial': 7365, 'unplayed': 3302}
+    scorers_exact: matches=51720, goal_entries=133594, distinct_players=11826, top=[('Kane Harry', 163), ('Madden Patrick', 160), ('Pearce Ollie', 159), ('Salah Mohamed', 156), ('Sharp Billy', 154), ('Vardy Jamie', 147), ('Collins James', 146), ('Harvey Tyler', 146), ('Wood Chris', 145), ('Taylor Glen', 142)]
+    odds_be: complete=65510 (97.8% played), mean_overround=10.16%, devig 1/X/2=42.3%/26.4%/31.3%
+    by_book: matches=65245 (97.4% played)
+    leagues:
+      [Championship] played=10858, FT 1/X/2=43.2%/27.4%/29.5%, avg_total=2.569, BTTS=52.1%, over2.5=47.9%
+      [League Two] played=10717, FT 1/X/2=42.0%/27.0%/31.0%, avg_total=2.561, BTTS=51.8%, over2.5=47.4%
+      [League One] played=10675, FT 1/X/2=43.4%/26.1%/30.5%, avg_total=2.619, BTTS=52.1%, over2.5=49.0%
+      [Premier League] played=7393, FT 1/X/2=45.1%/24.6%/30.3%, avg_total=2.772, BTTS=51.9%, over2.5=52.9%
+      [National League] played=5060, FT 1/X/2=42.6%/25.2%/32.3%, avg_total=2.76, BTTS=54.1%, over2.5=52.0%
+      [National League North] played=4433, FT 1/X/2=43.3%/24.4%/32.3%, avg_total=2.774, BTTS=52.6%, over2.5=53.1%
+      [National League South] played=4392, FT 1/X/2=43.2%/23.9%/32.9%, avg_total=2.866, BTTS=56.4%, over2.5=54.9%
+      [NPL Premier Division] played=3967, FT 1/X/2=43.3%/22.6%/34.0%, avg_total=2.915, BTTS=55.5%, over2.5=55.2%
+      [Isthmian League Premier Division] played=3576, FT 1/X/2=44.5%/21.3%/34.2%, avg_total=3.138, BTTS=58.2%, over2.5=61.2%
+      [Southern League Premier South] played=2981, FT 1/X/2=44.9%/22.5%/32.7%, avg_total=3.129, BTTS=59.6%, over2.5=61.6%
+      [Southern League Premier Central] played=2954, FT 1/X/2=44.8%/22.9%/32.4%, avg_total=3.011, BTTS=57.0%, over2.5=57.2%
+    levels:
+      [L1] played=7393, FT 1/X/2=45.1%/24.6%/30.3%, avg_total=2.772, BTTS=51.9%, over2.5=52.9%
+      [L2] played=10858, FT 1/X/2=43.2%/27.4%/29.5%, avg_total=2.569, BTTS=52.1%, over2.5=47.9%
+      [L3] played=10675, FT 1/X/2=43.4%/26.1%/30.5%, avg_total=2.619, BTTS=52.1%, over2.5=49.0%
+      [L4] played=10717, FT 1/X/2=42.0%/27.0%/31.0%, avg_total=2.561, BTTS=51.8%, over2.5=47.4%
+      [L5] played=5060, FT 1/X/2=42.6%/25.2%/32.3%, avg_total=2.76, BTTS=54.1%, over2.5=52.0%
+      [L6] played=8825, FT 1/X/2=43.2%/24.2%/32.6%, avg_total=2.82, BTTS=54.5%, over2.5=54.0%
+      [L7] played=7543, FT 1/X/2=43.9%/22.0%/34.1%, avg_total=3.021, BTTS=56.8%, over2.5=58.0%
+      [L8] played=5935, FT 1/X/2=44.8%/22.7%/32.5%, avg_total=3.07, BTTS=58.3%, over2.5=59.4%
+  [estonia] records_in_file=5154, used=5140, played=4952, unplayed=188, duplicate_marked=14
+    FT: 1=44.7% (2212), X=17.1% (849), 2=38.2% (1891)
+    HT: 1=36.4%, X=33.2%, 2=30.4%
+    goals_avg: FT home=1.856, away=1.598, total=3.453; HT home=0.838, away=0.715
+    total_goals_dist: {'0': 200, '1': 634, '2': 903, '3': 1023, '4': 827, '5': 628, '6+': 737}
+    BTTS=53.8%, over1.5=83.2%, over2.5=64.9%, over3.5=44.3%, clean_home=27.2%, clean_away=23.0%
+    HT->FT: {'1->1': 1487, '1->2': 128, '1->X': 171, '2->1': 123, '2->2': 1174, '2->X': 194, 'X->1': 581, 'X->2': 575, 'X->X': 475}
+    scorers_completeness: {'exact': 4014, 'missing': 104, 'partial': 834, 'unplayed': 188}
+    scorers_exact: matches=4014, goal_entries=13001, distinct_players=1507, top=[('Sappinen Rauno', 129), ('Beglarishvili Zakaria', 109), ('Volkov Aleksandr', 105), ('Gussev Vitali', 92), ('Alliku Rauno', 86), ('Subbotin Igor', 81), ('Koskor Tristan', 80), ('Ounapuu Egert', 75), ('Prosa Albert', 70), ('Purje Ats', 68)]
+    odds_be: complete=4516 (91.2% played), mean_overround=10.62%, devig 1/X/2=43.5%/19.7%/36.7%
+    by_book: matches=4516 (91.2% played)
+    leagues:
+      [Meistrliiga] played=2653, FT 1/X/2=43.2%/18.4%/38.4%, avg_total=3.179, BTTS=49.3%, over2.5=60.6%
+      [Esiliiga] played=1757, FT 1/X/2=45.1%/16.3%/38.5%, avg_total=3.675, BTTS=56.8%, over2.5=68.6%
+      [Esiliiga B] played=542, FT 1/X/2=50.2%/13.7%/36.2%, avg_total=4.074, BTTS=65.5%, over2.5=74.2%
+    levels:
+      [unclassified] played=4952, FT 1/X/2=44.7%/17.1%/38.2%, avg_total=3.453, BTTS=53.8%, over2.5=64.9%
+  [ethiopia] records_in_file=1671, used=1671, played=1652, unplayed=19, duplicate_marked=0
+    FT: 1=31.2% (515), X=34.3% (566), 2=34.6% (571)
+    HT: 1=22.8%, X=51.8%, 2=25.4%
+    goals_avg: FT home=1.012, away=1.063, total=2.074; HT home=0.432, away=0.476
+    total_goals_dist: {'0': 256, '1': 401, '2': 415, '3': 293, '4': 175, '5': 73, '6+': 39}
+    BTTS=44.0%, over1.5=60.2%, over2.5=35.1%, over3.5=17.4%, clean_home=34.7%, clean_away=36.7%
+    HT->FT: {'1->1': 277, '1->2': 33, '1->X': 67, '2->1': 29, '2->2': 297, '2->X': 93, 'X->1': 209, 'X->2': 241, 'X->X': 406}
+    scorers_completeness: {'exact': 1466, 'missing': 30, 'partial': 156, 'unplayed': 19}
+    scorers_exact: matches=1466, goal_entries=2815, distinct_players=549, top=[('Kebede Getaneh', 64), ('Sulieman Ali', 44), ('Tafesse Mesfin', 41), ('Gugsa Chernet', 39), ('Tefera Anteneh', 35), ('Bogale Yigezu', 32), ('Taddese Habtamu', 29), ('Mengistu Sintayehu', 29), ('Ouro-Agoro Ismail', 29), ('Beyene Biruk', 28)]
+    odds_be: complete=1541 (93.3% played), mean_overround=10.83%, devig 1/X/2=36.5%/31.2%/32.2%
+    by_book: matches=1541 (93.3% played)
+    leagues:
+      [Premier League] played=1652, FT 1/X/2=31.2%/34.3%/34.6%, avg_total=2.074, BTTS=44.0%, over2.5=35.1%
+    levels:
+      [L1] played=1652, FT 1/X/2=31.2%/34.3%/34.6%, avg_total=2.074, BTTS=44.0%, over2.5=35.1%
+  [faroe-islands] records_in_file=2026, used=2026, played=2023, unplayed=3, duplicate_marked=0
+    FT: 1=44.6% (902), X=20.0% (405), 2=35.4% (716)
+    HT: 1=35.1%, X=35.3%, 2=29.6%
+    goals_avg: FT home=1.763, away=1.49, total=3.253; HT home=0.775, away=0.669
+    total_goals_dist: {'0': 95, '1': 255, '2': 388, '3': 463, '4': 349, '5': 231, '6+': 242}
+    BTTS=54.8%, over1.5=82.7%, over2.5=63.5%, over3.5=40.6%, clean_home=27.5%, clean_away=22.3%
+    HT->FT: {'1->1': 558, '1->2': 43, '1->X': 74, '2->1': 49, '2->2': 432, '2->X': 88, 'X->1': 253, 'X->2': 206, 'X->X': 221}
+    scorers_completeness: {'exact': 1293, 'missing': 537, 'partial': 193, 'unplayed': 3}
+    scorers_exact: matches=1293, goal_entries=3905, distinct_players=485, top=[('Klettskard Pall', 141), ('Olsen Klaemint', 129), ('Vatnhamar Solvi', 97), ('Frederiksberg Arni', 93), ('Bjartalid Joannes', 79), ('Knudsen Petur', 67), ('Przybylski Michal', 63), ('Justinussen Adrian', 63), ('Johansen Jakup', 57), ('Jacobsen Brian', 55)]
+    odds_be: complete=1515 (74.9% played), mean_overround=11.03%, devig 1/X/2=43.7%/20.4%/35.9%
+    by_book: matches=1515 (74.9% played)
+    leagues:
+      [Premier League] played=2023, FT 1/X/2=44.6%/20.0%/35.4%, avg_total=3.253, BTTS=54.8%, over2.5=63.5%
+    levels:
+      [L1] played=2023, FT 1/X/2=44.6%/20.0%/35.4%, avg_total=3.253, BTTS=54.8%, over2.5=63.5%
+  [finland] records_in_file=9751, used=7889, played=7808, unplayed=81, duplicate_marked=1862
+    FT: 1=44.7% (3490), X=23.5% (1837), 2=31.8% (2481)
+    HT: 1=36.2%, X=38.4%, 2=25.4%
+    goals_avg: FT home=1.667, away=1.327, total=2.994; HT home=0.767, away=0.577
+    total_goals_dist: {'0': 512, '1': 1173, '2': 1749, '3': 1675, '4': 1176, '5': 768, '6+': 755}
+    BTTS=54.3%, over1.5=78.4%, over2.5=56.0%, over3.5=34.6%, clean_home=29.6%, clean_away=22.6%
+    HT->FT: {'1->1': 1882, '1->2': 157, '1->X': 323, '2->1': 178, '2->2': 1197, '2->X': 281, 'X->1': 886, 'X->2': 715, 'X->X': 902}
+    scorers_completeness: {'exact': 5626, 'missing': 1284, 'partial': 898, 'unplayed': 81}
+    scorers_exact: matches=5626, goal_entries=15865, distinct_players=2592, top=[('Multanen Kalle', 118), ('Sihvola Pekka', 72), ('Raittinen Eemeli', 70), ('Ngueukam Ariel', 67), ('Riski Roope', 66), ('Aalto Jussi', 66), ('Karjalainen Rasmus', 62), ('Huhtala Jesse', 60), ('Pennanen Petteri', 57), ('Vayrynen Tim', 57)]
+    odds_be: complete=7274 (93.2% played), mean_overround=10.58%, devig 1/X/2=43.7%/24.8%/31.5%
+    by_book: matches=7274 (93.2% played)
+    leagues:
+      [Veikkausliiga] played=3650, FT 1/X/2=43.5%/25.8%/30.7%, avg_total=2.67, BTTS=51.2%, over2.5=49.0%
+      [Ykkonen] played=2309, FT 1/X/2=44.7%/23.0%/32.2%, avg_total=3.04, BTTS=53.5%, over2.5=57.9%
+      [Kakkonen Group B] played=768, FT 1/X/2=46.6%/19.1%/34.2%, avg_total=3.559, BTTS=62.6%, over2.5=67.8%
+      [Ykkosliiga] played=617, FT 1/X/2=44.4%/23.7%/31.9%, avg_total=3.066, BTTS=57.5%, over2.5=58.5%
+      [Kakkonen Group A] played=248, FT 1/X/2=52.0%/16.9%/31.0%, avg_total=4.181, BTTS=65.3%, over2.5=77.0%
+      [Kakkonen Group C] played=216, FT 1/X/2=50.9%/13.0%/36.1%, avg_total=4.398, BTTS=64.8%, over2.5=81.0%
+    levels:
+      [unclassified] played=7808, FT 1/X/2=44.7%/23.5%/31.8%, avg_total=2.994, BTTS=54.3%, over2.5=56.0%
+  [france] records_in_file=23515, used=23494, played=22950, unplayed=544, duplicate_marked=21
+    FT: 1=43.2% (9918), X=29.0% (6666), 2=27.7% (6366)
+    HT: 1=32.5%, X=44.5%, 2=22.9%
+    goals_avg: FT home=1.391, away=1.073, total=2.464; HT home=0.618, away=0.477
+    total_goals_dist: {'0': 2268, '1': 4515, '2': 5898, '3': 4772, '4': 3036, '5': 1481, '6+': 980}
+    BTTS=49.8%, over1.5=70.4%, over2.5=44.7%, over3.5=24.0%, clean_home=35.0%, clean_away=25.1%
+    HT->FT: {'1->1': 5023, '1->2': 413, '1->X': 1068, '2->1': 448, '2->2': 3077, '2->X': 1060, 'X->1': 3109, 'X->2': 2145, 'X->X': 3643}
+    scorers_completeness: {'exact': 16912, 'missing': 3507, 'partial': 2531, 'unplayed': 544}
+    scorers_exact: matches=16912, goal_entries=38450, distinct_players=5145, top=[('Mbappe Kylian', 145), ('Lacazette Alexandre', 109), ('Ben Yedder Wissam', 104), ('Cavani Edinson', 94), ('Gomis Bafetimbi', 94), ('Delort Andy', 89), ('Laborde Gaetan', 88), ('Charbonnier Gaetan', 87), ('Tchokounte Malik', 85), ('Thauvin Florian', 83)]
+    odds_be: complete=20743 (90.4% played), mean_overround=9.59%, devig 1/X/2=42.5%/28.6%/28.9%
+    by_book: matches=20743 (90.4% played)
+    leagues:
+      [Ligue 2] played=7115, FT 1/X/2=43.2%/30.0%/26.7%, avg_total=2.389, BTTS=48.8%, over2.5=42.9%
+      [Ligue 1] played=7041, FT 1/X/2=44.3%/26.7%/28.9%, avg_total=2.584, BTTS=50.7%, over2.5=47.7%
+      [National] played=6225, FT 1/X/2=42.3%/30.6%/27.2%, avg_total=2.366, BTTS=48.6%, over2.5=42.2%
+      [National 2 – Group C] played=1004, FT 1/X/2=43.5%/28.1%/28.4%, avg_total=2.624, BTTS=52.9%, over2.5=47.9%
+      [National 2 – Group A] played=991, FT 1/X/2=42.6%/31.3%/26.1%, avg_total=2.574, BTTS=53.5%, over2.5=47.8%
+      [National 2 – Group B] played=574, FT 1/X/2=40.1%/26.7%/33.3%, avg_total=2.53, BTTS=51.9%, over2.5=47.9%
+    levels:
+      [L1] played=7041, FT 1/X/2=44.3%/26.7%/28.9%, avg_total=2.584, BTTS=50.7%, over2.5=47.7%
+      [unclassified] played=15909, FT 1/X/2=42.7%/30.1%/27.2%, avg_total=2.411, BTTS=49.4%, over2.5=43.4%
+  [gambia] records_in_file=1404, used=1404, played=1397, unplayed=7, duplicate_marked=0
+    FT: 1=33.9% (473), X=35.9% (502), 2=30.2% (422)
+    HT: 1=26.1%, X=51.6%, 2=22.3%
+    goals_avg: FT home=0.996, away=0.903, total=1.9; HT home=0.467, away=0.419
+    total_goals_dist: {'0': 246, '1': 368, '2': 366, '3': 221, '4': 121, '5': 53, '6+': 22}
+    BTTS=41.8%, over1.5=56.0%, over2.5=29.8%, over3.5=14.0%, clean_home=38.9%, clean_away=36.9%
+    HT->FT: {'1->1': 260, '1->2': 23, '1->X': 70, '2->1': 22, '2->2': 219, '2->X': 61, 'X->1': 172, 'X->2': 166, 'X->X': 361}
+    scorers_completeness: {'exact': 864, 'missing': 354, 'partial': 179, 'unplayed': 7}
+    scorers_exact: matches=864, goal_entries=1274, distinct_players=452, top=[('Baldeh Abdoulie', 21), ('Sanyang Ebou', 19), ('Bojang Sainey', 15), ('Darboe Dawda', 15), ('Touray Bakary', 14), ('Jammeh Alieu', 13), ('Barry Alieu', 13), ('Kanteh Adama', 12), ('Colley Salifu', 12), ('Jatta Modou', 11)]
+    odds_be: complete=805 (57.6% played), mean_overround=9.91%, devig 1/X/2=38.3%/31.7%/30.1%
+    by_book: matches=805 (57.6% played)
+    leagues:
+      [GFA League] played=1397, FT 1/X/2=33.9%/35.9%/30.2%, avg_total=1.9, BTTS=41.8%, over2.5=29.8%
+    levels:
+      [unclassified] played=1397, FT 1/X/2=33.9%/35.9%/30.2%, avg_total=1.9, BTTS=41.8%, over2.5=29.8%
+  [georgia] records_in_file=1834, used=1834, played=1741, unplayed=93, duplicate_marked=0
+    FT: 1=42.0% (732), X=24.8% (432), 2=33.1% (577)
+    HT: 1=32.0%, X=43.5%, 2=24.5%
+    goals_avg: FT home=1.458, away=1.254, total=2.712; HT home=0.676, away=0.553
+    total_goals_dist: {'0': 167, '1': 282, '2': 383, '3': 417, '4': 236, '5': 148, '6+': 108}
+    BTTS=50.4%, over1.5=74.2%, over2.5=52.2%, over3.5=28.3%, clean_home=32.1%, clean_away=27.2%
+    HT->FT: {'1->1': 438, '1->2': 42, '1->X': 77, '2->1': 38, '2->2': 322, '2->X': 66, 'X->1': 256, 'X->2': 213, 'X->X': 289}
+    scorers_completeness: {'exact': 1428, 'missing': 25, 'partial': 288, 'unplayed': 93}
+    scorers_exact: matches=1428, goal_entries=3569, distinct_players=632, top=[('Sikharulidze Irakli', 70), ('Pantsulaia Giorgi', 54), ('Kapanadze Tornike', 53), ('Flamarion', 49), ('Gabedava Giorgi', 38), ('Kovtalyuk Mykola', 36), ('Kokhreidze Giorgi', 34), ('Jigauri Jaba', 33), ('Ghudushauri Paata', 32), ('Tabatadze Iuri', 32)]
+    odds_be: complete=1368 (78.6% played), mean_overround=10.48%, devig 1/X/2=41.9%/25.6%/32.5%
+    by_book: matches=1368 (78.6% played)
+    leagues:
+      [Crystalbet Erovnuli Liga] played=1741, FT 1/X/2=42.0%/24.8%/33.1%, avg_total=2.712, BTTS=50.4%, over2.5=52.2%
+    levels:
+      [unclassified] played=1741, FT 1/X/2=42.0%/24.8%/33.1%, avg_total=2.712, BTTS=50.4%, over2.5=52.2%
+  [germany] records_in_file=28083, used=28052, played=27185, unplayed=867, duplicate_marked=31
+    FT: 1=43.5% (11829), X=25.2% (6858), 2=31.3% (8498)
+    HT: 1=34.1%, X=39.5%, 2=26.4%
+    goals_avg: FT home=1.624, away=1.329, total=2.952; HT home=0.72, away=0.587
+    total_goals_dist: {'0': 1760, '1': 3789, '2': 6320, '3': 5845, '4': 4641, '5': 2605, '6+': 2225}
+    BTTS=55.9%, over1.5=79.6%, over2.5=56.3%, over3.5=34.8%, clean_home=28.6%, clean_away=22.0%
+    HT->FT: {'1->1': 6891, '1->2': 581, '1->X': 1385, '2->1': 697, '2->2': 4813, '2->X': 1340, 'X->1': 3656, 'X->2': 2782, 'X->X': 3807}
+    scorers_completeness: {'exact': 22116, 'missing': 1454, 'partial': 3615, 'unplayed': 867}
+    scorers_exact: matches=22116, goal_entries=61595, distinct_players=7168, top=[('Lewandowski Robert', 234), ('Terodde Simon', 157), ('Muller Thomas', 128), ('Gomez Mario', 128), ('Reus Marco', 126), ('Engelmann Simon', 123), ('Hofmann Philipp', 94), ('Kramaric Andrej', 94), ('Kiessling Stefan', 91), ('Stoppelkamp Moritz', 88)]
+    odds_be: complete=24522 (90.2% played), mean_overround=8.48%, devig 1/X/2=42.9%/25.5%/31.6%
+    by_book: matches=24065 (88.5% played)
+    leagues:
+      [2 Bundesliga] played=6023, FT 1/X/2=43.9%/27.5%/28.5%, avg_total=2.791, BTTS=55.0%, over2.5=53.5%
+      [Bundesliga] played=5940, FT 1/X/2=44.9%/24.6%/30.5%, avg_total=3.01, BTTS=57.1%, over2.5=58.1%
+      [3 Liga] played=3592, FT 1/X/2=43.0%/25.8%/31.2%, avg_total=2.857, BTTS=56.3%, over2.5=53.8%
+      [Regionalliga Sudwest] played=3044, FT 1/X/2=42.9%/23.6%/33.5%, avg_total=3.0, BTTS=55.6%, over2.5=58.0%
+      [Regionalliga West] played=3011, FT 1/X/2=41.1%/24.9%/34.0%, avg_total=3.003, BTTS=55.3%, over2.5=56.5%
+      [Regionalliga Nordost] played=2717, FT 1/X/2=43.6%/25.0%/31.4%, avg_total=2.962, BTTS=53.7%, over2.5=55.5%
+      [Regionalliga North] played=2673, FT 1/X/2=43.7%/22.8%/33.5%, avg_total=3.19, BTTS=58.1%, over2.5=61.1%
+      [Regionalliga Bayern] played=185, FT 1/X/2=41.1%/28.6%/30.3%, avg_total=3.011, BTTS=55.7%, over2.5=55.7%
+    levels:
+      [L1] played=5940, FT 1/X/2=44.9%/24.6%/30.5%, avg_total=3.01, BTTS=57.1%, over2.5=58.1%
+      [unclassified] played=21245, FT 1/X/2=43.1%/25.4%/31.5%, avg_total=2.936, BTTS=55.6%, over2.5=55.8%
+  [ghana] records_in_file=4087, used=4087, played=3880, unplayed=207, duplicate_marked=0
+    FT: 1=57.1% (2215), X=26.6% (1032), 2=16.3% (633)
+    HT: 1=39.1%, X=46.3%, 2=14.7%
+    goals_avg: FT home=1.365, away=0.687, total=2.052; HT home=0.635, away=0.31
+    total_goals_dist: {'0': 454, '1': 1150, '2': 984, '3': 694, '4': 348, '5': 167, '6+': 83}
+    BTTS=39.4%, over1.5=58.7%, over2.5=33.3%, over3.5=15.4%, clean_home=49.9%, clean_away=22.4%
+    HT->FT: {'1->1': 1190, '1->2': 28, '1->X': 141, '2->1': 72, '2->2': 303, '2->X': 135, 'X->1': 722, 'X->2': 217, 'X->X': 670}
+    scorers_completeness: {'exact': 2566, 'missing': 881, 'partial': 433, 'unplayed': 207}
+    scorers_exact: matches=2566, goal_entries=4685, distinct_players=1193, top=[('Okrah Augustine', 51), ('Adjei Bright', 43), ('Amankona Stephen', 38), ('Yahaya Mohammed', 37), ('Kwofie Hans', 33), ('Donsu Kwasi', 27), ('Toure Ahmed (Amed)', 27), ('Annor Emmanuel', 26), ('Konkoni Hafiz', 26), ('Abagna David', 26)]
+    odds_be: complete=2492 (64.2% played), mean_overround=10.73%, devig 1/X/2=51.5%/27.7%/20.8%
+    by_book: matches=1583 (40.8% played)
+    leagues:
+      [Premier League] played=3880, FT 1/X/2=57.1%/26.6%/16.3%, avg_total=2.052, BTTS=39.4%, over2.5=33.3%
+    levels:
+      [L1] played=3880, FT 1/X/2=57.1%/26.6%/16.3%, avg_total=2.052, BTTS=39.4%, over2.5=33.3%
+  [greece] records_in_file=7283, used=7283, played=7105, unplayed=178, duplicate_marked=0
+    FT: 1=46.0% (3268), X=26.0% (1848), 2=28.0% (1989)
+    HT: 1=33.7%, X=43.8%, 2=22.4%
+    goals_avg: FT home=1.363, away=0.979, total=2.342; HT home=0.613, away=0.439
+    total_goals_dist: {'0': 722, '1': 1588, '2': 1812, '3': 1477, '4': 859, '5': 408, '6+': 239}
+    BTTS=42.2%, over1.5=67.5%, over2.5=42.0%, over3.5=21.2%, clean_home=40.2%, clean_away=27.7%
+    HT->FT: {'1->1': 1778, '1->2': 101, '1->X': 263, '2->1': 134, '2->2': 1041, '2->X': 249, 'X->1': 990, 'X->2': 649, 'X->X': 1145}
+    scorers_completeness: {'exact': 5385, 'missing': 817, 'partial': 903, 'unplayed': 178}
+    scorers_exact: matches=5385, goal_entries=11610, distinct_players=2210, top=[('Loukinas Giannis', 84), ('Athanasiadis Stefanos', 68), ('Pasas Giannis', 66), ('Manias Michalis', 66), ('El Arabi Youssef', 62), ('Manalis Georgios', 60), ('Fortounis Konstantinos', 59), ('Masouras Georgios', 56), ('Berg Marcus', 55), ('Barrales Jeronimo', 46)]
+    odds_be: complete=6786 (95.5% played), mean_overround=9.07%, devig 1/X/2=44.6%/26.5%/28.9%
+    by_book: matches=6786 (95.5% played)
+    leagues:
+      [Super League] played=4883, FT 1/X/2=46.7%/26.0%/27.4%, avg_total=2.362, BTTS=43.1%, over2.5=42.7%
+      [Super League 2] played=2222, FT 1/X/2=44.6%/26.1%/29.4%, avg_total=2.296, BTTS=40.2%, over2.5=40.5%
+    levels:
+      [unclassified] played=7105, FT 1/X/2=46.0%/26.0%/28.0%, avg_total=2.342, BTTS=42.2%, over2.5=42.0%
+  [guatemala] records_in_file=3444, used=3444, played=3310, unplayed=134, duplicate_marked=0
+    FT: 1=54.4% (1800), X=26.4% (874), 2=19.2% (636)
+    HT: 1=39.7%, X=43.7%, 2=16.6%
+    goals_avg: FT home=1.544, away=0.854, total=2.399; HT home=0.702, away=0.37
+    total_goals_dist: {'0': 330, '1': 733, '2': 811, '3': 687, '4': 414, '5': 203, '6+': 132}
+    BTTS=45.0%, over1.5=67.9%, over2.5=43.4%, over3.5=22.6%, clean_home=43.9%, clean_away=21.1%
+    HT->FT: {'1->1': 1089, '1->2': 61, '1->X': 165, '2->1': 78, '2->2': 335, '2->X': 137, 'X->1': 633, 'X->2': 240, 'X->X': 572}
+    scorers_completeness: {'exact': 3061, 'missing': 25, 'partial': 224, 'unplayed': 134}
+    scorers_exact: matches=3061, goal_entries=7059, distinct_players=889, top=[('Herrera Agustin', 129), ('Felix Carlos', 121), ('Janderson', 117), ('Martinez Nicolas', 99), ('Martinez Jose', 97), ('Guerra Edi', 77), ('Betancourth Robin', 72), ('Rotondi Matias', 65), ('Martinez Luis', 62), ('Perez Wilber', 57)]
+    odds_be: complete=3047 (92.1% played), mean_overround=10.4%, devig 1/X/2=50.4%/26.9%/22.7%
+    by_book: matches=3047 (92.1% played)
+    leagues:
+      [Liga Nacional] played=3310, FT 1/X/2=54.4%/26.4%/19.2%, avg_total=2.399, BTTS=45.0%, over2.5=43.4%
+    levels:
+      [unclassified] played=3310, FT 1/X/2=54.4%/26.4%/19.2%, avg_total=2.399, BTTS=45.0%, over2.5=43.4%
+  [honduras] records_in_file=2519, used=2519, played=2475, unplayed=44, duplicate_marked=0
+    FT: 1=45.7% (1130), X=27.9% (691), 2=26.4% (654)
+    HT: 1=35.5%, X=41.1%, 2=23.4%
+    goals_avg: FT home=1.589, away=1.167, total=2.757; HT home=0.72, away=0.524
+    total_goals_dist: {'0': 176, '1': 415, '2': 597, '3': 545, '4': 375, '5': 212, '6+': 155}
+    BTTS=55.1%, over1.5=76.1%, over2.5=52.0%, over3.5=30.0%, clean_home=30.9%, clean_away=21.1%
+    HT->FT: {'1->1': 693, '1->2': 44, '1->X': 135, '2->1': 70, '2->2': 376, '2->X': 129, 'X->1': 362, 'X->2': 228, 'X->X': 421}
+    scorers_completeness: {'exact': 1810, 'missing': 334, 'partial': 331, 'unplayed': 44}
+    scorers_exact: matches=1810, goal_entries=4583, distinct_players=637, top=[('Bengtson Jerry', 107), ('Arboleda Yustin', 103), ('Benguche Jorge', 79), ('Tejeda Angel', 74), ('Hernandez Eddie', 70), ('Martinez Rony', 67), ('Moreira Roberto', 66), ('Castillo Rubilio', 58), ('Vega Alexy', 55), ('Chirinos Michaell', 52)]
+    odds_be: complete=2314 (93.5% played), mean_overround=10.59%, devig 1/X/2=44.5%/26.1%/29.3%
+    by_book: matches=2314 (93.5% played)
+    leagues:
+      [Liga Nacional] played=2475, FT 1/X/2=45.7%/27.9%/26.4%, avg_total=2.757, BTTS=55.1%, over2.5=52.0%
+    levels:
+      [unclassified] played=2475, FT 1/X/2=45.7%/27.9%/26.4%, avg_total=2.757, BTTS=55.1%, over2.5=52.0%
+  [hong-kong] records_in_file=1053, used=1053, played=981, unplayed=72, duplicate_marked=0
+    FT: 1=42.1% (413), X=19.6% (192), 2=38.3% (376)
+    HT: 1=33.2%, X=33.3%, 2=33.4%
+    goals_avg: FT home=1.742, away=1.656, total=3.399; HT home=0.749, away=0.72
+    total_goals_dist: {'0': 40, '1': 127, '2': 164, '3': 215, '4': 179, '5': 122, '6+': 134}
+    BTTS=55.4%, over1.5=83.0%, over2.5=66.3%, over3.5=44.3%, clean_home=25.3%, clean_away=23.4%
+    HT->FT: {'1->1': 267, '1->2': 22, '1->X': 37, '2->1': 28, '2->2': 240, '2->X': 60, 'X->1': 118, 'X->2': 114, 'X->X': 95}
+    scorers_completeness: {'exact': 826, 'missing': 3, 'partial': 152, 'unplayed': 72}
+    scorers_exact: matches=826, goal_entries=2662, distinct_players=466, top=[('Camargo Everton', 84), ('Pereira Stefan', 66), ('Lucas Silva', 58), ('Bleda Manuel', 50), ('Sandro', 45), ('Paulinho', 43), ('Juninho', 36), ('Fernando', 35), ('Chan Siu-Kwan Philip', 34), ('Baffoe Noah', 33)]
+    odds_be: complete=919 (93.7% played), mean_overround=10.12%, devig 1/X/2=42.1%/20.1%/37.8%
+    by_book: matches=919 (93.7% played)
+    leagues:
+      [Premier League] played=981, FT 1/X/2=42.1%/19.6%/38.3%, avg_total=3.399, BTTS=55.4%, over2.5=66.3%
+    levels:
+      [L1] played=981, FT 1/X/2=42.1%/19.6%/38.3%, avg_total=3.399, BTTS=55.4%, over2.5=66.3%
+  [hungary] records_in_file=7778, used=7778, played=7634, unplayed=144, duplicate_marked=0
+    FT: 1=44.5% (3394), X=25.5% (1947), 2=30.0% (2293)
+    HT: 1=32.8%, X=42.6%, 2=24.6%
+    goals_avg: FT home=1.503, away=1.204, total=2.708; HT home=0.655, away=0.531
+    total_goals_dist: {'0': 563, '1': 1398, '2': 1776, '3': 1709, '4': 1105, '5': 609, '6+': 474}
+    BTTS=53.3%, over1.5=74.3%, over2.5=51.0%, over3.5=28.7%, clean_home=30.9%, clean_away=23.2%
+    HT->FT: {'1->1': 1734, '1->2': 145, '1->X': 326, '2->1': 170, '2->2': 1128, '2->X': 353, 'X->1': 1048, 'X->2': 763, 'X->X': 1047}
+    scorers_completeness: {'exact': 5630, 'missing': 993, 'partial': 1011, 'unplayed': 144}
+    scorers_exact: matches=5630, goal_entries=13915, distinct_players=1773, top=[('Bode Daniel', 109), ('Lencse Laszlo', 91), ('Lovrencsics Balazs', 87), ('Rado Andras', 74), ('Konyves Norbert', 74), ('Nikolics Nemanja', 72), ('Novak Csanad', 68), ('Varga Barnabas', 67), ('Horvath Peter', 64), ('Tischler Patrick', 64)]
+    odds_be: complete=7304 (95.7% played), mean_overround=11.19%, devig 1/X/2=42.9%/26.4%/30.7%
+    by_book: matches=7304 (95.7% played)
+    leagues:
+      [NB I] played=4189, FT 1/X/2=45.6%/25.1%/29.3%, avg_total=2.795, BTTS=55.0%, over2.5=53.4%
+      [NB II] played=3445, FT 1/X/2=43.0%/26.0%/30.9%, avg_total=2.602, BTTS=51.2%, over2.5=48.2%
+    levels:
+      [unclassified] played=7634, FT 1/X/2=44.5%/25.5%/30.0%, avg_total=2.708, BTTS=53.3%, over2.5=51.0%
+  [iceland] records_in_file=5948, used=5948, played=5792, unplayed=156, duplicate_marked=0
+    FT: 1=45.9% (2661), X=21.5% (1248), 2=32.5% (1883)
+    HT: 1=36.6%, X=35.9%, 2=27.5%
+    goals_avg: FT home=1.839, away=1.487, total=3.326; HT home=0.805, away=0.658
+    total_goals_dist: {'0': 220, '1': 699, '2': 1147, '3': 1254, '4': 1073, '5': 705, '6+': 694}
+    BTTS=62.1%, over1.5=84.1%, over2.5=64.3%, over3.5=42.7%, clean_home=23.9%, clean_away=17.8%
+    HT->FT: {'1->1': 1543, '1->2': 132, '1->X': 289, '2->1': 167, '2->2': 1056, '2->X': 253, 'X->1': 759, 'X->2': 545, 'X->X': 623}
+    scorers_completeness: {'exact': 4431, 'missing': 597, 'partial': 764, 'unplayed': 156}
+    scorers_exact: matches=4431, goal_entries=14018, distinct_players=1861, top=[('Jonsson Viktor', 117), ('Pedersen Patrick', 113), ('Adalsteinsson Elfar', 78), ('Steingrimsson Hallgrimur', 69), ('Magnusson Gudmundur', 69), ('Diouck Oumar', 69), ('Martin Gary', 69), ('Halldorsson Hilmar', 66), ('Lennon Steven', 65), ('Ingason Albert', 65)]
+    odds_be: complete=5329 (92.0% played), mean_overround=10.81%, devig 1/X/2=43.6%/23.7%/32.7%
+    by_book: matches=5329 (92.0% played)
+    leagues:
+      [Besta deild karla] played=2633, FT 1/X/2=44.4%/23.5%/32.1%, avg_total=3.227, BTTS=61.3%, over2.5=61.5%
+      [Division 1] played=1852, FT 1/X/2=46.0%/20.3%/33.7%, avg_total=3.298, BTTS=61.1%, over2.5=64.9%
+      [Division 2] played=1307, FT 1/X/2=49.0%/19.4%/31.7%, avg_total=3.565, BTTS=65.0%, over2.5=69.3%
+    levels:
+      [L1] played=1852, FT 1/X/2=46.0%/20.3%/33.7%, avg_total=3.298, BTTS=61.1%, over2.5=64.9%
+      [L2] played=1307, FT 1/X/2=49.0%/19.4%/31.7%, avg_total=3.565, BTTS=65.0%, over2.5=69.3%
+      [unclassified] played=2633, FT 1/X/2=44.4%/23.5%/32.1%, avg_total=3.227, BTTS=61.3%, over2.5=61.5%
+  [india] records_in_file=2752, used=2752, played=2687, unplayed=65, duplicate_marked=0
+    FT: 1=41.3% (1111), X=26.9% (723), 2=31.7% (853)
+    HT: 1=31.5%, X=41.7%, 2=26.8%
+    goals_avg: FT home=1.509, away=1.283, total=2.793; HT home=0.662, away=0.577
+    total_goals_dist: {'0': 208, '1': 443, '2': 636, '3': 581, '4': 399, '5': 222, '6+': 198}
+    BTTS=55.6%, over1.5=75.8%, over2.5=52.1%, over3.5=30.5%, clean_home=28.4%, clean_away=23.8%
+    HT->FT: {'1->1': 638, '1->2': 61, '1->X': 144, '2->1': 78, '2->2': 500, '2->X': 137, 'X->1': 390, 'X->2': 287, 'X->X': 437}
+    scorers_completeness: {'exact': 2009, 'missing': 325, 'partial': 353, 'unplayed': 65}
+    scorers_exact: matches=2009, goal_entries=5138, distinct_players=1175, top=[('Chhetri Sunil', 67), ('Majcen Luka', 50), ('Castaneda David', 49), ('Dicka Dipanda Aser', 48), ('Joseph Marcus', 47), ('Krishna Roy', 44), ('Ogbeche Bartholomew', 41), ('Singh Manvir', 40), ('Chhangte Lallianzuala', 38), ('Coro', 33)]
+    odds_be: complete=2395 (89.1% played), mean_overround=10.02%, devig 1/X/2=41.7%/26.2%/32.1%
+    by_book: matches=2395 (89.1% played)
+    leagues:
+      [I-League] played=1610, FT 1/X/2=41.6%/27.2%/31.2%, avg_total=2.778, BTTS=55.5%, over2.5=51.4%
+      [ISL] played=1077, FT 1/X/2=40.9%/26.5%/32.6%, avg_total=2.815, BTTS=55.8%, over2.5=53.1%
+    levels:
+      [unclassified] played=2687, FT 1/X/2=41.3%/26.9%/31.7%, avg_total=2.793, BTTS=55.6%, over2.5=52.1%
+  [indonesia] records_in_file=4050, used=4050, played=3635, unplayed=415, duplicate_marked=0
+    FT: 1=48.4% (1758), X=25.4% (924), 2=26.2% (953)
+    HT: 1=36.0%, X=41.4%, 2=22.6%
+    goals_avg: FT home=1.604, away=1.135, total=2.738; HT home=0.713, away=0.494
+    total_goals_dist: {'0': 273, '1': 669, '2': 825, '3': 771, '4': 543, '5': 323, '6+': 231}
+    BTTS=53.4%, over1.5=74.1%, over2.5=51.4%, over3.5=30.2%, clean_home=33.0%, clean_away=21.0%
+    HT->FT: {'1->1': 1082, '1->2': 67, '1->X': 159, '2->1': 101, '2->2': 547, '2->X': 175, 'X->1': 575, 'X->2': 339, 'X->X': 590}
+    scorers_completeness: {'exact': 2972, 'missing': 59, 'partial': 604, 'unplayed': 415}
+    scorers_exact: matches=2972, goal_entries=7556, distinct_players=1341, top=[('da Silva David', 89), ('Spasojevic Ilija', 71), ('Beto', 70), ('Ciro', 64), ("N'Douassel Ezechiel", 60), ('Martins Alex', 52), ('Gustavo Tocantins', 50), ('Konate Makan', 50), ('Simic Marko', 48), ('Lilipaly Stefano', 46)]
+    odds_be: complete=3552 (97.7% played), mean_overround=10.51%, devig 1/X/2=46.5%/25.3%/28.2%
+    by_book: matches=3547 (97.6% played)
+    leagues:
+      [Super League] played=2936, FT 1/X/2=48.6%/25.4%/26.0%, avg_total=2.738, BTTS=54.6%, over2.5=51.8%
+      [Championship] played=699, FT 1/X/2=47.4%/25.3%/27.3%, avg_total=2.74, BTTS=48.4%, over2.5=49.8%
+    levels:
+      [L2] played=699, FT 1/X/2=47.4%/25.3%/27.3%, avg_total=2.74, BTTS=48.4%, over2.5=49.8%
+      [unclassified] played=2936, FT 1/X/2=48.6%/25.4%/26.0%, avg_total=2.738, BTTS=54.6%, over2.5=51.8%
+  [iran] records_in_file=5770, used=5770, played=5640, unplayed=130, duplicate_marked=0
+    FT: 1=40.2% (2267), X=35.1% (1978), 2=24.7% (1395)
+    HT: 1=27.9%, X=52.5%, 2=19.6%
+    goals_avg: FT home=1.121, away=0.854, total=1.976; HT home=0.469, away=0.355
+    total_goals_dist: {'0': 925, '1': 1462, '2': 1443, '3': 975, '4': 473, '5': 237, '6+': 125}
+    BTTS=40.6%, over1.5=57.7%, over2.5=32.1%, over3.5=14.8%, clean_home=43.2%, clean_away=32.6%
+    HT->FT: {'1->1': 1228, '1->2': 62, '1->X': 281, '2->1': 95, '2->2': 728, '2->X': 278, 'X->1': 937, 'X->2': 602, 'X->X': 1413}
+    scorers_completeness: {'exact': 4357, 'missing': 684, 'partial': 599, 'unplayed': 130}
+    scorers_exact: matches=4357, goal_entries=7637, distinct_players=1337, top=[('Alipour Ali', 59), ('Moghanlou Shahriar', 55), ('Jafari Rahman', 48), ('Ghaseminejad Amin', 47), ('Hosseinzadeh Amirhossein', 46), ('Chimba', 46), ('Rezaei Reza', 43), ('Tabrizi Morteza', 38), ('Torabi Mehdi', 38), ('Alkasir Issa', 38)]
+    odds_be: complete=5152 (91.3% played), mean_overround=10.9%, devig 1/X/2=40.3%/31.2%/28.5%
+    by_book: matches=5152 (91.3% played)
+    leagues:
+      [Persian Gulf Pro League] played=3203, FT 1/X/2=38.0%/35.2%/26.8%, avg_total=2.034, BTTS=43.0%, over2.5=33.6%
+      [Azadegan League] played=2437, FT 1/X/2=43.1%/34.8%/22.1%, avg_total=1.899, BTTS=37.5%, over2.5=30.1%
+    levels:
+      [unclassified] played=5640, FT 1/X/2=40.2%/35.1%/24.7%, avg_total=1.976, BTTS=40.6%, over2.5=32.1%
+  [iraq] records_in_file=2473, used=2473, played=2447, unplayed=26, duplicate_marked=0
+    FT: 1=38.5% (943), X=32.5% (796), 2=28.9% (708)
+    HT: 1=28.0%, X=48.9%, 2=23.2%
+    goals_avg: FT home=1.174, away=1.022, total=2.196; HT home=0.514, away=0.445
+    total_goals_dist: {'0': 317, '1': 557, '2': 647, '3': 472, '4': 259, '5': 130, '6+': 65}
+    BTTS=46.4%, over1.5=64.3%, over2.5=37.8%, over3.5=18.6%, clean_home=35.5%, clean_away=31.1%
+    HT->FT: {'1->1': 496, '1->2': 40, '1->X': 146, '2->1': 56, '2->2': 388, '2->X': 122, 'X->1': 386, 'X->2': 278, 'X->X': 528}
+    scorers_completeness: {'exact': 2068, 'missing': 48, 'partial': 331, 'unplayed': 26}
+    scorers_exact: matches=2068, goal_entries=4198, distinct_players=932, top=[('Al Mawas Mahmoud', 61), ('Abdulzahra Alaa', 44), ('Abdulraheem Mohannad', 42), ('Hussein Marwan', 41), ('Hussein Aymen', 40), ('Jawad Mohammed', 35), ('Karim Sherko', 34), ('Okoronkwo Benjamin', 34), ('Ali Mohanad', 33), ('Kareem Waleed', 31)]
+    odds_be: complete=1451 (59.3% played), mean_overround=10.71%, devig 1/X/2=40.7%/29.1%/30.2%
+    by_book: matches=1451 (59.3% played)
+    leagues:
+      [Stars League] played=2447, FT 1/X/2=38.5%/32.5%/28.9%, avg_total=2.196, BTTS=46.4%, over2.5=37.8%
+    levels:
+      [unclassified] played=2447, FT 1/X/2=38.5%/32.5%/28.9%, avg_total=2.196, BTTS=46.4%, over2.5=37.8%
+  [ireland] records_in_file=6267, used=6261, played=6089, unplayed=172, duplicate_marked=6
+    FT: 1=42.9% (2611), X=23.8% (1447), 2=33.4% (2031)
+    HT: 1=34.2%, X=39.7%, 2=26.1%
+    goals_avg: FT home=1.45, away=1.197, total=2.647; HT home=0.662, away=0.526
+    total_goals_dist: {'0': 461, '1': 1182, '2': 1434, '3': 1338, '4': 854, '5': 482, '6+': 338}
+    BTTS=48.0%, over1.5=73.0%, over2.5=49.5%, over3.5=27.5%, clean_home=32.7%, clean_away=26.9%
+    HT->FT: {'1->1': 1304, '1->2': 109, '1->X': 212, '2->1': 123, '2->2': 897, '2->X': 224, 'X->1': 636, 'X->2': 558, 'X->X': 695}
+    scorers_completeness: {'exact': 4102, 'missing': 1388, 'partial': 599, 'unplayed': 172}
+    scorers_exact: matches=4102, goal_entries=10063, distinct_players=1403, top=[('Hoban Patrick', 105), ('Greene Aaron', 87), ('Duffy Michael', 81), ('Burke Graham', 69), ('Forrester Christ', 64), ('McMillan David', 64), ('Keating Ruairi', 63), ('Furlong Danny', 62), ('Kelly Georgie', 62), ("O'Sullivan David", 61)]
+    odds_be: complete=5597 (91.9% played), mean_overround=10.84%, devig 1/X/2=41.8%/25.7%/32.5%
+    by_book: matches=5597 (91.9% played)
+    leagues:
+      [Premier Division] played=3668, FT 1/X/2=42.4%/24.8%/32.9%, avg_total=2.543, BTTS=46.5%, over2.5=47.3%
+      [Division 1] played=2421, FT 1/X/2=43.7%/22.2%/34.1%, avg_total=2.805, BTTS=50.1%, over2.5=52.8%
+    levels:
+      [L1] played=2421, FT 1/X/2=43.7%/22.2%/34.1%, avg_total=2.805, BTTS=50.1%, over2.5=52.8%
+      [unclassified] played=3668, FT 1/X/2=42.4%/24.8%/32.9%, avg_total=2.543, BTTS=46.5%, over2.5=47.3%
+  [israel] records_in_file=12257, used=12257, played=11807, unplayed=450, duplicate_marked=0
+    FT: 1=40.2% (4745), X=27.3% (3224), 2=32.5% (3838)
+    HT: 1=29.9%, X=44.4%, 2=25.7%
+    goals_avg: FT home=1.374, away=1.202, total=2.576; HT home=0.587, away=0.516
+    total_goals_dist: {'0': 1110, '1': 2161, '2': 2970, '3': 2431, '4': 1657, '5': 863, '6+': 615}
+    BTTS=48.9%, over1.5=72.3%, over2.5=47.1%, over3.5=26.6%, clean_home=32.9%, clean_away=27.6%
+    HT->FT: {'1->1': 2444, '1->2': 211, '1->X': 536, '2->1': 261, '2->2': 1995, '2->X': 483, 'X->1': 1552, 'X->2': 1285, 'X->X': 1901}
+    scorers_completeness: {'exact': 8484, 'missing': 2114, 'partial': 1209, 'unplayed': 450}
+    scorers_exact: matches=8484, goal_entries=20253, distinct_players=3037, top=[('Itzhak Gil', 126), ('Zahavi Eran', 101), ('Julio Cesar', 89), ('Gabay Dovev', 89), ('Melamed Guy', 88), ('Seidere Elior', 84), ('Atzili Omer', 83), ('Azulay Shlomi', 83), ('Turgeman Alon', 82), ('Atar Eliran', 82)]
+    odds_be: complete=10164 (86.1% played), mean_overround=11.36%, devig 1/X/2=40.4%/27.2%/32.5%
+    by_book: matches=10161 (86.1% played)
+    leagues:
+      [Ligat Ha Al] played=4710, FT 1/X/2=40.5%/26.6%/32.8%, avg_total=2.513, BTTS=47.4%, over2.5=46.0%
+      [Leumit League] played=4288, FT 1/X/2=39.7%/28.8%/31.5%, avg_total=2.546, BTTS=49.7%, over2.5=45.6%
+      [Liga Alef North] played=1451, FT 1/X/2=41.4%/25.8%/32.9%, avg_total=2.833, BTTS=51.9%, over2.5=53.8%
+      [Liga Alef South] played=1358, FT 1/X/2=39.4%/26.5%/34.1%, avg_total=2.614, BTTS=47.9%, over2.5=48.9%
+    levels:
+      [unclassified] played=11807, FT 1/X/2=40.2%/27.3%/32.5%, avg_total=2.576, BTTS=48.9%, over2.5=47.1%
+  [italy] records_in_file=41736, used=41324, played=40968, unplayed=356, duplicate_marked=412
+    FT: 1=42.3% (17320), X=28.8% (11807), 2=28.9% (11841)
+    HT: 1=32.2%, X=44.2%, 2=23.7%
+    goals_avg: FT home=1.392, away=1.117, total=2.508; HT home=0.625, away=0.5
+    total_goals_dist: {'0': 3721, '1': 7997, '2': 10485, '3': 8615, '4': 5547, '5': 2752, '6+': 1851}
+    BTTS=51.0%, over1.5=71.4%, over2.5=45.8%, over3.5=24.8%, clean_home=33.0%, clean_away=25.1%
+    HT->FT: {'1->1': 9701, '1->2': 678, '1->X': 2187, '2->1': 924, '2->2': 6325, '2->X': 1995, 'X->1': 5859, 'X->2': 4370, 'X->X': 7018}
+    scorers_completeness: {'exact': 33697, 'missing': 2265, 'partial': 5006, 'unplayed': 356}
+    scorers_exact: matches=33697, goal_entries=78950, distinct_players=10407, top=[('Immobile Ciro', 148), ('Di Natale Antonio', 121), ('Quagliarella Fabio', 117), ('Coda Massimo', 115), ('Caputo Francesco', 115), ('Lapadula Gianluca', 110), ('Martinez Lautaro', 109), ('Dionisi Federico', 105), ('Zapata Duvan', 105), ('Belotti Andrea', 104)]
+    odds_be: complete=36492 (89.1% played), mean_overround=9.8%, devig 1/X/2=42.1%/28.1%/29.8%
+    by_book: matches=36479 (89.0% played)
+    leagues:
+      [Serie B] played=8427, FT 1/X/2=42.6%/31.8%/25.7%, avg_total=2.449, BTTS=52.4%, over2.5=44.4%
+      [Serie A] played=7378, FT 1/X/2=44.2%/26.0%/29.8%, avg_total=2.689, BTTS=52.7%, over2.5=50.4%
+      [Serie D – Group A] played=2402, FT 1/X/2=40.7%/27.8%/31.5%, avg_total=2.481, BTTS=49.6%, over2.5=45.1%
+      [Serie D – Group B] played=2221, FT 1/X/2=39.2%/28.1%/32.7%, avg_total=2.598, BTTS=53.3%, over2.5=47.7%
+      [Serie D – Group C] played=2156, FT 1/X/2=38.7%/29.3%/32.1%, avg_total=2.506, BTTS=51.2%, over2.5=44.9%
+      [Serie D – Group D] played=2144, FT 1/X/2=41.2%/27.0%/31.9%, avg_total=2.53, BTTS=50.5%, over2.5=46.6%
+      [Serie D – Group H] played=2081, FT 1/X/2=44.2%/28.3%/27.6%, avg_total=2.496, BTTS=49.1%, over2.5=45.2%
+      [Serie C – Group A] played=2065, FT 1/X/2=41.6%/29.5%/28.9%, avg_total=2.31, BTTS=47.7%, over2.5=42.0%
+      [Serie D – Group I] played=2057, FT 1/X/2=45.8%/25.9%/28.2%, avg_total=2.486, BTTS=46.7%, over2.5=45.5%
+      [Serie D – Group G] played=2012, FT 1/X/2=42.0%/27.9%/30.1%, avg_total=2.609, BTTS=52.2%, over2.5=47.1%
+      [Serie C – Group C] played=2010, FT 1/X/2=43.8%/30.4%/25.7%, avg_total=2.44, BTTS=49.5%, over2.5=43.7%
+      [Serie C – Group B] played=2005, FT 1/X/2=40.6%/31.1%/28.3%, avg_total=2.301, BTTS=48.2%, over2.5=39.6%
+      [Serie D – Group E] played=2005, FT 1/X/2=41.5%/29.5%/29.0%, avg_total=2.522, BTTS=52.6%, over2.5=46.6%
+      [Serie D – Group F] played=2005, FT 1/X/2=40.7%/29.5%/29.8%, avg_total=2.41, BTTS=48.6%, over2.5=44.4%
+    levels:
+      [L1] played=7378, FT 1/X/2=44.2%/26.0%/29.8%, avg_total=2.689, BTTS=52.7%, over2.5=50.4%
+      [unclassified] played=33590, FT 1/X/2=41.9%/29.4%/28.7%, avg_total=2.469, BTTS=50.6%, over2.5=44.8%
+  [jamaica] records_in_file=2163, used=2163, played=2096, unplayed=67, duplicate_marked=0
+    FT: 1=39.8% (835), X=28.1% (588), 2=32.1% (673)
+    HT: 1=29.8%, X=45.6%, 2=24.6%
+    goals_avg: FT home=1.318, away=1.123, total=2.44; HT home=0.589, away=0.495
+    total_goals_dist: {'0': 224, '1': 453, '2': 506, '3': 428, '4': 242, '5': 127, '6+': 116}
+    BTTS=45.4%, over1.5=67.7%, over2.5=43.6%, over3.5=23.1%, clean_home=35.0%, clean_away=30.2%
+    HT->FT: {'1->1': 463, '1->2': 27, '1->X': 92, '2->1': 40, '2->2': 351, '2->X': 88, 'X->1': 268, 'X->2': 255, 'X->X': 366}
+    scorers_completeness: {'exact': 1658, 'missing': 215, 'partial': 223, 'unplayed': 67}
+    scorers_exact: matches=1658, goal_entries=3753, distinct_players=703, top=[('Reid Fabian', 80), ('Nelson Nicholas', 51), ('Murray Colorado', 50), ('Beckford Kemar', 43), ('Williams Levaughn', 39), ('Fletcher Jourdain', 33), ('Brown Warner', 33), ('Brown Rohan', 32), ('Green Daniel', 31), ('Edwards Raheem', 29)]
+    odds_be: complete=1737 (82.9% played), mean_overround=10.42%, devig 1/X/2=40.0%/27.3%/32.6%
+    by_book: matches=1737 (82.9% played)
+    leagues:
+      [Premier League] played=2096, FT 1/X/2=39.8%/28.1%/32.1%, avg_total=2.44, BTTS=45.4%, over2.5=43.6%
+    levels:
+      [L1] played=2096, FT 1/X/2=39.8%/28.1%/32.1%, avg_total=2.44, BTTS=45.4%, over2.5=43.6%
+  [japan] records_in_file=16531, used=16531, played=16493, unplayed=38, duplicate_marked=0
+    FT: 1=40.7% (6715), X=25.7% (4244), 2=33.6% (5534)
+    HT: 1=30.0%, X=45.2%, 2=24.8%
+    goals_avg: FT home=1.355, away=1.194, total=2.549; HT home=0.566, away=0.487
+    total_goals_dist: {'0': 1358, '1': 3537, '2': 3805, '3': 3633, '4': 2067, '5': 1282, '6+': 811}
+    BTTS=50.9%, over1.5=70.3%, over2.5=47.3%, over3.5=25.2%, clean_home=30.6%, clean_away=26.8%
+    HT->FT: {'1->1': 3760, '1->2': 396, '1->X': 783, '2->1': 421, '2->2': 2908, '2->X': 766, 'X->1': 2532, 'X->2': 2229, 'X->X': 2694}
+    scorers_completeness: {'exact': 12746, 'missing': 2370, 'partial': 1377, 'unplayed': 38}
+    scorers_exact: matches=12746, goal_entries=30420, distinct_players=2959, top=[('Utaka Peter', 125), ('Kobayashi Yu', 120), ('Koroki Shinzo', 106), ('Cristiano', 99), ('Toyoda Yohei', 98), ('Omae Genki', 93), ('Kawamata Kengo', 92), ('Delgado Juanma', 87), ('Funayama Takayuki', 87), ('Okubo Yoshito', 87)]
+    odds_be: complete=16138 (97.8% played), mean_overround=10.88%, devig 1/X/2=39.8%/27.9%/32.3%
+    by_book: matches=16138 (97.8% played)
+    leagues:
+      [J-League Division 2] played=8053, FT 1/X/2=39.6%/26.9%/33.6%, avg_total=2.473, BTTS=49.7%, over2.5=45.5%
+      [J-League] played=6250, FT 1/X/2=41.7%/24.7%/33.6%, avg_total=2.64, BTTS=52.1%, over2.5=49.3%
+      [J3 League] played=2190, FT 1/X/2=42.1%/24.4%/33.5%, avg_total=2.57, BTTS=51.3%, over2.5=47.7%
+    levels:
+      [L2] played=8053, FT 1/X/2=39.6%/26.9%/33.6%, avg_total=2.473, BTTS=49.7%, over2.5=45.5%
+      [unclassified] played=8440, FT 1/X/2=41.8%/24.6%/33.5%, avg_total=2.622, BTTS=51.9%, over2.5=48.9%
+  [jordan] records_in_file=1519, used=1519, played=1516, unplayed=3, duplicate_marked=0
+    FT: 1=37.1% (562), X=27.5% (417), 2=35.4% (537)
+    HT: 1=27.5%, X=45.2%, 2=27.3%
+    goals_avg: FT home=1.235, away=1.17, total=2.405; HT home=0.522, away=0.513
+    total_goals_dist: {'0': 176, '1': 326, '2': 356, '3': 302, '4': 178, '5': 105, '6+': 73}
+    BTTS=44.9%, over1.5=66.9%, over2.5=43.4%, over3.5=23.5%, clean_home=34.0%, clean_away=32.7%
+    HT->FT: {'1->1': 316, '1->2': 34, '1->X': 66, '2->1': 33, '2->2': 318, '2->X': 63, 'X->1': 213, 'X->2': 184, 'X->X': 287}
+    scorers_completeness: {'exact': 1124, 'missing': 250, 'partial': 142, 'unplayed': 3}
+    scorers_exact: matches=1124, goal_entries=2521, distinct_players=615, top=[('Al Dardour Hamza', 52), ('Al Attar Majdi', 33), ('Ersan Ahmed', 32), ('Abu Jalbush Youssef', 29), ('Al Dardour Khaled', 29), ('Al Attar Abdullah', 26), ('Ngah Ronald', 25), ('Faisal Baha', 24), ('Al Saifi Hamza', 23), ('Al Mardi Mahmoud', 22)]
+    odds_be: complete=1471 (97.0% played), mean_overround=10.47%, devig 1/X/2=38.5%/27.2%/34.3%
+    by_book: matches=1471 (97.0% played)
+    leagues:
+      [Premier League] played=1516, FT 1/X/2=37.1%/27.5%/35.4%, avg_total=2.405, BTTS=44.9%, over2.5=43.4%
+    levels:
+      [L1] played=1516, FT 1/X/2=37.1%/27.5%/35.4%, avg_total=2.405, BTTS=44.9%, over2.5=43.4%
+  [kazakhstan] records_in_file=4279, used=4279, played=3958, unplayed=321, duplicate_marked=0
+    FT: 1=47.2% (1869), X=21.9% (866), 2=30.9% (1223)
+    HT: 1=34.9%, X=40.8%, 2=24.4%
+    goals_avg: FT home=1.6, away=1.185, total=2.785; HT home=0.704, away=0.519
+    total_goals_dist: {'0': 288, '1': 761, '2': 823, '3': 904, '4': 538, '5': 340, '6+': 304}
+    BTTS=49.9%, over1.5=73.5%, over2.5=52.7%, over3.5=29.9%, clean_home=33.2%, clean_away=24.1%
+    HT->FT: {'1->1': 1132, '1->2': 70, '1->X': 160, '2->1': 116, '2->2': 697, '2->X': 139, 'X->1': 595, 'X->2': 441, 'X->X': 556}
+    scorers_completeness: {'exact': 3283, 'missing': 143, 'partial': 532, 'unplayed': 321}
+    scorers_exact: matches=3283, goal_entries=8557, distinct_players=1593, top=[('Tomasov Marin', 82), ('Gohou Gerard', 68), ('Murtazaev Roman', 67), ('Moldakaraev Zhasulan', 63), ('Turlybek Miras', 61), ('Joao Paulo', 61), ('Nuserbajev Tanat', 50), ('Shushenachev Artur', 44), ('Aymbetov Abat', 44), ('Shchetkin Aleksey', 43)]
+    odds_be: complete=2680 (67.7% played), mean_overround=10.45%, devig 1/X/2=43.4%/25.1%/31.5%
+    by_book: matches=2680 (67.7% played)
+    leagues:
+      [Premier League] played=2596, FT 1/X/2=46.6%/24.6%/28.8%, avg_total=2.478, BTTS=47.8%, over2.5=46.3%
+      [First League] played=1362, FT 1/X/2=48.5%/16.7%/34.9%, avg_total=3.372, BTTS=53.8%, over2.5=64.9%
+    levels:
+      [L1] played=2596, FT 1/X/2=46.6%/24.6%/28.8%, avg_total=2.478, BTTS=47.8%, over2.5=46.3%
+      [unclassified] played=1362, FT 1/X/2=48.5%/16.7%/34.9%, avg_total=3.372, BTTS=53.8%, over2.5=64.9%
+  [kenya] records_in_file=3229, used=3229, played=2969, unplayed=260, duplicate_marked=0
+    FT: 1=37.1% (1102), X=32.3% (960), 2=30.5% (907)
+    HT: 1=28.7%, X=46.9%, 2=24.4%
+    goals_avg: FT home=1.133, away=1.0, total=2.133; HT home=0.544, away=0.468
+    total_goals_dist: {'0': 393, '1': 743, '2': 743, '3': 576, '4': 306, '5': 133, '6+': 75}
+    BTTS=44.9%, over1.5=61.7%, over2.5=36.7%, over3.5=17.3%, clean_home=35.8%, clean_away=32.5%
+    HT->FT: {'1->1': 661, '1->2': 41, '1->X': 142, '2->1': 59, '2->2': 495, '2->X': 164, 'X->1': 370, 'X->2': 363, 'X->X': 647}
+    scorers_completeness: {'exact': 2436, 'missing': 170, 'partial': 363, 'unplayed': 260}
+    scorers_exact: matches=2436, goal_entries=4689, distinct_players=1023, top=[('Omalla Benson', 57), ('Rupia Elvis', 43), ('Ochieng Enosh', 43), ('Kapaito Erick', 40), ('Otanga Derrick', 39), ('Kasumba Umar', 38), ('Muchiri Boniface', 37), ('Mwinyi Shami', 33), ('Odhiambo Austine', 33), ('Otieno Timothy', 33)]
+    odds_be: complete=2589 (87.2% played), mean_overround=10.74%, devig 1/X/2=39.8%/30.0%/30.2%
+    by_book: matches=2588 (87.2% played)
+    leagues:
+      [Premier League] played=2969, FT 1/X/2=37.1%/32.3%/30.5%, avg_total=2.133, BTTS=44.9%, over2.5=36.7%
+    levels:
+      [L1] played=2969, FT 1/X/2=37.1%/32.3%/30.5%, avg_total=2.133, BTTS=44.9%, over2.5=36.7%
+  [kosovo] records_in_file=1776, used=1776, played=1765, unplayed=11, duplicate_marked=0
+    FT: 1=46.3% (818), X=24.6% (435), 2=29.0% (512)
+    HT: 1=32.4%, X=46.1%, 2=21.5%
+    goals_avg: FT home=1.428, away=1.09, total=2.518; HT home=0.61, away=0.459
+    total_goals_dist: {'0': 176, '1': 371, '2': 417, '3': 349, '4': 224, '5': 132, '6+': 96}
+    BTTS=46.2%, over1.5=69.0%, over2.5=45.4%, over3.5=25.6%, clean_home=36.7%, clean_away=27.0%
+    HT->FT: {'1->1': 462, '1->2': 36, '1->X': 73, '2->1': 38, '2->2': 273, '2->X': 68, 'X->1': 316, 'X->2': 202, 'X->X': 293}
+    scorers_completeness: {'exact': 1510, 'missing': 37, 'partial': 218, 'unplayed': 11}
+    scorers_exact: matches=1510, goal_entries=3587, distinct_players=612, top=[('Uka Kreshnik', 61), ('Baftiu Blend', 53), ('Rexha Kastriot', 50), ('Zeka Mevlan', 49), ('Haxhimusa Betim', 49), ('Januzi Ahmed', 47), ('Daku Mirlind', 44), ('Merlaku Altin', 40), ('Thaqi Armend', 40), ('Krasniqi Besnik', 39)]
+    odds_be: complete=823 (46.6% played), mean_overround=10.3%, devig 1/X/2=43.8%/25.6%/30.6%
+    by_book: matches=823 (46.6% played)
+    leagues:
+      [Superliga] played=1765, FT 1/X/2=46.3%/24.6%/29.0%, avg_total=2.518, BTTS=46.2%, over2.5=45.4%
+    levels:
+      [unclassified] played=1765, FT 1/X/2=46.3%/24.6%/29.0%, avg_total=2.518, BTTS=46.2%, over2.5=45.4%
+  [kuwait] records_in_file=2103, used=2103, played=2077, unplayed=26, duplicate_marked=0
+    FT: 1=39.0% (809), X=23.3% (483), 2=37.8% (785)
+    HT: 1=30.5%, X=37.8%, 2=31.7%
+    goals_avg: FT home=1.511, away=1.483, total=2.994; HT home=0.626, away=0.644
+    total_goals_dist: {'0': 126, '1': 296, '2': 499, '3': 434, '4': 329, '5': 200, '6+': 193}
+    BTTS=53.7%, over1.5=79.7%, over2.5=55.7%, over3.5=34.8%, clean_home=26.4%, clean_away=26.0%
+    HT->FT: {'1->1': 473, '1->2': 30, '1->X': 107, '2->1': 55, '2->2': 484, '2->X': 96, 'X->1': 255, 'X->2': 234, 'X->X': 268}
+    scorers_completeness: {'exact': 1379, 'missing': 403, 'partial': 295, 'unplayed': 26}
+    scorers_exact: matches=1379, goal_entries=3801, distinct_players=843, top=[('Fabiano Patrick', 87), ('Nasser Yousef', 73), ('Al Mutawa Bader', 71), ('Al Khatib Firas', 50), ('Al Saify Odai', 47), ('Al Khaldi Shabaib', 46), ('Al Rashidi Fahad', 43), ('Daham Mohammad', 39), ('da Silva Vieira Vitor', 37), ('Faraj Nasser', 36)]
+    odds_be: complete=1615 (77.8% played), mean_overround=10.45%, devig 1/X/2=40.0%/23.3%/36.7%
+    by_book: matches=1615 (77.8% played)
+    leagues:
+      [Premier League] played=1815, FT 1/X/2=39.6%/23.0%/37.4%, avg_total=3.018, BTTS=53.8%, over2.5=56.3%
+      [Division 1] played=262, FT 1/X/2=34.4%/25.2%/40.5%, avg_total=2.828, BTTS=52.7%, over2.5=51.1%
+    levels:
+      [L1] played=2077, FT 1/X/2=39.0%/23.3%/37.8%, avg_total=2.994, BTTS=53.7%, over2.5=55.7%
+  [latvia] records_in_file=3449, used=3445, played=3240, unplayed=205, duplicate_marked=4
+    FT: 1=43.8% (1420), X=20.4% (660), 2=35.8% (1160)
+    HT: 1=34.4%, X=36.4%, 2=29.1%
+    goals_avg: FT home=1.647, away=1.39, total=3.037; HT home=0.73, away=0.617
+    total_goals_dist: {'0': 202, '1': 530, '2': 682, '3': 664, '4': 474, '5': 352, '6+': 336}
+    BTTS=48.7%, over1.5=77.4%, over2.5=56.4%, over3.5=35.9%, clean_home=31.8%, clean_away=25.7%
+    HT->FT: {'1->1': 933, '1->2': 60, '1->X': 120, '2->1': 80, '2->2': 714, '2->X': 147, 'X->1': 404, 'X->2': 382, 'X->X': 391}
+    scorers_completeness: {'exact': 2707, 'missing': 97, 'partial': 436, 'unplayed': 205}
+    scorers_exact: matches=2707, goal_entries=7804, distinct_players=1346, top=[('Lemajic Darko', 81), ('Ikaunieks Janis', 71), ('Regza Marko', 57), ('Karlsons Girts', 52), ('Dobrecovs Devids', 50), ('Krollis Raimonds', 46), ('Dodo', 45), ('Reginaldo Ramires', 45), ('Karasauskas Arturs', 45), ('Grazis Algirdas', 41)]
+    odds_be: complete=2719 (83.9% played), mean_overround=10.71%, devig 1/X/2=42.7%/21.6%/35.7%
+    by_book: matches=2719 (83.9% played)
+    leagues:
+      [Virsliga] played=2203, FT 1/X/2=42.9%/21.2%/36.0%, avg_total=2.838, BTTS=46.8%, over2.5=52.5%
+      [Nakotnes liga] played=1037, FT 1/X/2=45.9%/18.7%/35.4%, avg_total=3.46, BTTS=52.7%, over2.5=64.5%
+    levels:
+      [unclassified] played=3240, FT 1/X/2=43.8%/20.4%/35.8%, avg_total=3.037, BTTS=48.7%, over2.5=56.4%
+  [lebanon] records_in_file=1070, used=1070, played=1014, unplayed=56, duplicate_marked=0
+    FT: 1=39.6% (402), X=24.2% (245), 2=36.2% (367)
+    HT: 1=27.8%, X=46.5%, 2=25.7%
+    goals_avg: FT home=1.278, away=1.169, total=2.447; HT home=0.555, away=0.52
+    total_goals_dist: {'0': 112, '1': 197, '2': 245, '3': 224, '4': 122, '5': 69, '6+': 45}
+    BTTS=41.4%, over1.5=69.5%, over2.5=45.4%, over3.5=23.3%, clean_home=36.2%, clean_away=33.4%
+    HT->FT: {'1->1': 201, '1->2': 10, '1->X': 29, '2->1': 7, '2->2': 187, '2->X': 28, 'X->1': 132, 'X->2': 112, 'X->X': 157}
+    scorers_completeness: {'exact': 604, 'missing': 340, 'partial': 70, 'unplayed': 56}
+    scorers_exact: matches=604, goal_entries=1364, distinct_players=393, top=[('Malick Tall Elhadji', 55), ('Maatouk Hassan', 30), ('Khalfallah Hichem', 27), ('Kassas Ali', 24), ('Bazzi Hassan', 24), ('Bader Khalil', 19), ('Farran Zein', 19), ('Matar Nader', 18), ('Antar Fadel', 18), ('Hebous Mohamad', 17)]
+    odds_be: complete=760 (75.0% played), mean_overround=10.07%, devig 1/X/2=40.1%/25.2%/34.7%
+    by_book: matches=760 (75.0% played)
+    leagues:
+      [Premier League] played=1014, FT 1/X/2=39.6%/24.2%/36.2%, avg_total=2.447, BTTS=41.4%, over2.5=45.4%
+    levels:
+      [L1] played=1014, FT 1/X/2=39.6%/24.2%/36.2%, avg_total=2.447, BTTS=41.4%, over2.5=45.4%
+  [lithuania] records_in_file=3940, used=3935, played=3792, unplayed=143, duplicate_marked=5
+    FT: 1=43.2% (1637), X=21.2% (805), 2=35.6% (1350)
+    HT: 1=32.6%, X=39.3%, 2=28.2%
+    goals_avg: FT home=1.565, away=1.348, total=2.913; HT home=0.674, away=0.596
+    total_goals_dist: {'0': 246, '1': 620, '2': 829, '3': 798, '4': 609, '5': 385, '6+': 305}
+    BTTS=49.8%, over1.5=77.2%, over2.5=55.3%, over3.5=34.3%, clean_home=30.6%, clean_away=26.1%
+    HT->FT: {'1->1': 1013, '1->2': 65, '1->X': 146, '2->1': 88, '2->2': 804, '2->X': 167, 'X->1': 519, 'X->2': 469, 'X->X': 488}
+    scorers_completeness: {'exact': 3146, 'missing': 114, 'partial': 532, 'unplayed': 143}
+    scorers_exact: matches=3146, goal_entries=8631, distinct_players=1470, top=[('Pilibaitis Linas', 73), ('Antal Liviu', 66), ('Elivelton', 65), ('Henrique', 56), ('Jankauskas Eligijus', 54), ('Kazlauskas Donatas', 52), ('Vezevicius Robertas', 52), ('Beniusis Ricardas', 52), ('Radzinevicius Tomas', 52), ('Valskis Nerijus', 51)]
+    odds_be: complete=3343 (88.2% played), mean_overround=11.1%, devig 1/X/2=42.2%/23.2%/34.6%
+    by_book: matches=3343 (88.2% played)
+    leagues:
+      [A Lyga] played=2284, FT 1/X/2=42.1%/22.8%/35.1%, avg_total=2.777, BTTS=47.7%, over2.5=51.9%
+      [I Lyga] played=1508, FT 1/X/2=44.8%/18.8%/36.4%, avg_total=3.12, BTTS=53.1%, over2.5=60.4%
+    levels:
+      [unclassified] played=3792, FT 1/X/2=43.2%/21.2%/35.6%, avg_total=2.913, BTTS=49.8%, over2.5=55.3%
+  [luxembourg] records_in_file=3033, used=3033, played=2953, unplayed=80, duplicate_marked=0
+    FT: 1=43.8% (1293), X=20.2% (596), 2=36.0% (1064)
+    HT: 1=32.5%, X=38.0%, 2=29.5%
+    goals_avg: FT home=1.695, away=1.498, total=3.193; HT home=0.703, away=0.649
+    total_goals_dist: {'0': 134, '1': 378, '2': 629, '3': 665, '4': 483, '5': 326, '6+': 338}
+    BTTS=54.6%, over1.5=82.7%, over2.5=61.4%, over3.5=38.8%, clean_home=26.7%, clean_away=23.3%
+    HT->FT: {'1->1': 765, '1->2': 48, '1->X': 114, '2->1': 63, '2->2': 653, '2->X': 126, 'X->1': 432, 'X->2': 322, 'X->X': 331}
+    scorers_completeness: {'exact': 1908, 'missing': 701, 'partial': 344, 'unplayed': 80}
+    scorers_exact: matches=1908, goal_entries=5663, distinct_players=918, top=[('Hadji Samir', 120), ('Stolz Dominik', 115), ('Perez Nicolas', 78), ('Abreu Artur', 60), ('Sinani Dejvid', 54), ('Turpel David', 52), ('Mabella Yann', 51), ('Buch Andreas', 50), ('Karapetyan Aleksandr', 47), ('Francoise Emmanuel', 44)]
+    odds_be: complete=2145 (72.6% played), mean_overround=10.59%, devig 1/X/2=42.8%/22.7%/34.5%
+    by_book: matches=2145 (72.6% played)
+    leagues:
+      [BGL Ligue] played=2953, FT 1/X/2=43.8%/20.2%/36.0%, avg_total=3.193, BTTS=54.6%, over2.5=61.4%
+    levels:
+      [unclassified] played=2953, FT 1/X/2=43.8%/20.2%/36.0%, avg_total=3.193, BTTS=54.6%, over2.5=61.4%
+  [macao] records_in_file=260, used=260, played=260, unplayed=0, duplicate_marked=0
+    FT: 1=45.0% (117), X=13.8% (36), 2=41.2% (107)
+    HT: 1=41.1%, X=25.2%, 2=33.7%
+    goals_avg: FT home=2.604, away=2.315, total=4.919; HT home=1.205, away=1.054
+    total_goals_dist: {'0': 6, '1': 14, '2': 33, '3': 48, '4': 39, '5': 20, '6+': 100}
+    BTTS=55.0%, over1.5=92.3%, over2.5=79.6%, over3.5=61.2%, clean_home=30.0%, clean_away=17.3%
+    HT->FT: {'1->1': 89, '1->2': 9, '1->X': 8, '2->1': 6, '2->2': 74, '2->X': 7, 'X->1': 20, 'X->2': 24, 'X->X': 21}
+    scorers_completeness: {'exact': 192, 'missing': 24, 'partial': 44}
+    scorers_exact: matches=192, goal_entries=886, distinct_players=207, top=[('Gomes William', 33), ('Maronesi William', 28), ('Bruno Araujo', 27), ('Botero Jeim', 23), ('Niki', 22), ('Clement Adu', 20), ('Osei Samuel', 19), ('Noronha Alex', 18), ('McArthur Matthew', 17), ('Chocolate Chocolate', 17)]
+    odds_be: complete=129 (49.6% played), mean_overround=9.83%, devig 1/X/2=42.2%/15.9%/41.9%
+    by_book: matches=129 (49.6% played)
+    leagues:
+      [Elite League] played=260, FT 1/X/2=45.0%/13.8%/41.2%, avg_total=4.919, BTTS=55.0%, over2.5=79.6%
+    levels:
+      [unclassified] played=260, FT 1/X/2=45.0%/13.8%/41.2%, avg_total=4.919, BTTS=55.0%, over2.5=79.6%
+  [malawi] records_in_file=1392, used=1392, played=1389, unplayed=3, duplicate_marked=0
+    FT: 1=45.9% (637), X=28.9% (401), 2=25.3% (351)
+    HT: 1=33.8%, X=45.6%, 2=20.7%
+    goals_avg: FT home=1.307, away=0.86, total=2.167; HT home=0.617, away=0.394
+    total_goals_dist: {'0': 172, '1': 352, '2': 358, '3': 260, '4': 136, '5': 74, '6+': 37}
+    BTTS=40.2%, over1.5=62.3%, over2.5=36.5%, over3.5=17.8%, clean_home=43.4%, clean_away=28.8%
+    HT->FT: {'1->1': 374, '1->2': 10, '1->X': 65, '2->1': 19, '2->2': 200, '2->X': 56, 'X->1': 210, 'X->2': 127, 'X->X': 269}
+    scorers_completeness: {'exact': 1103, 'missing': 159, 'partial': 127, 'unplayed': 3}
+    scorers_exact: matches=1103, goal_entries=2209, distinct_players=495, top=[('Adepoju Babatunde', 39), ('Nyondo Clement', 33), ('Phiri Raphael', 32), ('Sulumba Muhammad', 32), ('Nkhoma Zeliete', 30), ('Kaliati Isaac', 29), ('Davie Stain', 27), ('Kamwendo Promise', 24), ('Katinji Binwell', 24), ('Kondowe Ephraim', 22)]
+    odds_be: complete=686 (49.4% played), mean_overround=9.73%, devig 1/X/2=42.6%/28.1%/29.3%
+    by_book: matches=683 (49.2% played)
+    leagues:
+      [Super League] played=1389, FT 1/X/2=45.9%/28.9%/25.3%, avg_total=2.167, BTTS=40.2%, over2.5=36.5%
+    levels:
+      [unclassified] played=1389, FT 1/X/2=45.9%/28.9%/25.3%, avg_total=2.167, BTTS=40.2%, over2.5=36.5%
+  [malaysia] records_in_file=1278, used=1278, played=1276, unplayed=2, duplicate_marked=0
+    FT: 1=44.2% (564), X=22.4% (286), 2=33.4% (426)
+    HT: 1=38.0%, X=35.5%, 2=26.6%
+    goals_avg: FT home=1.728, away=1.404, total=3.132; HT home=0.824, away=0.606
+    total_goals_dist: {'0': 55, '1': 180, '2': 295, '3': 267, '4': 207, '5': 137, '6+': 135}
+    BTTS=53.9%, over1.5=81.6%, over2.5=58.5%, over3.5=37.5%, clean_home=29.0%, clean_away=21.4%
+    HT->FT: {'1->1': 379, '1->2': 32, '1->X': 73, '2->1': 30, '2->2': 261, '2->X': 48, 'X->1': 155, 'X->2': 133, 'X->X': 164}
+    scorers_completeness: {'exact': 1047, 'missing': 13, 'partial': 216, 'unplayed': 2}
+    scorers_exact: matches=1047, goal_entries=3076, distinct_players=633, top=[('Bergson', 101), ('Olusegun Ifedayo', 75), ('Sherman Kpah', 54), ('Tchetche Kipre', 50), ('Morales Romel', 41), ('Rasid Safawi', 39), ('Paulo Josue', 39), ('Chrigor Moraes', 34), ('Halim Faisal', 31), ('Cabrera Gonzalo', 28)]
+    odds_be: complete=1261 (98.8% played), mean_overround=10.33%, devig 1/X/2=44.7%/22.4%/32.9%
+    by_book: matches=1261 (98.8% played)
+    leagues:
+      [Super League] played=1276, FT 1/X/2=44.2%/22.4%/33.4%, avg_total=3.132, BTTS=53.9%, over2.5=58.5%
+    levels:
+      [unclassified] played=1276, FT 1/X/2=44.2%/22.4%/33.4%, avg_total=3.132, BTTS=53.9%, over2.5=58.5%
+  [mali] records_in_file=1405, used=1405, played=1397, unplayed=8, duplicate_marked=0
+    FT: 1=35.9% (501), X=32.9% (460), 2=31.2% (436)
+    HT: 1=24.6%, X=51.5%, 2=24.0%
+    goals_avg: FT home=1.03, away=0.957, total=1.987; HT home=0.457, away=0.439
+    total_goals_dist: {'0': 235, '1': 340, '2': 354, '3': 272, '4': 112, '5': 58, '6+': 26}
+    BTTS=38.1%, over1.5=58.8%, over2.5=33.5%, over3.5=14.0%, clean_home=40.4%, clean_away=38.3%
+    HT->FT: {'1->1': 218, '1->2': 7, '1->X': 46, '2->1': 17, '2->2': 200, '2->X': 47, 'X->1': 137, 'X->2': 125, 'X->X': 305}
+    scorers_completeness: {'exact': 394, 'missing': 934, 'partial': 69, 'unplayed': 8}
+    scorers_exact: matches=394, goal_entries=349, distinct_players=169, top=[('Cisse Moctar', 12), ('Coulibaly Daouda', 12), ('Diakite Lamine', 9), ('Goita Adama', 8), ('Kouma Lassine', 8), ('Traore Tiecoura', 8), ('Coulibaly Ousmane', 7), ('Diakite Boubacar', 7), ('Diaby Siaka', 6), ('Simpara Youssouf', 6)]
+    odds_be: complete=745 (53.3% played), mean_overround=10.57%, devig 1/X/2=38.9%/31.0%/30.1%
+    by_book: matches=744 (53.3% played)
+    leagues:
+      [Premiere Division] played=1397, FT 1/X/2=35.9%/32.9%/31.2%, avg_total=1.987, BTTS=38.1%, over2.5=33.5%
+    levels:
+      [unclassified] played=1397, FT 1/X/2=35.9%/32.9%/31.2%, avg_total=1.987, BTTS=38.1%, over2.5=33.5%
+  [malta] records_in_file=2400, used=2400, played=2304, unplayed=96, duplicate_marked=0
+    FT: 1=37.8% (871), X=23.6% (543), 2=38.6% (890)
+    HT: 1=29.4%, X=40.1%, 2=30.5%
+    goals_avg: FT home=1.389, away=1.405, total=2.794; HT home=0.609, away=0.637
+    total_goals_dist: {'0': 152, '1': 394, '2': 543, '3': 485, '4': 367, '5': 215, '6+': 148}
+    BTTS=51.3%, over1.5=76.3%, over2.5=52.7%, over3.5=31.7%, clean_home=27.3%, clean_away=28.0%
+    HT->FT: {'1->1': 502, '1->2': 50, '1->X': 116, '2->1': 47, '2->2': 539, '2->X': 107, 'X->1': 304, 'X->2': 295, 'X->X': 313}
+    scorers_completeness: {'exact': 1758, 'missing': 257, 'partial': 289, 'unplayed': 96}
+    scorers_exact: matches=1758, goal_entries=4537, distinct_players=978, top=[('Montebello Luke', 58), ('Maxuell Samurai', 55), ('Degabriele Jurgen', 55), ('Grech Jake', 51), ('Fontanella Mario', 46), ('Plut Vito', 45), ('Jefferson', 43), ('Yuri', 41), ('Dodo', 35), ('Reid Kemar', 33)]
+    odds_be: complete=1995 (86.6% played), mean_overround=10.2%, devig 1/X/2=39.1%/25.3%/35.7%
+    by_book: matches=1995 (86.6% played)
+    leagues:
+      [Premier League] played=1421, FT 1/X/2=37.4%/24.3%/38.4%, avg_total=2.671, BTTS=49.9%, over2.5=49.8%
+      [Challenge League] played=883, FT 1/X/2=38.5%/22.4%/39.1%, avg_total=2.993, BTTS=53.7%, over2.5=57.4%
+    levels:
+      [L1] played=1421, FT 1/X/2=37.4%/24.3%/38.4%, avg_total=2.671, BTTS=49.9%, over2.5=49.8%
+      [unclassified] played=883, FT 1/X/2=38.5%/22.4%/39.1%, avg_total=2.993, BTTS=53.7%, over2.5=57.4%
+  [mexico] records_in_file=10031, used=10031, played=9886, unplayed=145, duplicate_marked=0
+    FT: 1=45.4% (4493), X=27.7% (2737), 2=26.9% (2656)
+    HT: 1=34.4%, X=43.4%, 2=22.2%
+    goals_avg: FT home=1.508, away=1.107, total=2.615; HT home=0.67, away=0.487
+    total_goals_dist: {'0': 788, '1': 1835, '2': 2433, '3': 2186, '4': 1372, '5': 781, '6+': 491}
+    BTTS=53.7%, over1.5=73.5%, over2.5=48.9%, over3.5=26.7%, clean_home=32.8%, clean_away=21.6%
+    HT->FT: {'1->1': 2636, '1->2': 211, '1->X': 547, '2->1': 271, '2->2': 1397, '2->X': 525, 'X->1': 1583, 'X->2': 1045, 'X->X': 1663}
+    scorers_completeness: {'exact': 6466, 'missing': 2106, 'partial': 1314, 'unplayed': 145}
+    scorers_exact: matches=6466, goal_entries=15203, distinct_players=2007, top=[('Gignac Andre-Pierre', 149), ('Funes Mori Rogelio', 99), ('Ibanez Nicolas', 87), ('Peralta Oribe', 83), ('Martin Henry', 82), ('Martinez Guillermo', 79), ('Furch Julio', 76), ('Boselli Mauro', 73), ('Jimenez Diego', 69), ('Berterame German', 67)]
+    odds_be: complete=9330 (94.4% played), mean_overround=10.86%, devig 1/X/2=44.0%/27.5%/28.6%
+    by_book: matches=9330 (94.4% played)
+    leagues:
+      [Liga MX] played=6314, FT 1/X/2=44.7%/27.6%/27.7%, avg_total=2.664, BTTS=54.9%, over2.5=50.0%
+      [Liga de Expansion MX] played=3572, FT 1/X/2=46.8%/27.8%/25.4%, avg_total=2.527, BTTS=51.5%, over2.5=46.8%
+    levels:
+      [unclassified] played=9886, FT 1/X/2=45.4%/27.7%/26.9%, avg_total=2.615, BTTS=53.7%, over2.5=48.9%
+  [moldova] records_in_file=937, used=937, played=908, unplayed=29, duplicate_marked=0
+    FT: 1=44.3% (402), X=19.8% (180), 2=35.9% (326)
+    HT: 1=36.3%, X=37.0%, 2=26.7%
+    goals_avg: FT home=1.604, away=1.324, total=2.927; HT home=0.723, away=0.539
+    total_goals_dist: {'0': 66, '1': 144, '2': 205, '3': 192, '4': 139, '5': 75, '6+': 87}
+    BTTS=41.9%, over1.5=76.9%, over2.5=54.3%, over3.5=33.1%, clean_home=35.6%, clean_away=29.8%
+    HT->FT: {'1->1': 282, '1->2': 13, '1->X': 34, '2->1': 16, '2->2': 200, '2->X': 26, 'X->1': 104, 'X->2': 112, 'X->X': 120}
+    scorers_completeness: {'exact': 778, 'missing': 10, 'partial': 120, 'unplayed': 29}
+    scorers_exact: matches=778, goal_entries=2155, distinct_players=510, top=[('Ambros Vladimir', 37), ('Platica Mihail', 33), ('Castaneda Frank', 30), ('Solodovnicov Nicolai', 26), ('Ginsari Radu', 25), ('Mihaliov Maxim', 23), ('Jardan Ion', 22), ('Caruntu Marin', 22), ('Gulceac Vadim', 20), ('Platica Sergiu', 20)]
+    odds_be: complete=495 (54.5% played), mean_overround=10.43%, devig 1/X/2=44.5%/21.6%/34.0%
+    by_book: matches=495 (54.5% played)
+    leagues:
+      [Divizia Nationala] played=908, FT 1/X/2=44.3%/19.8%/35.9%, avg_total=2.927, BTTS=41.9%, over2.5=54.3%
+    levels:
+      [unclassified] played=908, FT 1/X/2=44.3%/19.8%/35.9%, avg_total=2.927, BTTS=41.9%, over2.5=54.3%
+  [montenegro] records_in_file=1953, used=1953, played=1923, unplayed=30, duplicate_marked=0
+    FT: 1=40.5% (778), X=29.0% (558), 2=30.5% (587)
+    HT: 1=27.1%, X=48.7%, 2=24.2%
+    goals_avg: FT home=1.276, away=1.048, total=2.323; HT home=0.547, away=0.475
+    total_goals_dist: {'0': 228, '1': 428, '2': 481, '3': 366, '4': 233, '5': 106, '6+': 81}
+    BTTS=45.0%, over1.5=65.9%, over2.5=40.9%, over3.5=21.8%, clean_home=35.5%, clean_away=31.4%
+    HT->FT: {'1->1': 418, '1->2': 20, '1->X': 81, '2->1': 36, '2->2': 339, '2->X': 88, 'X->1': 319, 'X->2': 226, 'X->X': 388}
+    scorers_completeness: {'exact': 1672, 'missing': 27, 'partial': 224, 'unplayed': 30}
+    scorers_exact: matches=1672, goal_entries=3656, distinct_players=559, top=[('Ivanovic Igor', 59), ('Korac Zarko', 53), ('Sekulic Balsa', 48), ('Petrovic Zoran', 44), ('Bozovic Drasko', 42), ('Basic Adnan', 38), ('Markovic Bozo', 38), ('Raicevic Milivoje', 37), ('Vujacic Aleksandar', 37), ('Krstovic Nikola', 35)]
+    odds_be: complete=1418 (73.7% played), mean_overround=10.45%, devig 1/X/2=42.0%/28.1%/29.9%
+    by_book: matches=1418 (73.7% played)
+    leagues:
+      [Prva Crnogorska Liga] played=1923, FT 1/X/2=40.5%/29.0%/30.5%, avg_total=2.323, BTTS=45.0%, over2.5=40.9%
+    levels:
+      [unclassified] played=1923, FT 1/X/2=40.5%/29.0%/30.5%, avg_total=2.323, BTTS=45.0%, over2.5=40.9%
+  [morocco] records_in_file=4064, used=4060, played=4054, unplayed=6, duplicate_marked=4
+    FT: 1=41.7% (1692), X=34.2% (1387), 2=24.1% (975)
+    HT: 1=29.2%, X=51.1%, 2=19.7%
+    goals_avg: FT home=1.215, away=0.941, total=2.156; HT home=0.525, away=0.397
+    total_goals_dist: {'0': 556, '1': 947, '2': 1026, '3': 805, '4': 418, '5': 208, '6+': 94}
+    BTTS=48.0%, over1.5=62.9%, over2.5=37.6%, over3.5=17.8%, clean_home=38.5%, clean_away=27.2%
+    HT->FT: {'1->1': 853, '1->2': 42, '1->X': 227, '2->1': 77, '2->2': 476, '2->X': 205, 'X->1': 681, 'X->2': 393, 'X->X': 887}
+    scorers_completeness: {'exact': 2382, 'missing': 1035, 'partial': 637, 'unplayed': 6}
+    scorers_exact: matches=2382, goal_entries=4233, distinct_players=1015, top=[('Lamlioui Oussama', 39), ('El Bahraoui Brahim', 39), ('El Fahli Youssef', 38), ('Iajour Mouhssine', 38), ('Hannouri Hamza', 37), ('Diakite Lamine', 34), ('Msuva Simon', 31), ('Ennaffati Adam', 30), ('Ahadad Hamid', 29), ('El Kaabi Ayoub', 29)]
+    odds_be: complete=3330 (82.1% played), mean_overround=10.54%, devig 1/X/2=41.1%/30.7%/28.2%
+    by_book: matches=3330 (82.1% played)
+    leagues:
+      [Botola Pro] played=2256, FT 1/X/2=41.5%/32.8%/25.7%, avg_total=2.215, BTTS=48.5%, over2.5=39.1%
+      [Botola 2] played=1798, FT 1/X/2=42.0%/36.0%/22.0%, avg_total=2.083, BTTS=47.3%, over2.5=35.7%
+    levels:
+      [unclassified] played=4054, FT 1/X/2=41.7%/34.2%/24.1%, avg_total=2.156, BTTS=48.0%, over2.5=37.6%
+  [myanmar] records_in_file=816, used=816, played=794, unplayed=22, duplicate_marked=0
+    FT: 1=44.5% (353), X=20.4% (162), 2=35.1% (279)
+    HT: 1=33.2%, X=37.3%, 2=29.5%
+    goals_avg: FT home=1.707, away=1.531, total=3.238; HT home=0.755, away=0.711
+    total_goals_dist: {'0': 57, '1': 114, '2': 129, '3': 156, '4': 143, '5': 89, '6+': 106}
+    BTTS=55.4%, over1.5=78.5%, over2.5=62.2%, over3.5=42.6%, clean_home=28.8%, clean_away=22.9%
+    HT->FT: {'1->1': 220, '1->2': 10, '1->X': 27, '2->1': 18, '2->2': 178, '2->X': 33, 'X->1': 104, 'X->2': 89, 'X->X': 96}
+    scorers_completeness: {'exact': 592, 'missing': 128, 'partial': 74, 'unplayed': 22}
+    scorers_exact: matches=592, goal_entries=1840, distinct_players=396, top=[('Htwe Yan Kyaw', 46), ('Gilles Patrick', 42), ('Aung Than Toe', 35), ('Aung Ye Yint', 30), ('Myat Thu Aung', 27), ('Sekyi Mark', 26), ('Moe Pyae', 26), ('Thet Naing', 23), ('Ko Sa Aung Pyae', 22), ('Kyaw Nanda', 22)]
+    odds_be: complete=631 (79.5% played), mean_overround=10.33%, devig 1/X/2=42.4%/20.3%/37.3%
+    by_book: matches=631 (79.5% played)
+    leagues:
+      [National League] played=794, FT 1/X/2=44.5%/20.4%/35.1%, avg_total=3.238, BTTS=55.4%, over2.5=62.2%
+    levels:
+      [unclassified] played=794, FT 1/X/2=44.5%/20.4%/35.1%, avg_total=3.238, BTTS=55.4%, over2.5=62.2%
+  [netherlands] records_in_file=16300, used=16189, played=15576, unplayed=613, duplicate_marked=111
+    FT: 1=46.1% (7181), X=22.7% (3536), 2=31.2% (4859)
+    HT: 1=36.5%, X=37.2%, 2=26.2%
+    goals_avg: FT home=1.766, away=1.379, total=3.145; HT home=0.771, away=0.603
+    total_goals_dist: {'0': 724, '1': 2005, '2': 3376, '3': 3428, '4': 2759, '5': 1758, '6+': 1526}
+    BTTS=58.6%, over1.5=82.5%, over2.5=60.8%, over3.5=38.8%, clean_home=27.3%, clean_away=18.7%
+    HT->FT: {'1->1': 3963, '1->2': 346, '1->X': 725, '2->1': 413, '2->2': 2546, '2->X': 660, 'X->1': 1973, 'X->2': 1451, 'X->X': 1712}
+    scorers_completeness: {'exact': 11677, 'missing': 1928, 'partial': 1971, 'unplayed': 613}
+    scorers_exact: matches=11677, goal_entries=34698, distinct_players=3912, top=[('de Jong Luuk', 151), ('Muhren Robert', 142), ('Linssen Bryan', 116), ('Veerman Henk', 110), ('van den Hurk Anthony', 104), ('Seuntjens Ralf', 104), ('el Azzouti Ahmed', 103), ('Kramer Michiel', 95), ('van Mieghem Daryl', 90), ('Verheydt Thomas', 88)]
+    odds_be: complete=15165 (97.4% played), mean_overround=10.39%, devig 1/X/2=44.6%/24.2%/31.2%
+    by_book: matches=15164 (97.4% played)
+    leagues:
+      [Eerste Divisie] played=7117, FT 1/X/2=46.2%/22.8%/31.1%, avg_total=3.147, BTTS=59.8%, over2.5=61.4%
+      [Eredivisie] played=6130, FT 1/X/2=46.2%/23.6%/30.2%, avg_total=3.095, BTTS=56.7%, over2.5=59.1%
+      [Tweede Divisie] played=2329, FT 1/X/2=45.6%/20.2%/34.2%, avg_total=3.271, BTTS=60.0%, over2.5=63.4%
+    levels:
+      [L1] played=6130, FT 1/X/2=46.2%/23.6%/30.2%, avg_total=3.095, BTTS=56.7%, over2.5=59.1%
+      [unclassified] played=9446, FT 1/X/2=46.1%/22.1%/31.8%, avg_total=3.178, BTTS=59.8%, over2.5=61.9%
+  [new-zealand] records_in_file=686, used=686, played=668, unplayed=18, duplicate_marked=0
+    FT: 1=46.0% (307), X=16.3% (109), 2=37.7% (252)
+    HT: 1=34.3%, X=34.5%, 2=31.2%
+    goals_avg: FT home=1.949, away=1.786, total=3.735; HT home=0.854, away=0.792
+    total_goals_dist: {'0': 13, '1': 64, '2': 106, '3': 133, '4': 145, '5': 99, '6+': 108}
+    BTTS=66.2%, over1.5=88.5%, over2.5=72.6%, over3.5=52.7%, clean_home=19.5%, clean_away=16.3%
+    HT->FT: {'1->1': 182, '1->2': 19, '1->X': 25, '2->1': 24, '2->2': 149, '2->X': 32, 'X->1': 97, 'X->2': 79, 'X->X': 51}
+    scorers_completeness: {'exact': 463, 'missing': 85, 'partial': 120, 'unplayed': 18}
+    scorers_exact: matches=463, goal_entries=1627, distinct_players=389, top=[('Tade Emiliano', 45), ('Mason-Smith Sam', 37), ('De Jong Andre', 34), ('Watson Hamish', 33), ('Hoyle Stephen', 30), ('Clapham Aaron', 27), ('De Vries Ryan', 26), ('Tieku Derek', 24), ('Lovemore Sean', 23), ('McCowatt Callum', 21)]
+    odds_be: complete=565 (84.6% played), mean_overround=10.93%, devig 1/X/2=43.7%/20.6%/35.8%
+    by_book: matches=565 (84.6% played)
+    leagues:
+      [Football Championship] played=668, FT 1/X/2=46.0%/16.3%/37.7%, avg_total=3.735, BTTS=66.2%, over2.5=72.6%
+    levels:
+      [unclassified] played=668, FT 1/X/2=46.0%/16.3%/37.7%, avg_total=3.735, BTTS=66.2%, over2.5=72.6%
+  [nicaragua] records_in_file=1286, used=1286, played=1262, unplayed=24, duplicate_marked=0
+    FT: 1=48.0% (606), X=23.1% (291), 2=28.9% (365)
+    HT: 1=37.2%, X=39.0%, 2=23.7%
+    goals_avg: FT home=1.647, away=1.202, total=2.849; HT home=0.733, away=0.498
+    total_goals_dist: {'0': 84, '1': 227, '2': 277, '3': 266, '4': 183, '5': 126, '6+': 99}
+    BTTS=50.4%, over1.5=75.4%, over2.5=53.4%, over3.5=32.3%, clean_home=34.3%, clean_away=21.9%
+    HT->FT: {'1->1': 379, '1->2': 24, '1->X': 66, '2->1': 34, '2->2': 208, '2->X': 57, 'X->1': 193, 'X->2': 132, 'X->X': 167}
+    scorers_completeness: {'exact': 1097, 'missing': 14, 'partial': 151, 'unplayed': 24}
+    scorers_exact: matches=1097, goal_entries=2914, distinct_players=524, top=[('Coronel Luis', 62), ('Arteaga Junior', 55), ('Galeano Luis', 49), ('Castro Edwin', 46), ('Barrera Juan', 43), ('Lucas Michel', 42), ('Forbes Dshon', 42), ('Treminio Anderson', 40), ('Garcia Jorge', 39), ('Zuniga Brayan', 33)]
+    odds_be: complete=1129 (89.5% played), mean_overround=10.16%, devig 1/X/2=45.0%/24.3%/30.7%
+    by_book: matches=1129 (89.5% played)
+    leagues:
+      [Liga Primera] played=1262, FT 1/X/2=48.0%/23.1%/28.9%, avg_total=2.849, BTTS=50.4%, over2.5=53.4%
+    levels:
+      [unclassified] played=1262, FT 1/X/2=48.0%/23.1%/28.9%, avg_total=2.849, BTTS=50.4%, over2.5=53.4%
+  [nigeria] records_in_file=3806, used=3806, played=3502, unplayed=304, duplicate_marked=0
+    FT: 1=66.7% (2335), X=24.0% (842), 2=9.3% (325)
+    HT: 1=45.1%, X=44.6%, 2=10.3%
+    goals_avg: FT home=1.503, away=0.579, total=2.082; HT home=0.733, away=0.279
+    total_goals_dist: {'0': 350, '1': 1012, '2': 902, '3': 758, '4': 280, '5': 139, '6+': 61}
+    BTTS=39.8%, over1.5=61.1%, over2.5=35.4%, over3.5=13.7%, clean_home=54.5%, clean_away=15.6%
+    HT->FT: {'1->1': 1436, '1->2': 13, '1->X': 125, '2->1': 58, '2->2': 176, '2->X': 125, 'X->1': 834, 'X->2': 135, 'X->X': 589}
+    scorers_completeness: {'exact': 2852, 'missing': 151, 'partial': 499, 'unplayed': 304}
+    scorers_exact: matches=2852, goal_entries=5535, distinct_players=1314, top=[('Obaje Godwin', 64), ('Mbaoma Victor', 53), ('Ali Rabiu', 44), ('Ubong Friday', 39), ('Obioma Chukwuemeka', 38), ('Sikiru Alimi', 37), ('Mustapha Ibrahim', 36), ('Nwagua Nyima', 36), ('Atule Joseph', 33), ('Lokosa Junior', 32)]
+    odds_be: complete=2227 (63.6% played), mean_overround=10.18%, devig 1/X/2=59.0%/25.9%/15.1%
+    by_book: matches=2218 (63.3% played)
+    leagues:
+      [NPFL] played=3502, FT 1/X/2=66.7%/24.0%/9.3%, avg_total=2.082, BTTS=39.8%, over2.5=35.4%
+    levels:
+      [unclassified] played=3502, FT 1/X/2=66.7%/24.0%/9.3%, avg_total=2.082, BTTS=39.8%, over2.5=35.4%
+  [north-macedonia] records_in_file=1623, used=1623, played=1536, unplayed=87, duplicate_marked=0
+    FT: 1=46.2% (710), X=25.7% (395), 2=28.1% (431)
+    HT: 1=35.3%, X=44.0%, 2=20.7%
+    goals_avg: FT home=1.434, away=1.048, total=2.482; HT home=0.646, away=0.437
+    total_goals_dist: {'0': 157, '1': 316, '2': 384, '3': 306, '4': 187, '5': 98, '6+': 88}
+    BTTS=45.3%, over1.5=69.2%, over2.5=44.2%, over3.5=24.3%, clean_home=37.8%, clean_away=27.1%
+    HT->FT: {'1->1': 442, '1->2': 20, '1->X': 80, '2->1': 19, '2->2': 250, '2->X': 49, 'X->1': 249, 'X->2': 161, 'X->X': 266}
+    scorers_completeness: {'exact': 1305, 'missing': 29, 'partial': 202, 'unplayed': 87}
+    scorers_exact: matches=1305, goal_entries=3030, distinct_players=607, top=[('Ibraimi Besart', 73), ('Radeski Marjan', 41), ('Maleski Hristijan', 36), ('Doriev Ljupche', 35), ('Ivanovski Ivan', 34), ('Spahiu Ediz', 32), ('Selmani Remzifaik', 30), ('Mircevski Martin', 30), ('Gjorgjievski Marko', 28), ('Adetunji Sunday', 26)]
+    odds_be: complete=1055 (68.7% played), mean_overround=10.52%, devig 1/X/2=45.2%/25.9%/28.9%
+    by_book: matches=1055 (68.7% played)
+    leagues:
+      [1 MFL] played=1536, FT 1/X/2=46.2%/25.7%/28.1%, avg_total=2.482, BTTS=45.3%, over2.5=44.2%
+    levels:
+      [unclassified] played=1536, FT 1/X/2=46.2%/25.7%/28.1%, avg_total=2.482, BTTS=45.3%, over2.5=44.2%
+  [northern-ireland] records_in_file=1932, used=1930, played=1923, unplayed=7, duplicate_marked=2
+    FT: 1=43.6% (838), X=20.7% (398), 2=35.7% (687)
+    HT: 1=34.3%, X=36.9%, 2=28.8%
+    goals_avg: FT home=1.621, away=1.405, total=3.026; HT home=0.729, away=0.632
+    total_goals_dist: {'0': 92, '1': 285, '2': 412, '3': 440, '4': 339, '5': 198, '6+': 157}
+    BTTS=54.7%, over1.5=80.4%, over2.5=59.0%, over3.5=36.1%, clean_home=27.6%, clean_away=22.6%
+    HT->FT: {'1->1': 510, '1->2': 59, '1->X': 89, '2->1': 65, '2->2': 415, '2->X': 73, 'X->1': 261, 'X->2': 211, 'X->X': 235}
+    scorers_completeness: {'exact': 1338, 'missing': 394, 'partial': 191, 'unplayed': 7}
+    scorers_exact: matches=1338, goal_entries=3817, distinct_players=708, top=[('McLellan Michael', 70), ('Ferguson Matthew', 62), ('Murray Stephen', 53), ('Arthurs Ben', 52), ('Cooper Joel', 43), ("O'Connor Tiarnan", 42), ('Shevlin Matthew', 40), ('Jenkins Jordan', 39), ('Fyfe Eamon', 38), ('Fitzpatrick Matthew', 36)]
+    odds_be: complete=1707 (88.8% played), mean_overround=10.0%, devig 1/X/2=42.6%/24.2%/33.3%
+    by_book: matches=1707 (88.8% played)
+    leagues:
+      [NIFL Championship] played=1324, FT 1/X/2=42.9%/21.2%/35.9%, avg_total=3.15, BTTS=56.9%, over2.5=61.9%
+      [NIFL Premiership] played=599, FT 1/X/2=45.1%/19.5%/35.4%, avg_total=2.753, BTTS=49.7%, over2.5=52.4%
+    levels:
+      [unclassified] played=1923, FT 1/X/2=43.6%/20.7%/35.7%, avg_total=3.026, BTTS=54.7%, over2.5=59.0%
+  [norway] records_in_file=19710, used=19710, played=19400, unplayed=310, duplicate_marked=0
+    FT: 1=48.2% (9349), X=20.5% (3969), 2=31.4% (6082)
+    HT: 1=38.7%, X=34.4%, 2=26.9%
+    goals_avg: FT home=1.977, away=1.486, total=3.463; HT home=0.894, away=0.662
+    total_goals_dist: {'0': 765, '1': 2247, '2': 3635, '3': 4093, '4': 3345, '5': 2432, '6+': 2883}
+    BTTS=61.0%, over1.5=84.5%, over2.5=65.7%, over3.5=44.6%, clean_home=25.8%, clean_away=17.2%
+    HT->FT: {'1->1': 5435, '1->2': 436, '1->X': 814, '2->1': 566, '2->2': 3330, '2->X': 759, 'X->1': 2317, 'X->2': 1725, 'X->X': 1900}
+    scorers_completeness: {'exact': 14417, 'missing': 2627, 'partial': 2356, 'unplayed': 310}
+    scorers_exact: matches=14417, goal_entries=47817, distinct_players=5752, top=[('Ferrer Ulrik', 130), ('Olsen Thomas', 123), ('Pellegrino Amahl', 108), ('Dang Alexander', 105), ('Haughom Simen', 104), ('Bransdal Lasse', 98), ('Solum Magnus', 95), ('Andersen Eirik', 94), ('Ekeland Roger', 89), ('Omoijuanfo Ohi', 89)]
+    odds_be: complete=15528 (80.0% played), mean_overround=10.42%, devig 1/X/2=46.0%/23.3%/30.6%
+    by_book: matches=15526 (80.0% played)
+    leagues:
+      [OBOS-Ligaen] played=4849, FT 1/X/2=46.6%/22.9%/30.5%, avg_total=3.136, BTTS=59.1%, over2.5=61.2%
+      [Eliteserien] played=4712, FT 1/X/2=48.1%/24.1%/27.8%, avg_total=3.011, BTTS=58.6%, over2.5=57.9%
+      [Division 2 – Group 2] played=1930, FT 1/X/2=48.2%/20.0%/31.8%, avg_total=3.411, BTTS=60.6%, over2.5=65.5%
+      [Division 2 – Group 1] played=1909, FT 1/X/2=47.8%/20.4%/31.8%, avg_total=3.321, BTTS=59.6%, over2.5=64.1%
+      [Division 3 – Group 3] played=1001, FT 1/X/2=48.3%/16.5%/35.3%, avg_total=4.11, BTTS=66.0%, over2.5=75.1%
+      [Division 3 – Group 5] played=1001, FT 1/X/2=50.0%/14.2%/35.8%, avg_total=4.211, BTTS=64.3%, over2.5=76.3%
+      [Division 3 – Group 6] played=1001, FT 1/X/2=51.9%/14.0%/34.1%, avg_total=4.075, BTTS=63.7%, over2.5=76.7%
+      [Division 3 – Group 4] played=1000, FT 1/X/2=49.5%/16.9%/33.6%, avg_total=4.145, BTTS=66.7%, over2.5=77.3%
+      [Division 3 – Group 2] played=999, FT 1/X/2=50.1%/18.0%/31.9%, avg_total=4.108, BTTS=64.4%, over2.5=74.5%
+      [Division 3 – Group 1] played=998, FT 1/X/2=48.1%/15.5%/36.4%, avg_total=4.21, BTTS=65.0%, over2.5=76.9%
+    levels:
+      [L2] played=3839, FT 1/X/2=48.0%/20.2%/31.8%, avg_total=3.367, BTTS=60.1%, over2.5=64.8%
+      [L3] played=6000, FT 1/X/2=49.6%/15.8%/34.5%, avg_total=4.143, BTTS=65.0%, over2.5=76.1%
+      [unclassified] played=9561, FT 1/X/2=47.3%/23.5%/29.2%, avg_total=3.074, BTTS=58.8%, over2.5=59.6%
+  [oman] records_in_file=2082, used=2082, played=2044, unplayed=38, duplicate_marked=0
+    FT: 1=39.5% (807), X=27.7% (567), 2=32.8% (670)
+    HT: 1=27.5%, X=46.6%, 2=25.9%
+    goals_avg: FT home=1.273, away=1.129, total=2.401; HT home=0.524, away=0.482
+    total_goals_dist: {'0': 220, '1': 443, '2': 469, '3': 449, '4': 255, '5': 129, '6+': 79}
+    BTTS=49.1%, over1.5=67.6%, over2.5=44.6%, over3.5=22.7%, clean_home=32.3%, clean_away=29.3%
+    HT->FT: {'1->1': 437, '1->2': 45, '1->X': 76, '2->1': 59, '2->2': 353, '2->X': 112, 'X->1': 304, 'X->2': 266, 'X->X': 375}
+    scorers_completeness: {'exact': 1308, 'missing': 545, 'partial': 191, 'unplayed': 38}
+    scorers_exact: matches=1308, goal_entries=2735, distinct_players=793, top=[('Al Muqbali Abdul', 50), ('Al Ghafri Mohammed', 43), ('Al Ghassani Muhsen', 41), ('Al Malki Omer', 38), ('Al Ghassani Mohamed', 29), ('Al Ghassani Abdulrahman', 28), ('Al Rawahi Nasser', 27), ('Al Ghafri Muhammad', 21), ('Said Qasim', 21), ('Al Alawi Rabia', 21)]
+    odds_be: complete=1875 (91.7% played), mean_overround=10.75%, devig 1/X/2=39.5%/28.3%/32.2%
+    by_book: matches=1875 (91.7% played)
+    leagues:
+      [Professional League] played=2044, FT 1/X/2=39.5%/27.7%/32.8%, avg_total=2.401, BTTS=49.1%, over2.5=44.6%
+    levels:
+      [unclassified] played=2044, FT 1/X/2=39.5%/27.7%/32.8%, avg_total=2.401, BTTS=49.1%, over2.5=44.6%
+  [panama] records_in_file=1756, used=1756, played=1671, unplayed=85, duplicate_marked=0
+    FT: 1=38.2% (639), X=32.5% (543), 2=29.3% (489)
+    HT: 1=29.3%, X=48.0%, 2=22.7%
+    goals_avg: FT home=1.219, away=1.035, total=2.254; HT home=0.543, away=0.442
+    total_goals_dist: {'0': 223, '1': 359, '2': 421, '3': 332, '4': 193, '5': 89, '6+': 54}
+    BTTS=46.8%, over1.5=65.2%, over2.5=40.0%, over3.5=20.1%, clean_home=36.4%, clean_away=30.1%
+    HT->FT: {'1->1': 370, '1->2': 26, '1->X': 93, '2->1': 35, '2->2': 252, '2->X': 92, 'X->1': 232, 'X->2': 211, 'X->X': 358}
+    scorers_completeness: {'exact': 1507, 'missing': 26, 'partial': 138, 'unplayed': 85}
+    scorers_exact: matches=1507, goal_entries=3272, distinct_players=599, top=[('Dinolis Ronaldo', 51), ('Avila Victor', 44), ('Catuy Jair', 44), ('Cox Joseph', 42), ('Blackburn Rolando', 38), ('Samms Edson', 37), ('Pimentel Valentin', 35), ('Sanchez Jorlian', 35), ('Medina Cesar', 35), ('Aguilar Edwin', 35)]
+    odds_be: complete=1550 (92.8% played), mean_overround=10.33%, devig 1/X/2=39.0%/30.4%/30.6%
+    by_book: matches=1550 (92.8% played)
+    leagues:
+      [LPF] played=1671, FT 1/X/2=38.2%/32.5%/29.3%, avg_total=2.254, BTTS=46.8%, over2.5=40.0%
+    levels:
+      [unclassified] played=1671, FT 1/X/2=38.2%/32.5%/29.3%, avg_total=2.254, BTTS=46.8%, over2.5=40.0%
+  [paraguay] records_in_file=5627, used=5627, played=5558, unplayed=69, duplicate_marked=0
+    FT: 1=40.2% (2236), X=28.1% (1560), 2=31.7% (1762)
+    HT: 1=29.8%, X=45.3%, 2=24.9%
+    goals_avg: FT home=1.368, away=1.214, total=2.582; HT home=0.595, away=0.52
+    total_goals_dist: {'0': 483, '1': 1052, '2': 1383, '3': 1168, '4': 764, '5': 424, '6+': 284}
+    BTTS=52.3%, over1.5=72.4%, over2.5=47.5%, over3.5=26.5%, clean_home=30.4%, clean_away=26.0%
+    HT->FT: {'1->1': 1230, '1->2': 124, '1->X': 284, '2->1': 135, '2->2': 979, '2->X': 254, 'X->1': 842, 'X->2': 643, 'X->X': 1002}
+    scorers_completeness: {'exact': 4644, 'missing': 215, 'partial': 699, 'unplayed': 69}
+    scorers_exact: matches=4644, goal_entries=11309, distinct_players=1587, top=[('Salcedo Santiago', 133), ('Fernandez Fernando', 115), ('Camacho Nestor', 104), ('Santa Cruz Roque', 83), ('Bareiro Antonio', 79), ('Cardozo Oscar', 78), ('Mendieta William', 73), ('Montenegro Brian', 73), ('Ortiz Richard', 63), ('Villagra Cesar', 60)]
+    odds_be: complete=4962 (89.3% played), mean_overround=10.53%, devig 1/X/2=40.4%/27.4%/32.2%
+    by_book: matches=4962 (89.3% played)
+    leagues:
+      [Primera Division] played=3815, FT 1/X/2=39.5%/27.6%/32.9%, avg_total=2.63, BTTS=53.1%, over2.5=48.7%
+      [Division Intermedia] played=1743, FT 1/X/2=41.8%/29.1%/29.1%, avg_total=2.477, BTTS=50.8%, over2.5=44.8%
+    levels:
+      [L1] played=3815, FT 1/X/2=39.5%/27.6%/32.9%, avg_total=2.63, BTTS=53.1%, over2.5=48.7%
+      [unclassified] played=1743, FT 1/X/2=41.8%/29.1%/29.1%, avg_total=2.477, BTTS=50.8%, over2.5=44.8%
+  [peru] records_in_file=6276, used=6276, played=6051, unplayed=225, duplicate_marked=0
+    FT: 1=50.6% (3064), X=26.2% (1585), 2=23.2% (1402)
+    HT: 1=37.3%, X=44.5%, 2=18.1%
+    goals_avg: FT home=1.603, away=1.021, total=2.624; HT home=0.7, away=0.425
+    total_goals_dist: {'0': 480, '1': 1144, '2': 1473, '3': 1295, '4': 878, '5': 468, '6+': 313}
+    BTTS=51.1%, over1.5=73.2%, over2.5=48.8%, over3.5=27.4%, clean_home=36.9%, clean_away=19.9%
+    HT->FT: {'1->1': 1826, '1->2': 109, '1->X': 323, '2->1': 152, '2->2': 700, '2->X': 245, 'X->1': 1084, 'X->2': 592, 'X->X': 1017}
+    scorers_completeness: {'exact': 4326, 'missing': 726, 'partial': 999, 'unplayed': 225}
+    scorers_exact: matches=4326, goal_entries=10340, distinct_players=1476, top=[('Cuesta Bernardo', 147), ('Avila Irven', 85), ('Montes Mauricio', 78), ('Hohberg Alejandro', 76), ('Rengifo Hernan', 76), ('Mena Yorleys', 68), ('Posito Janio', 65), ('Valera Alex', 63), ('Herrera Emanuel', 62), ('Tejada Luis', 61)]
+    odds_be: complete=5849 (96.7% played), mean_overround=11.2%, devig 1/X/2=48.7%/25.9%/25.4%
+    by_book: matches=5849 (96.7% played)
+    leagues:
+      [Liga 1] played=5339, FT 1/X/2=50.7%/26.2%/23.0%, avg_total=2.619, BTTS=51.4%, over2.5=49.0%
+      [Liga 2] played=712, FT 1/X/2=49.9%/25.8%/24.3%, avg_total=2.662, BTTS=49.0%, over2.5=47.8%
+    levels:
+      [unclassified] played=6051, FT 1/X/2=50.6%/26.2%/23.2%, avg_total=2.624, BTTS=51.1%, over2.5=48.8%
+  [philippines] records_in_file=530, used=530, played=496, unplayed=34, duplicate_marked=0
+    FT: 1=41.5% (206), X=14.9% (74), 2=43.5% (216)
+    HT: 1=34.7%, X=27.8%, 2=37.5%
+    goals_avg: FT home=2.083, away=1.946, total=4.028; HT home=0.927, away=0.921
+    total_goals_dist: {'0': 16, '1': 63, '2': 83, '3': 84, '4': 71, '5': 63, '6+': 116}
+    BTTS=49.4%, over1.5=84.1%, over2.5=67.3%, over3.5=50.4%, clean_home=26.6%, clean_away=27.2%
+    HT->FT: {'1->1': 152, '1->2': 8, '1->X': 11, '2->1': 7, '2->2': 157, '2->X': 21, 'X->1': 45, 'X->2': 50, 'X->X': 42}
+    scorers_completeness: {'exact': 431, 'missing': 11, 'partial': 54, 'unplayed': 34}
+    scorers_exact: matches=431, goal_entries=1687, distinct_players=366, top=[('Lopez Robert', 43), ('Gai Pa Ousman', 39), ('Marannon Bienvenido', 39), ('Ceesay Saikou', 37), ('Ott Mike', 35), ('McDaniel Griffin', 35), ('Melliza Jesus', 32), ('Reichelt Patrick', 27), ('Sy Abou', 27), ('Touray Baboucarr', 26)]
+    odds_be: complete=382 (77.0% played), mean_overround=10.12%, devig 1/X/2=45.0%/16.0%/39.1%
+    by_book: matches=382 (77.0% played)
+    leagues:
+      [PFL] played=496, FT 1/X/2=41.5%/14.9%/43.5%, avg_total=4.028, BTTS=49.4%, over2.5=67.3%
+    levels:
+      [unclassified] played=496, FT 1/X/2=41.5%/14.9%/43.5%, avg_total=4.028, BTTS=49.4%, over2.5=67.3%
+  [poland] records_in_file=23517, used=23517, played=22632, unplayed=885, duplicate_marked=0
+    FT: 1=43.4% (9826), X=24.6% (5574), 2=32.0% (7232)
+    HT: 1=33.7%, X=40.4%, 2=25.9%
+    goals_avg: FT home=1.556, away=1.27, total=2.826; HT home=0.681, away=0.554
+    total_goals_dist: {'0': 1564, '1': 3767, '2': 5206, '3': 4978, '4': 3429, '5': 2024, '6+': 1664}
+    BTTS=53.9%, over1.5=76.4%, over2.5=53.4%, over3.5=31.4%, clean_home=29.8%, clean_away=23.2%
+    HT->FT: {'1->1': 5717, '1->2': 514, '1->X': 1110, '2->1': 573, '2->2': 3999, '2->X': 1076, 'X->1': 3136, 'X->2': 2489, 'X->X': 3193}
+    scorers_completeness: {'exact': 17145, 'missing': 2078, 'partial': 3409, 'unplayed': 885}
+    scorers_exact: matches=17145, goal_entries=44762, distinct_players=5941, top=[('Antkowiak Hubert', 101), ('Sabillo Kamil', 91), ('Jesus Imaz Balleste', 88), ('Czubak Karol', 88), ('Fidziukiewicz Michal', 88), ('Paluchowski Adrian', 86), ('Robak Marcin', 85), ('Drozdowicz Emil', 80), ('Swiderski Daniel', 79), ('Soltysinski Szymon', 77)]
+    odds_be: complete=19955 (88.2% played), mean_overround=10.39%, devig 1/X/2=42.6%/26.1%/31.3%
+    by_book: matches=19881 (87.8% played)
+    leagues:
+      [Ekstraklasa] played=5439, FT 1/X/2=45.0%/26.6%/28.4%, avg_total=2.574, BTTS=50.6%, over2.5=47.7%
+      [Division 1] played=4427, FT 1/X/2=41.7%/27.3%/31.0%, avg_total=2.561, BTTS=50.8%, over2.5=47.2%
+      [Division 2] played=2952, FT 1/X/2=43.7%/25.0%/31.4%, avg_total=2.764, BTTS=54.7%, over2.5=53.2%
+      [III Liga – Group I] played=2583, FT 1/X/2=43.1%/22.2%/34.8%, avg_total=3.167, BTTS=58.7%, over2.5=61.7%
+      [III Liga – Group IV] played=2569, FT 1/X/2=44.3%/22.6%/33.1%, avg_total=3.033, BTTS=55.3%, over2.5=57.5%
+      [III Liga – Group III] played=2483, FT 1/X/2=43.3%/23.0%/33.8%, avg_total=3.092, BTTS=57.7%, over2.5=59.7%
+      [III Liga – Group II] played=2179, FT 1/X/2=42.3%/21.1%/36.6%, avg_total=3.126, BTTS=55.4%, over2.5=59.2%
+    levels:
+      [L1] played=5439, FT 1/X/2=45.0%/26.6%/28.4%, avg_total=2.574, BTTS=50.6%, over2.5=47.7%
+      [L2] played=4427, FT 1/X/2=41.7%/27.3%/31.0%, avg_total=2.561, BTTS=50.8%, over2.5=47.2%
+      [L3] played=2952, FT 1/X/2=43.7%/25.0%/31.4%, avg_total=2.764, BTTS=54.7%, over2.5=53.2%
+      [L4] played=9814, FT 1/X/2=43.3%/22.2%/34.5%, avg_total=3.104, BTTS=56.8%, over2.5=59.5%
+  [portugal] records_in_file=15448, used=15436, played=15011, unplayed=425, duplicate_marked=12
+    FT: 1=43.4% (6514), X=27.5% (4124), 2=29.1% (4373)
+    HT: 1=32.2%, X=43.7%, 2=24.1%
+    goals_avg: FT home=1.383, away=1.103, total=2.486; HT home=0.614, away=0.491
+    total_goals_dist: {'0': 1311, '1': 3135, '2': 3691, '3': 3219, '4': 2027, '5': 997, '6+': 631}
+    BTTS=49.9%, over1.5=70.4%, over2.5=45.8%, over3.5=24.3%, clean_home=34.3%, clean_away=24.5%
+    HT->FT: {'1->1': 3308, '1->2': 263, '1->X': 681, '2->1': 369, '2->2': 2140, '2->X': 679, 'X->1': 2054, 'X->2': 1510, 'X->X': 2218}
+    scorers_completeness: {'exact': 10391, 'missing': 2807, 'partial': 1813, 'unplayed': 425}
+    scorers_exact: matches=10391, goal_entries=23418, distinct_players=3784, top=[('Paulinho', 125), ('Horta Ricardo', 101), ('Roberto', 98), ('Pires', 79), ('Jonas', 76), ('Rafa Silva', 74), ('Fabricio', 73), ('Rochez Bryan', 66), ('Goncalves Pedro', 65), ('Platiny', 64)]
+    odds_be: complete=14531 (96.8% played), mean_overround=10.05%, devig 1/X/2=42.6%/27.4%/30.0%
+    by_book: matches=14521 (96.7% played)
+    leagues:
+      [Segunda Liga] played=6581, FT 1/X/2=43.6%/29.0%/27.4%, avg_total=2.418, BTTS=50.9%, over2.5=44.6%
+      [Primeira Liga] played=5505, FT 1/X/2=44.2%/25.1%/30.7%, avg_total=2.564, BTTS=48.1%, over2.5=47.7%
+      [Liga 3] played=1692, FT 1/X/2=42.0%/27.5%/30.5%, avg_total=2.427, BTTS=51.5%, over2.5=43.6%
+      [Campeonato de Portugal – Group C] played=309, FT 1/X/2=35.6%/36.2%/28.2%, avg_total=2.417, BTTS=53.1%, over2.5=42.1%
+      [Campeonato de Portugal – Group A] played=308, FT 1/X/2=44.5%/25.0%/30.5%, avg_total=2.864, BTTS=51.6%, over2.5=52.6%
+      [Campeonato de Portugal – Group B] played=308, FT 1/X/2=40.6%/30.5%/28.9%, avg_total=2.429, BTTS=45.5%, over2.5=43.8%
+      [Campeonato de Portugal – Group D] played=308, FT 1/X/2=42.5%/27.9%/29.5%, avg_total=2.614, BTTS=52.6%, over2.5=47.7%
+    levels:
+      [L1] played=5505, FT 1/X/2=44.2%/25.1%/30.7%, avg_total=2.564, BTTS=48.1%, over2.5=47.7%
+      [unclassified] played=9506, FT 1/X/2=43.0%/28.8%/28.2%, avg_total=2.441, BTTS=51.0%, over2.5=44.7%
+  [qatar] records_in_file=2465, used=2465, played=2460, unplayed=5, duplicate_marked=0
+    FT: 1=39.8% (980), X=22.6% (555), 2=37.6% (925)
+    HT: 1=31.8%, X=38.9%, 2=29.3%
+    goals_avg: FT home=1.609, away=1.528, total=3.137; HT home=0.705, away=0.657
+    total_goals_dist: {'0': 137, '1': 353, '2': 497, '3': 528, '4': 412, '5': 260, '6+': 273}
+    BTTS=59.1%, over1.5=80.1%, over2.5=59.9%, over3.5=38.4%, clean_home=23.9%, clean_away=22.6%
+    HT->FT: {'1->1': 580, '1->2': 69, '1->X': 126, '2->1': 70, '2->2': 546, '2->X': 99, 'X->1': 321, 'X->2': 304, 'X->X': 325}
+    scorers_completeness: {'exact': 1674, 'missing': 299, 'partial': 487, 'unplayed': 5}
+    scorers_exact: matches=1674, goal_entries=4795, distinct_players=868, top=[('Bounedjah Baghdad', 116), ('Afif Akram', 88), ('Msakni Youssef', 84), ('Tabata Rodrigo', 66), ('Olunga Michael', 64), ('Nam Tae-Hee', 64), ('Soria Sebastian', 60), ('Brahimi Yacine', 59), ('Al Haydos Hasan', 56), ('El Arabi Youssef', 50)]
+    odds_be: complete=2134 (86.7% played), mean_overround=10.29%, devig 1/X/2=40.0%/23.5%/36.5%
+    by_book: matches=2134 (86.7% played)
+    leagues:
+      [Premier League] played=2126, FT 1/X/2=40.3%/22.3%/37.4%, avg_total=3.184, BTTS=59.4%, over2.5=60.7%
+      [Division 2] played=334, FT 1/X/2=37.1%/24.3%/38.6%, avg_total=2.838, BTTS=56.9%, over2.5=54.5%
+    levels:
+      [L1] played=2126, FT 1/X/2=40.3%/22.3%/37.4%, avg_total=3.184, BTTS=59.4%, over2.5=60.7%
+      [L2] played=334, FT 1/X/2=37.1%/24.3%/38.6%, avg_total=2.838, BTTS=56.9%, over2.5=54.5%
+  [romania] records_in_file=9008, used=9005, played=8664, unplayed=341, duplicate_marked=3
+    FT: 1=44.5% (3857), X=26.2% (2270), 2=29.3% (2537)
+    HT: 1=32.9%, X=43.5%, 2=23.6%
+    goals_avg: FT home=1.406, away=1.073, total=2.479; HT home=0.632, away=0.486
+    total_goals_dist: {'0': 806, '1': 1823, '2': 2153, '3': 1819, '4': 1058, '5': 621, '6+': 384}
+    BTTS=47.6%, over1.5=69.7%, over2.5=44.8%, over3.5=23.8%, clean_home=35.6%, clean_away=26.2%
+    HT->FT: {'1->1': 2034, '1->2': 128, '1->X': 386, '2->1': 184, '2->2': 1294, '2->X': 352, 'X->1': 1194, 'X->2': 880, 'X->X': 1297}
+    scorers_completeness: {'exact': 6459, 'missing': 973, 'partial': 1232, 'unplayed': 341}
+    scorers_exact: matches=6459, goal_entries=14653, distinct_players=2381, top=[('Roman Mihai', 77), ('Tanase Florin', 71), ('Alibec Denis', 68), ('Florea Daniel', 61), ('Deac Ciprian', 60), ('Budescu Constantin', 60), ('Chipirliu Bogdan', 59), ('Hora Ioan', 57), ('Herea Ovidiu', 57), ('Pop Alexandru', 55)]
+    odds_be: complete=8333 (96.2% played), mean_overround=10.82%, devig 1/X/2=43.0%/27.0%/29.9%
+    by_book: matches=8333 (96.2% played)
+    leagues:
+      [Liga 1] played=5858, FT 1/X/2=44.2%/27.3%/28.5%, avg_total=2.41, BTTS=47.5%, over2.5=43.3%
+      [Liga 2] played=2806, FT 1/X/2=45.2%/23.9%/30.9%, avg_total=2.623, BTTS=47.6%, over2.5=47.9%
+    levels:
+      [unclassified] played=8664, FT 1/X/2=44.5%/26.2%/29.3%, avg_total=2.479, BTTS=47.6%, over2.5=44.8%
+  [russia] records_in_file=11444, used=11444, played=10986, unplayed=458, duplicate_marked=0
+    FT: 1=44.0% (4833), X=27.4% (3008), 2=28.6% (3145)
+    HT: 1=32.2%, X=44.8%, 2=23.1%
+    goals_avg: FT home=1.35, away=1.037, total=2.386; HT home=0.6, away=0.465
+    total_goals_dist: {'0': 1122, '1': 2378, '2': 2743, '3': 2283, '4': 1403, '5': 635, '6+': 422}
+    BTTS=46.3%, over1.5=68.1%, over2.5=43.2%, over3.5=22.4%, clean_home=37.1%, clean_away=26.9%
+    HT->FT: {'1->1': 2547, '1->2': 164, '1->X': 443, '2->1': 217, '2->2': 1590, '2->X': 454, 'X->1': 1526, 'X->2': 1081, 'X->X': 1786}
+    scorers_completeness: {'exact': 8293, 'missing': 1249, 'partial': 1444, 'unplayed': 458}
+    scorers_exact: matches=8293, goal_entries=18175, distinct_players=2514, top=[('Dzyuba Artem', 123), ('Smolov Fedor', 84), ('Promes Quincy', 81), ('Sergeev Ivan', 78), ('Igor Lebedenko', 70), ('Sobolev Alexander', 65), ('Kalmykov Amur', 64), ('Cordoba Jhon', 61), ('Glushenkov Maksim', 57), ('Lutsenko Evgeni', 57)]
+    odds_be: complete=9253 (84.2% played), mean_overround=10.86%, devig 1/X/2=43.1%/27.5%/29.4%
+    by_book: matches=9253 (84.2% played)
+    leagues:
+      [FNL] played=6142, FT 1/X/2=43.9%/27.9%/28.2%, avg_total=2.303, BTTS=44.8%, over2.5=41.2%
+      [Premier League] played=4844, FT 1/X/2=44.1%/26.8%/29.2%, avg_total=2.492, BTTS=48.1%, over2.5=45.6%
+    levels:
+      [L1] played=4844, FT 1/X/2=44.1%/26.8%/29.2%, avg_total=2.492, BTTS=48.1%, over2.5=45.6%
+      [unclassified] played=6142, FT 1/X/2=43.9%/27.9%/28.2%, avg_total=2.303, BTTS=44.8%, over2.5=41.2%
+  [rwanda] records_in_file=2343, used=2343, played=2177, unplayed=166, duplicate_marked=0
+    FT: 1=43.5% (948), X=27.9% (608), 2=28.5% (621)
+    HT: 1=30.5%, X=48.1%, 2=21.4%
+    goals_avg: FT home=1.247, away=0.944, total=2.191; HT home=0.567, away=0.431
+    total_goals_dist: {'0': 255, '1': 549, '2': 527, '3': 464, '4': 215, '5': 109, '6+': 58}
+    BTTS=43.8%, over1.5=63.1%, over2.5=38.9%, over3.5=17.5%, clean_home=38.0%, clean_away=29.9%
+    HT->FT: {'1->1': 476, '1->2': 16, '1->X': 91, '2->1': 45, '2->2': 301, '2->X': 62, 'X->1': 290, 'X->2': 236, 'X->X': 392}
+    scorers_completeness: {'exact': 1124, 'missing': 932, 'partial': 121, 'unplayed': 166}
+    scorers_exact: matches=1124, goal_entries=2030, distinct_players=579, top=[('Bigirimana Abedi', 28), ('Tshabalala Shaban', 23), ('Twizerimana Onesme', 22), ('Ouattara Djibril', 21), ('Hussein Shabani', 21), ('Bizimana Yannick', 20), ('Nizeyimana Jean Claude', 20), ('Hakitimana Muhadjiri', 19), ('Niyibizi Ramadhan', 18), ('Yawanendji-Malipangou Christian-Theodor', 18)]
+    odds_be: complete=1888 (86.7% played), mean_overround=10.61%, devig 1/X/2=41.9%/28.6%/29.5%
+    by_book: matches=1848 (84.9% played)
+    leagues:
+      [Premier League] played=2177, FT 1/X/2=43.5%/27.9%/28.5%, avg_total=2.191, BTTS=43.8%, over2.5=38.9%
+    levels:
+      [L1] played=2177, FT 1/X/2=43.5%/27.9%/28.5%, avg_total=2.191, BTTS=43.8%, over2.5=38.9%
+  [san-marino] records_in_file=1106, used=1106, played=1105, unplayed=1, duplicate_marked=0
+    FT: 1=39.5% (436), X=21.4% (236), 2=39.2% (433)
+    HT: 1=31.7%, X=38.0%, 2=30.3%
+    goals_avg: FT home=1.48, away=1.427, total=2.907; HT home=0.676, away=0.638
+    total_goals_dist: {'0': 65, '1': 164, '2': 266, '3': 249, '4': 180, '5': 97, '6+': 84}
+    BTTS=48.8%, over1.5=79.3%, over2.5=55.2%, over3.5=32.7%, clean_home=28.6%, clean_away=28.5%
+    HT->FT: {'1->1': 282, '1->2': 22, '1->X': 45, '2->1': 23, '2->2': 267, '2->X': 44, 'X->1': 129, 'X->2': 143, 'X->X': 146}
+    scorers_completeness: {'exact': 928, 'missing': 7, 'partial': 170, 'unplayed': 1}
+    scorers_exact: matches=928, goal_entries=2516, distinct_players=504, top=[('Prandelli Matteo', 71), ('Badalassi Imre', 63), ('Bernardi Tommaso Leon', 48), ('Ben Kacem Mohamed', 47), ('Garcia Rufer Augusto', 39), ('Pancotti Samuel', 36), ('Olcese Emiliano', 34), ('Benincasa Simone', 30), ('Buonocunto Ivan', 27), ('Ura Raul', 26)]
+    odds_be: complete=500 (45.2% played), mean_overround=9.43%, devig 1/X/2=39.7%/22.5%/37.8%
+    by_book: matches=499 (45.2% played)
+    leagues:
+      [Campionato Sammarinese] played=1105, FT 1/X/2=39.5%/21.4%/39.2%, avg_total=2.907, BTTS=48.8%, over2.5=55.2%
+    levels:
+      [unclassified] played=1105, FT 1/X/2=39.5%/21.4%/39.2%, avg_total=2.907, BTTS=48.8%, over2.5=55.2%
+  [saudi-arabia] records_in_file=5601, used=5597, played=5583, unplayed=14, duplicate_marked=4
+    FT: 1=41.9% (2340), X=26.4% (1473), 2=31.7% (1770)
+    HT: 1=30.5%, X=44.9%, 2=24.7%
+    goals_avg: FT home=1.449, away=1.243, total=2.692; HT home=0.63, away=0.53
+    total_goals_dist: {'0': 435, '1': 1005, '2': 1300, '3': 1208, '4': 843, '5': 487, '6+': 305}
+    BTTS=54.8%, over1.5=74.2%, over2.5=50.9%, over3.5=29.3%, clean_home=29.3%, clean_away=23.7%
+    HT->FT: {'1->1': 1266, '1->2': 114, '1->X': 283, '2->1': 140, '2->2': 931, '2->X': 277, 'X->1': 876, 'X->2': 694, 'X->X': 879}
+    scorers_completeness: {'exact': 4115, 'missing': 644, 'partial': 824, 'unplayed': 14}
+    scorers_exact: matches=4115, goal_entries=10202, distinct_players=1856, top=[('Hamdallah Abderrazak', 108), ('Ronaldo Cristiano', 89), ('Ousmane Pato', 68), ('Al Somah Omar', 64), ('Guanca Cristian', 61), ('Tawamba Leandre', 60), ('Romarinho', 57), ('Gomis Bafetimbi', 54), ('Ighalo Odion', 52), ('Quinones Julian', 48)]
+    odds_be: complete=5080 (91.0% played), mean_overround=9.76%, devig 1/X/2=41.4%/26.0%/32.6%
+    by_book: matches=5080 (91.0% played)
+    leagues:
+      [Division 1] played=3139, FT 1/X/2=40.4%/28.7%/30.8%, avg_total=2.514, BTTS=53.2%, over2.5=47.0%
+      [Saudi Professional League] played=2444, FT 1/X/2=43.8%/23.4%/32.8%, avg_total=2.922, BTTS=56.9%, over2.5=56.0%
+    levels:
+      [L1] played=3139, FT 1/X/2=40.4%/28.7%/30.8%, avg_total=2.514, BTTS=53.2%, over2.5=47.0%
+      [unclassified] played=2444, FT 1/X/2=43.8%/23.4%/32.8%, avg_total=2.922, BTTS=56.9%, over2.5=56.0%
+  [scotland] records_in_file=13891, used=13733, played=13463, unplayed=270, duplicate_marked=158
+    FT: 1=42.8% (5766), X=24.3% (3272), 2=32.9% (4425)
+    HT: 1=33.9%, X=39.0%, 2=27.1%
+    goals_avg: FT home=1.495, away=1.259, total=2.753; HT home=0.672, away=0.563
+    total_goals_dist: {'0': 887, '1': 2323, '2': 3262, '3': 3024, '4': 1987, '5': 1128, '6+': 852}
+    BTTS=51.5%, over1.5=76.2%, over2.5=51.9%, over3.5=29.5%, clean_home=30.8%, clean_away=24.3%
+    HT->FT: {'1->1': 3128, '1->2': 273, '1->X': 604, '2->1': 279, '2->2': 2333, '2->X': 593, 'X->1': 1645, 'X->2': 1275, 'X->X': 1685}
+    scorers_completeness: {'exact': 10065, 'missing': 1804, 'partial': 1594, 'unplayed': 270}
+    scorers_exact: matches=10065, goal_entries=25907, distinct_players=2888, top=[('Graham Brian', 135), ('Shankland Lawrence', 135), ('McAllister Rory', 134), ('McKay Billy', 117), ('Murray Simon', 104), ('Griffiths Leigh', 98), ('Henderson Blair', 97), ('Goodwillie David', 94), ('Megginson Mitchell', 91), ('Boyd Kris', 91)]
+    odds_be: complete=13249 (98.4% played), mean_overround=10.47%, devig 1/X/2=42.0%/25.8%/32.2%
+    by_book: matches=13249 (98.4% played)
+    leagues:
+      [Premiership] played=4429, FT 1/X/2=43.4%/24.0%/32.7%, avg_total=2.678, BTTS=49.2%, over2.5=51.1%
+      [Championship] played=3567, FT 1/X/2=41.5%/26.7%/31.8%, avg_total=2.662, BTTS=50.7%, over2.5=49.3%
+      [League Two] played=3439, FT 1/X/2=43.4%/22.9%/33.7%, avg_total=2.872, BTTS=53.6%, over2.5=53.8%
+      [League One] played=2028, FT 1/X/2=42.9%/23.2%/33.8%, avg_total=2.876, BTTS=53.9%, over2.5=55.1%
+    levels:
+      [L2] played=3567, FT 1/X/2=41.5%/26.7%/31.8%, avg_total=2.662, BTTS=50.7%, over2.5=49.3%
+      [unclassified] played=9896, FT 1/X/2=43.3%/23.4%/33.3%, avg_total=2.786, BTTS=51.7%, over2.5=52.9%
+  [senegal] records_in_file=1961, used=1961, played=1957, unplayed=4, duplicate_marked=0
+    FT: 1=37.3% (730), X=37.0% (724), 2=25.7% (503)
+    HT: 1=25.5%, X=54.4%, 2=20.1%
+    goals_avg: FT home=1.019, away=0.816, total=1.834; HT home=0.422, away=0.341
+    total_goals_dist: {'0': 373, '1': 516, '2': 515, '3': 307, '4': 151, '5': 66, '6+': 29}
+    BTTS=37.9%, over1.5=54.6%, over2.5=28.3%, over3.5=12.6%, clean_home=44.8%, clean_away=36.4%
+    HT->FT: {'1->1': 289, '1->2': 18, '1->X': 59, '2->1': 21, '2->2': 197, '2->X': 70, 'X->1': 196, 'X->2': 131, 'X->X': 454}
+    scorers_completeness: {'exact': 946, 'missing': 903, 'partial': 108, 'unplayed': 4}
+    scorers_exact: matches=946, goal_entries=1155, distinct_players=426, top=[('Ndiaye Mbaye', 23), ('Cisse Souleymane', 19), ('Diouf Jean', 17), ('Kassama Abdoulie', 15), ('Sambou Bouly', 13), ('Doudou Pape', 12), ('Koita Moctar', 11), ('Ndour Raymond', 11), ('Seck Ibrahima', 10), ('Diouf Cheikh', 10)]
+    odds_be: complete=1182 (60.4% played), mean_overround=10.89%, devig 1/X/2=39.1%/33.1%/27.8%
+    by_book: matches=1182 (60.4% played)
+    leagues:
+      [Ligue 1] played=1957, FT 1/X/2=37.3%/37.0%/25.7%, avg_total=1.834, BTTS=37.9%, over2.5=28.3%
+    levels:
+      [L1] played=1957, FT 1/X/2=37.3%/37.0%/25.7%, avg_total=1.834, BTTS=37.9%, over2.5=28.3%
+  [serbia] records_in_file=6737, used=6737, played=6637, unplayed=100, duplicate_marked=0
+    FT: 1=46.6% (3096), X=24.8% (1649), 2=28.5% (1892)
+    HT: 1=34.9%, X=42.9%, 2=22.2%
+    goals_avg: FT home=1.419, away=1.044, total=2.463; HT home=0.654, away=0.458
+    total_goals_dist: {'0': 652, '1': 1392, '2': 1597, '3': 1393, '4': 843, '5': 477, '6+': 283}
+    BTTS=45.8%, over1.5=69.2%, over2.5=45.1%, over3.5=24.2%, clean_home=38.2%, clean_away=25.8%
+    HT->FT: {'1->1': 1907, '1->2': 97, '1->X': 310, '2->1': 150, '2->2': 1077, '2->X': 249, 'X->1': 1039, 'X->2': 718, 'X->X': 1090}
+    scorers_completeness: {'exact': 5585, 'missing': 115, 'partial': 937, 'unplayed': 100}
+    scorers_exact: matches=5585, goal_entries=12857, distinct_players=1979, top=[('Katai Aleksandar', 111), ('Ivanic Mirko', 74), ('Nikolic Nemanja', 68), ('Jovanovic Sasa', 59), ('Pavkov Milan', 58), ('Lukic Nenad', 54), ('Gomes Ricardo', 54), ('El Fardou Ben', 53), ('Mudrinski Ognjen', 51), ('Vukanovic Aleksa', 47)]
+    odds_be: complete=6343 (95.6% played), mean_overround=10.52%, devig 1/X/2=45.8%/26.0%/28.2%
+    by_book: matches=6343 (95.6% played)
+    leagues:
+      [Super Liga] played=4148, FT 1/X/2=47.1%/23.3%/29.6%, avg_total=2.557, BTTS=46.7%, over2.5=47.7%
+      [Prva Liga] played=2489, FT 1/X/2=45.9%/27.4%/26.6%, avg_total=2.307, BTTS=44.4%, over2.5=40.8%
+    levels:
+      [L1] played=4148, FT 1/X/2=47.1%/23.3%/29.6%, avg_total=2.557, BTTS=46.7%, over2.5=47.7%
+      [unclassified] played=2489, FT 1/X/2=45.9%/27.4%/26.6%, avg_total=2.307, BTTS=44.4%, over2.5=40.8%
+  [singapore] records_in_file=2708, used=2708, played=2644, unplayed=64, duplicate_marked=0
+    FT: 1=42.1% (1113), X=20.6% (545), 2=37.3% (986)
+    HT: 1=33.2%, X=35.4%, 2=31.3%
+    goals_avg: FT home=1.659, away=1.524, total=3.183; HT home=0.711, away=0.672
+    total_goals_dist: {'0': 134, '1': 410, '2': 511, '3': 562, '4': 406, '5': 299, '6+': 322}
+    BTTS=56.7%, over1.5=79.4%, over2.5=60.1%, over3.5=38.8%, clean_home=25.0%, clean_away=23.3%
+    HT->FT: {'1->1': 705, '1->2': 76, '1->X': 98, '2->1': 72, '2->2': 614, '2->X': 142, 'X->1': 336, 'X->2': 296, 'X->X': 305}
+    scorers_completeness: {'exact': 1385, 'missing': 1011, 'partial': 248, 'unplayed': 64}
+    scorers_exact: matches=1385, goal_entries=4249, distinct_players=642, top=[('Anuar Shawal', 73), ('Kopitovic Boris', 65), ('Doi Tomoyuki', 59), ('Plazibat Stipe', 59), ('Taniguchi Ryoya', 57), ('Hoshino Shuhei', 53), ('Webb Jordan', 53), ('Ramli Faris', 51), ('Nawaz Fazrul', 47), ('Tanaka Kodai', 46)]
+    odds_be: complete=2072 (78.4% played), mean_overround=12.03%, devig 1/X/2=41.4%/22.7%/35.8%
+    by_book: matches=2072 (78.4% played)
+    leagues:
+      [S League] played=2644, FT 1/X/2=42.1%/20.6%/37.3%, avg_total=3.183, BTTS=56.7%, over2.5=60.1%
+    levels:
+      [unclassified] played=2644, FT 1/X/2=42.1%/20.6%/37.3%, avg_total=3.183, BTTS=56.7%, over2.5=60.1%
+  [slovakia] records_in_file=6099, used=6099, played=5919, unplayed=180, duplicate_marked=0
+    FT: 1=48.3% (2856), X=23.5% (1393), 2=28.2% (1670)
+    HT: 1=36.9%, X=40.4%, 2=22.7%
+    goals_avg: FT home=1.6, away=1.147, total=2.747; HT home=0.732, away=0.514
+    total_goals_dist: {'0': 436, '1': 1064, '2': 1338, '3': 1305, '4': 880, '5': 525, '6+': 371}
+    BTTS=50.8%, over1.5=74.7%, over2.5=52.1%, over3.5=30.0%, clean_home=33.9%, clean_away=22.7%
+    HT->FT: {'1->1': 1814, '1->2': 106, '1->X': 262, '2->1': 145, '2->2': 927, '2->X': 268, 'X->1': 890, 'X->2': 634, 'X->X': 861}
+    scorers_completeness: {'exact': 4611, 'missing': 442, 'partial': 866, 'unplayed': 180}
+    scorers_exact: matches=4611, goal_entries=11786, distinct_players=1851, top=[('Kuzma Marek', 74), ('Pacinda Erik', 72), ('Polievka Robert', 64), ('Bartos Richard', 53), ('Sporar Andraz', 51), ('Depetris David', 49), ('Barseghyan Tigran', 47), ('Paur Jakub', 45), ('Strelec David', 45), ('Dolny Jozef', 45)]
+    odds_be: complete=5299 (89.5% played), mean_overround=10.66%, devig 1/X/2=45.8%/25.0%/29.2%
+    by_book: matches=5291 (89.4% played)
+    leagues:
+      [Fortuna Liga] played=3799, FT 1/X/2=47.3%/24.7%/27.9%, avg_total=2.653, BTTS=49.3%, over2.5=50.0%
+      [2 Liga] played=2120, FT 1/X/2=49.9%/21.4%/28.7%, avg_total=2.917, BTTS=53.3%, over2.5=55.7%
+    levels:
+      [L1] played=3799, FT 1/X/2=47.3%/24.7%/27.9%, avg_total=2.653, BTTS=49.3%, over2.5=50.0%
+      [unclassified] played=2120, FT 1/X/2=49.9%/21.4%/28.7%, avg_total=2.917, BTTS=53.3%, over2.5=55.7%
+  [slovenia] records_in_file=4741, used=4741, played=4511, unplayed=230, duplicate_marked=0
+    FT: 1=42.0% (1893), X=24.7% (1113), 2=33.4% (1505)
+    HT: 1=33.3%, X=39.3%, 2=27.4%
+    goals_avg: FT home=1.5, away=1.287, total=2.787; HT home=0.66, away=0.577
+    total_goals_dist: {'0': 347, '1': 740, '2': 1039, '3': 958, '4': 737, '5': 385, '6+': 305}
+    BTTS=51.5%, over1.5=75.9%, over2.5=52.9%, over3.5=31.6%, clean_home=30.4%, clean_away=25.8%
+    HT->FT: {'1->1': 1188, '1->2': 121, '1->X': 191, '2->1': 113, '2->2': 904, '2->X': 215, 'X->1': 589, 'X->2': 476, 'X->X': 704}
+    scorers_completeness: {'exact': 3414, 'missing': 588, 'partial': 509, 'unplayed': 230}
+    scorers_exact: matches=3414, goal_entries=8754, distinct_players=1571, top=[('Marcos Tavares', 96), ('Poplatnik Matej', 69), ('Marosa Amadej', 65), ('Zahovic Luka', 64), ('Matko Aljosa', 52), ('Kronaveter Rok', 51), ('Vuk Slobodan', 49), ('Vizinger Dario', 48), ('Podlogar Matej', 46), ('Pozeg Rudi', 44)]
+    odds_be: complete=4172 (92.5% played), mean_overround=10.78%, devig 1/X/2=42.2%/25.3%/32.5%
+    by_book: matches=4172 (92.5% played)
+    leagues:
+      [Prva Liga] played=2608, FT 1/X/2=41.1%/25.5%/33.4%, avg_total=2.7, BTTS=51.3%, over2.5=51.7%
+      [2 SNL] played=1903, FT 1/X/2=43.2%/23.5%/33.3%, avg_total=2.908, BTTS=51.9%, over2.5=54.5%
+    levels:
+      [unclassified] played=4511, FT 1/X/2=42.0%/24.7%/33.4%, avg_total=2.787, BTTS=51.5%, over2.5=52.9%
+  [south-africa] records_in_file=7303, used=7303, played=7252, unplayed=51, duplicate_marked=0
+    FT: 1=41.3% (2992), X=31.2% (2260), 2=27.6% (2000)
+    HT: 1=29.8%, X=49.1%, 2=21.1%
+    goals_avg: FT home=1.233, away=0.968, total=2.201; HT home=0.534, away=0.411
+    total_goals_dist: {'0': 879, '1': 1744, '2': 1887, '3': 1391, '4': 776, '5': 369, '6+': 206}
+    BTTS=46.1%, over1.5=63.8%, over2.5=37.8%, over3.5=18.6%, clean_home=37.3%, clean_away=28.7%
+    HT->FT: {'1->1': 1539, '1->2': 115, '1->X': 347, '2->1': 136, '2->2': 959, '2->X': 321, 'X->1': 1068, 'X->2': 759, 'X->X': 1466}
+    scorers_completeness: {'exact': 4850, 'missing': 1865, 'partial': 537, 'unplayed': 51}
+    scorers_exact: matches=4850, goal_entries=9411, distinct_players=1563, top=[('Shalulile Peter', 93), ('Rayners Iqraam', 73), ('Grobler Bradley', 70), ('Mhango Gabadinho', 59), ('Billiat Khama', 55), ('Ntuli Bongi', 51), ('Letsoalo Victor', 50), ('Nxumalo Prince', 50), ('Mutizwa Knox', 47), ('Musonda Mwape', 47)]
+    odds_be: complete=5998 (82.7% played), mean_overround=11.46%, devig 1/X/2=40.3%/29.9%/29.7%
+    by_book: matches=5998 (82.7% played)
+    leagues:
+      [Betway Premiership] played=4486, FT 1/X/2=40.4%/31.6%/28.0%, avg_total=2.187, BTTS=45.6%, over2.5=37.1%
+      [Motsepe Foundation Championship] played=2766, FT 1/X/2=42.6%/30.5%/26.9%, avg_total=2.223, BTTS=47.0%, over2.5=39.0%
+    levels:
+      [unclassified] played=7252, FT 1/X/2=41.3%/31.2%/27.6%, avg_total=2.201, BTTS=46.1%, over2.5=37.8%
+  [south-korea] records_in_file=8593, used=8593, played=8423, unplayed=170, duplicate_marked=0
+    FT: 1=39.2% (3306), X=28.1% (2364), 2=32.7% (2753)
+    HT: 1=28.4%, X=47.9%, 2=23.7%
+    goals_avg: FT home=1.347, away=1.203, total=2.55; HT home=0.552, away=0.481
+    total_goals_dist: {'0': 778, '1': 1680, '2': 1950, '3': 1841, '4': 1131, '5': 627, '6+': 416}
+    BTTS=52.9%, over1.5=70.8%, over2.5=47.7%, over3.5=25.8%, clean_home=30.3%, clean_away=26.0%
+    HT->FT: {'1->1': 1759, '1->2': 213, '1->X': 419, '2->1': 219, '2->2': 1358, '2->X': 414, 'X->1': 1325, 'X->2': 1178, 'X->X': 1530}
+    scorers_completeness: {'exact': 6562, 'missing': 1067, 'partial': 794, 'unplayed': 170}
+    scorers_exact: matches=6562, goal_entries=15547, distinct_players=2151, top=[('Joo Min-Kyu', 112), ('Mugosa Stefan', 99), ('Cesinha', 88), ('Kim Shin-Wook', 87), ('Damjanovic Dejan', 83), ('Lee Dong-Gook', 78), ('Han Kyo-Won', 71), ('Ilyuchenko Stanislav', 67), ('Lim Sang-Hyub', 64), ('Junior Negrao', 61)]
+    odds_be: complete=7760 (92.1% played), mean_overround=10.5%, devig 1/X/2=39.6%/28.0%/32.4%
+    by_book: matches=7488 (88.9% played)
+    leagues:
+      [K League 1] played=4221, FT 1/X/2=40.4%/28.2%/31.4%, avg_total=2.584, BTTS=54.0%, over2.5=48.6%
+      [K League 2] played=2721, FT 1/X/2=37.3%/28.3%/34.4%, avg_total=2.555, BTTS=52.7%, over2.5=47.4%
+      [K League 3] played=1481, FT 1/X/2=39.6%/27.2%/33.2%, avg_total=2.444, BTTS=49.8%, over2.5=45.6%
+    levels:
+      [unclassified] played=8423, FT 1/X/2=39.2%/28.1%/32.7%, avg_total=2.55, BTTS=52.9%, over2.5=47.7%
+  [spain] records_in_file=85580, used=84226, played=81810, unplayed=2416, duplicate_marked=1354
+    FT: 1=44.7% (36542), X=27.6% (22551), 2=27.8% (22717)
+    HT: 1=32.1%, X=46.0%, 2=21.9%
+    goals_avg: FT home=1.404, away=1.044, total=2.448; HT home=0.599, away=0.442
+    total_goals_dist: {'0': 8075, '1': 17102, '2': 20571, '3': 16752, '4': 10331, '5': 5350, '6+': 3629}
+    BTTS=47.3%, over1.5=69.2%, over2.5=44.1%, over3.5=23.6%, clean_home=36.7%, clean_away=25.9%
+    HT->FT: {'1->1': 18441, '1->2': 1245, '1->X': 3431, '2->1': 1674, '2->2': 10786, '2->X': 3307, 'X->1': 11884, 'X->2': 7964, 'X->X': 13212}
+    scorers_completeness: {'exact': 45345, 'missing': 30531, 'partial': 5934, 'unplayed': 2416}
+    scorers_exact: matches=45345, goal_entries=96847, distinct_players=13914, top=[('Messi Lionel', 331), ('Ronaldo Cristiano', 213), ('Suarez Luis', 209), ('Benzema Karim', 182), ('Griezmann Antoine', 164), ('Joselu', 145), ('Castro Ruben', 144), ('Aspas Iago', 134), ('Stuani Cristhian', 132), ('Moreno Gerard', 117)]
+    odds_be: complete=63338 (77.4% played), mean_overround=10.4%, devig 1/X/2=43.2%/28.0%/28.8%
+    by_book: matches=63337 (77.4% played)
+    leagues:
+      [LaLiga2] played=9054, FT 1/X/2=45.2%/29.6%/25.2%, avg_total=2.382, BTTS=48.9%, over2.5=42.5%
+      [LaLiga] played=7392, FT 1/X/2=46.9%/24.8%/28.3%, avg_total=2.693, BTTS=51.1%, over2.5=50.0%
+      [Segunda RFEF – Group 3] played=6123, FT 1/X/2=43.9%/30.8%/25.3%, avg_total=2.255, BTTS=46.0%, over2.5=39.8%
+      [Segunda RFEF – Group 4] played=6065, FT 1/X/2=45.7%/28.5%/25.8%, avg_total=2.295, BTTS=44.8%, over2.5=39.9%
+      [Segunda RFEF – Group 1] played=6063, FT 1/X/2=45.2%/28.7%/26.1%, avg_total=2.341, BTTS=46.4%, over2.5=42.0%
+      [Segunda RFEF – Group 2] played=5747, FT 1/X/2=45.0%/28.7%/26.3%, avg_total=2.361, BTTS=46.9%, over2.5=42.0%
+      [Tercera RFEF – Group 7] played=2349, FT 1/X/2=42.6%/27.0%/30.4%, avg_total=2.582, BTTS=50.7%, over2.5=46.9%
+      [Tercera RFEF – Group 11] played=2315, FT 1/X/2=45.8%/23.4%/30.8%, avg_total=2.651, BTTS=45.7%, over2.5=48.7%
+      [Tercera RFEF – Group 4] played=2290, FT 1/X/2=42.1%/27.2%/30.7%, avg_total=2.508, BTTS=47.6%, over2.5=45.5%
+      [Tercera RFEF – Group 1] played=2280, FT 1/X/2=42.7%/27.9%/29.4%, avg_total=2.452, BTTS=48.0%, over2.5=43.9%
+      [Tercera RFEF – Group 8] played=2269, FT 1/X/2=43.9%/25.5%/30.6%, avg_total=2.363, BTTS=44.3%, over2.5=42.9%
+      [Tercera RFEF – Group 2] played=2257, FT 1/X/2=41.5%/27.2%/31.3%, avg_total=2.494, BTTS=45.9%, over2.5=44.4%
+      [Tercera RFEF – Group 17] played=2234, FT 1/X/2=42.1%/29.1%/28.8%, avg_total=2.375, BTTS=45.7%, over2.5=42.3%
+      [Tercera RFEF – Group 6] played=2225, FT 1/X/2=41.8%/29.3%/29.0%, avg_total=2.266, BTTS=44.1%, over2.5=39.2%
+      [Tercera RFEF – Group 13] played=2212, FT 1/X/2=43.1%/26.4%/30.4%, avg_total=2.496, BTTS=45.5%, over2.5=44.4%
+      [Tercera RFEF – Group 9] played=2164, FT 1/X/2=45.7%/26.9%/27.4%, avg_total=2.507, BTTS=46.4%, over2.5=45.9%
+      [Tercera RFEF – Group 16] played=2145, FT 1/X/2=43.8%/21.6%/34.6%, avg_total=2.873, BTTS=49.0%, over2.5=54.6%
+      [Tercera RFEF – Group 3] played=2143, FT 1/X/2=44.3%/24.8%/30.8%, avg_total=2.616, BTTS=49.4%, over2.5=47.7%
+      [Tercera RFEF – Group 12] played=2142, FT 1/X/2=49.2%/25.9%/25.0%, avg_total=2.569, BTTS=48.3%, over2.5=46.6%
+      [Tercera RFEF – Group 5] played=2142, FT 1/X/2=43.2%/27.4%/29.4%, avg_total=2.428, BTTS=47.1%, over2.5=44.2%
+      [Tercera RFEF – Group 10] played=2138, FT 1/X/2=46.3%/27.5%/26.2%, avg_total=2.394, BTTS=45.7%, over2.5=42.8%
+      [Tercera RFEF – Group 14] played=2138, FT 1/X/2=45.4%/26.2%/28.4%, avg_total=2.507, BTTS=47.0%, over2.5=45.8%
+      [Tercera RFEF – Group 15] played=2138, FT 1/X/2=44.9%/26.7%/28.4%, avg_total=2.636, BTTS=51.1%, over2.5=49.1%
+      [Segunda RFEF – Group 5] played=1921, FT 1/X/2=43.6%/28.9%/27.5%, avg_total=2.321, BTTS=45.0%, over2.5=42.0%
+      [Tercera RFEF – Group 18] played=765, FT 1/X/2=44.1%/28.5%/27.5%, avg_total=2.327, BTTS=41.7%, over2.5=39.2%
+      [Primera RFEF – Group 2] played=550, FT 1/X/2=45.5%/29.1%/25.5%, avg_total=2.384, BTTS=45.6%, over2.5=42.0%
+      [Primera RFEF – Group 1] played=549, FT 1/X/2=44.1%/28.1%/27.9%, avg_total=2.448, BTTS=49.4%, over2.5=43.4%
+    levels:
+      [unclassified] played=81810, FT 1/X/2=44.7%/27.6%/27.8%, avg_total=2.448, BTTS=47.3%, over2.5=44.1%
+  [sweden] records_in_file=25381, used=25282, played=24616, unplayed=666, duplicate_marked=99
+    FT: 1=45.2% (11130), X=22.2% (5462), 2=32.6% (8024)
+    HT: 1=35.7%, X=37.3%, 2=27.0%
+    goals_avg: FT home=1.727, away=1.381, total=3.108; HT home=0.767, away=0.606
+    total_goals_dist: {'0': 1290, '1': 3401, '2': 5186, '3': 5478, '4': 4220, '5': 2613, '6+': 2428}
+    BTTS=57.5%, over1.5=80.9%, over2.5=59.9%, over3.5=37.6%, clean_home=27.3%, clean_away=20.5%
+    HT->FT: {'1->1': 5969, '1->2': 555, '1->X': 1060, '2->1': 674, '2->2': 4049, '2->X': 1029, 'X->1': 2948, 'X->2': 2328, 'X->X': 2656}
+    scorers_completeness: {'exact': 14230, 'missing': 8540, 'partial': 1846, 'unplayed': 666}
+    scorers_exact: matches=14230, goal_entries=39905, distinct_players=5314, top=[('Nyman Christoffer', 115), ('Dibba Pa', 101), ('Granath Viktor', 94), ('Bulut Ekin', 89), ('Johannesson David', 87), ('Holmberg Kalle', 86), ('Englund Leo', 84), ('Besara Nahir', 83), ('Yarsuvat Richard', 79), ('Vasic Nikola', 78)]
+    odds_be: complete=22448 (91.2% played), mean_overround=10.14%, devig 1/X/2=43.8%/24.2%/32.0%
+    by_book: matches=22432 (91.1% played)
+    leagues:
+      [Superettan] played=4861, FT 1/X/2=44.5%/26.0%/29.4%, avg_total=2.783, BTTS=54.9%, over2.5=53.1%
+      [Allsvenskan] played=4774, FT 1/X/2=44.5%/24.8%/30.7%, avg_total=2.737, BTTS=52.7%, over2.5=52.7%
+      [Division 1 – Norra] played=2523, FT 1/X/2=44.8%/20.8%/34.4%, avg_total=3.237, BTTS=61.8%, over2.5=63.9%
+      [Division 1 – Sodra] played=2523, FT 1/X/2=45.3%/23.3%/31.4%, avg_total=2.961, BTTS=55.4%, over2.5=57.6%
+      [Division 2 – Norra Gotaland] played=1785, FT 1/X/2=44.3%/21.1%/34.6%, avg_total=3.397, BTTS=60.9%, over2.5=64.8%
+      [Division 2 – Sodra Svealand] played=1768, FT 1/X/2=46.3%/18.7%/35.0%, avg_total=3.536, BTTS=62.2%, over2.5=67.8%
+      [Division 2 – Vastra Gotaland] played=1768, FT 1/X/2=48.6%/17.8%/33.5%, avg_total=3.503, BTTS=61.0%, over2.5=67.3%
+      [Division 2 – Norra Svealand] played=1743, FT 1/X/2=45.6%/18.8%/35.6%, avg_total=3.469, BTTS=59.2%, over2.5=66.8%
+      [Division 2 – Norrland] played=1742, FT 1/X/2=46.0%/18.6%/35.4%, avg_total=3.47, BTTS=60.8%, over2.5=66.1%
+      [Division 2 – Sodra Gotaland] played=1129, FT 1/X/2=44.4%/19.8%/35.9%, avg_total=3.252, BTTS=58.4%, over2.5=63.8%
+    levels:
+      [L1] played=5046, FT 1/X/2=45.1%/22.1%/32.9%, avg_total=3.099, BTTS=58.6%, over2.5=60.7%
+      [L2] played=9935, FT 1/X/2=46.0%/19.1%/34.9%, avg_total=3.45, BTTS=60.6%, over2.5=66.2%
+      [unclassified] played=9635, FT 1/X/2=44.5%/25.4%/30.0%, avg_total=2.76, BTTS=53.8%, over2.5=52.9%
+  [switzerland] records_in_file=11140, used=11139, played=10824, unplayed=315, duplicate_marked=1
+    FT: 1=44.2% (4784), X=24.4% (2638), 2=31.4% (3402)
+    HT: 1=34.7%, X=38.6%, 2=26.7%
+    goals_avg: FT home=1.71, away=1.39, total=3.1; HT home=0.748, away=0.601
+    total_goals_dist: {'0': 576, '1': 1438, '2': 2366, '3': 2312, '4': 1930, '5': 1153, '6+': 1049}
+    BTTS=59.5%, over1.5=81.4%, over2.5=59.5%, over3.5=38.2%, clean_home=25.9%, clean_away=19.9%
+    HT->FT: {'1->1': 2207, '1->2': 185, '1->X': 450, '2->1': 247, '2->2': 1504, '2->X': 440, 'X->1': 1120, 'X->2': 908, 'X->X': 1137}
+    scorers_completeness: {'exact': 5981, 'missing': 3737, 'partial': 1106, 'unplayed': 315}
+    scorers_exact: matches=5981, goal_entries=16664, distinct_players=2277, top=[('Nsame Jean-Pierre', 98), ('Fassnacht Christian', 96), ('Nuzzolo Raphael', 89), ('Cicek Tunahan', 79), ('Schneuwly Marco', 78), ('Marchesano Antonio', 73), ('Hoarau Guillaume', 73), ('Sorgic Dejan', 72), ('Demhasaj Shkelqim', 71), ('Fazliu Valon', 69)]
+    odds_be: complete=9455 (87.4% played), mean_overround=10.34%, devig 1/X/2=43.3%/25.4%/31.3%
+    by_book: matches=9455 (87.4% played)
+    leagues:
+      [Challenge League] played=3858, FT 1/X/2=43.9%/24.4%/31.6%, avg_total=3.011, BTTS=57.6%, over2.5=58.0%
+      [Super League] played=3666, FT 1/X/2=44.4%/25.4%/30.3%, avg_total=3.013, BTTS=58.9%, over2.5=58.1%
+      [Promotion League] played=3300, FT 1/X/2=44.3%/23.2%/32.5%, avg_total=3.298, BTTS=62.2%, over2.5=62.9%
+    levels:
+      [unclassified] played=10824, FT 1/X/2=44.2%/24.4%/31.4%, avg_total=3.1, BTTS=59.5%, over2.5=59.5%
+  [taiwan] records_in_file=294, used=294, played=293, unplayed=1, duplicate_marked=0
+    FT: 1=43.7% (128), X=17.4% (51), 2=38.9% (114)
+    HT: 1=34.5%, X=35.2%, 2=30.4%
+    goals_avg: FT home=1.563, away=1.379, total=2.942; HT home=0.717, away=0.659
+    total_goals_dist: {'0': 13, '1': 53, '2': 57, '3': 80, '4': 42, '5': 22, '6+': 26}
+    BTTS=48.8%, over1.5=77.5%, over2.5=58.0%, over3.5=30.7%, clean_home=29.0%, clean_away=26.6%
+    HT->FT: {'1->1': 82, '1->2': 9, '1->X': 10, '2->1': 6, '2->2': 73, '2->X': 10, 'X->1': 40, 'X->2': 32, 'X->X': 31}
+    scorers_completeness: {'exact': 260, 'missing': 8, 'partial': 25, 'unplayed': 1}
+    scorers_exact: matches=260, goal_entries=745, distinct_players=220, top=[('Estama Jhon', 28), ('Huang Wei-Chieh', 22), ('Yamazaki Naoyuki', 19), ('Li Mao', 19), ('Del Canto Matias', 18), ('Matheus Porto', 16), ('Gao Wei-Jie', 13), ('Chen Jui-Chieh', 12), ('Yao Ko-Chi', 12), ('Yu Chia-Huang', 11)]
+    odds_be: complete=207 (70.6% played), mean_overround=9.51%, devig 1/X/2=41.0%/22.3%/36.7%
+    by_book: matches=205 (70.0% played)
+    leagues:
+      [Premier League] played=293, FT 1/X/2=43.7%/17.4%/38.9%, avg_total=2.942, BTTS=48.8%, over2.5=58.0%
+    levels:
+      [L1] played=293, FT 1/X/2=43.7%/17.4%/38.9%, avg_total=2.942, BTTS=48.8%, over2.5=58.0%
+  [tanzania] records_in_file=2668, used=2668, played=2655, unplayed=13, duplicate_marked=0
+    FT: 1=46.3% (1229), X=29.2% (775), 2=24.5% (651)
+    HT: 1=33.2%, X=45.8%, 2=21.0%
+    goals_avg: FT home=1.253, away=0.853, total=2.107; HT home=0.595, away=0.411
+    total_goals_dist: {'0': 337, '1': 715, '2': 653, '3': 501, '4': 269, '5': 120, '6+': 60}
+    BTTS=40.0%, over1.5=60.4%, over2.5=35.8%, over3.5=16.9%, clean_home=43.7%, clean_away=29.0%
+    HT->FT: {'1->1': 677, '1->2': 19, '1->X': 105, '2->1': 30, '2->2': 366, '2->X': 111, 'X->1': 387, 'X->2': 216, 'X->X': 504}
+    scorers_completeness: {'exact': 2077, 'missing': 398, 'partial': 180, 'unplayed': 13}
+    scorers_exact: matches=2077, goal_entries=4149, distinct_players=862, top=[('Kagere Meddie', 62), ('Salum Feisal', 57), ('Dube Prince', 52), ('Bocco John', 52), ('Nado Iddy', 46), ('Chama Clatous', 41), ('Mayele Fiston', 34), ('Aziz Ki Stephane', 33), ('Yahya Mudathir', 33), ('Lyanga Ayubu', 32)]
+    odds_be: complete=2015 (75.9% played), mean_overround=10.55%, devig 1/X/2=43.7%/28.6%/27.7%
+    by_book: matches=2015 (75.9% played)
+    leagues:
+      [Ligi Kuu Bara] played=2655, FT 1/X/2=46.3%/29.2%/24.5%, avg_total=2.107, BTTS=40.0%, over2.5=35.8%
+    levels:
+      [unclassified] played=2655, FT 1/X/2=46.3%/29.2%/24.5%, avg_total=2.107, BTTS=40.0%, over2.5=35.8%
+  [thailand] records_in_file=5441, used=5441, played=5373, unplayed=68, duplicate_marked=0
+    FT: 1=46.6% (2504), X=25.9% (1392), 2=27.5% (1477)
+    HT: 1=35.1%, X=41.8%, 2=23.2%
+    goals_avg: FT home=1.63, away=1.21, total=2.841; HT home=0.684, away=0.506
+    total_goals_dist: {'0': 380, '1': 928, '2': 1214, '3': 1143, '4': 794, '5': 486, '6+': 428}
+    BTTS=55.8%, over1.5=75.7%, over2.5=53.1%, over3.5=31.8%, clean_home=31.5%, clean_away=19.7%
+    HT->FT: {'1->1': 1493, '1->2': 113, '1->X': 267, '2->1': 134, '2->2': 832, '2->X': 273, 'X->1': 863, 'X->2': 526, 'X->X': 842}
+    scorers_completeness: {'exact': 3963, 'missing': 661, 'partial': 749, 'unplayed': 68}
+    scorers_exact: matches=3963, goal_entries=10431, distinct_players=1601, top=[('Heberty', 86), ('Leandro Assumpcao', 81), ('Diogo', 70), ('Chaided Supachai', 65), ('Boskovic Dragan', 65), ('Baggio Jhon', 64), ('Bissoli', 60), ('Bill', 58), ('Ricardo Santos', 56), ('Valdo', 55)]
+    odds_be: complete=5046 (93.9% played), mean_overround=10.99%, devig 1/X/2=44.7%/24.9%/30.4%
+    by_book: matches=5046 (93.9% played)
+    leagues:
+      [Thai League 1] played=3369, FT 1/X/2=46.4%/25.2%/28.4%, avg_total=2.915, BTTS=56.9%, over2.5=54.8%
+      [Thai League 2] played=2004, FT 1/X/2=46.9%/27.1%/26.0%, avg_total=2.717, BTTS=54.0%, over2.5=50.1%
+    levels:
+      [unclassified] played=5373, FT 1/X/2=46.6%/25.9%/27.5%, avg_total=2.841, BTTS=55.8%, over2.5=53.1%
+  [tunisia] records_in_file=4262, used=4260, played=4215, unplayed=45, duplicate_marked=2
+    FT: 1=47.9% (2017), X=29.1% (1226), 2=23.1% (972)
+    HT: 1=33.6%, X=47.8%, 2=18.6%
+    goals_avg: FT home=1.237, away=0.8, total=2.036; HT home=0.557, away=0.356
+    total_goals_dist: {'0': 587, '1': 1136, '2': 1015, '3': 837, '4': 410, '5': 153, '6+': 77}
+    BTTS=38.8%, over1.5=59.1%, over2.5=35.0%, over3.5=15.2%, clean_home=46.8%, clean_away=28.3%
+    HT->FT: {'1->1': 1186, '1->2': 39, '1->X': 182, '2->1': 77, '2->2': 535, '2->X': 168, 'X->1': 743, 'X->2': 393, 'X->X': 868}
+    scorers_completeness: {'exact': 2979, 'missing': 664, 'partial': 572, 'unplayed': 45}
+    scorers_exact: matches=2979, goal_entries=5331, distinct_players=1452, top=[('Chaouat Firas', 42), ('Khenissi Taha Yassine', 39), ('Badri Anice', 33), ('Chamakhi Yassine', 31), ('Ounalli Zied', 25), ('Mani Nour', 25), ('Jouini Haythem', 25), ('Mejri Mohamed', 24), ('Bessan Jacques', 24), ('Jerbi Walid', 22)]
+    odds_be: complete=3294 (78.1% played), mean_overround=10.52%, devig 1/X/2=44.8%/29.2%/26.1%
+    by_book: matches=3294 (78.1% played)
+    leagues:
+      [Ligue Professionnelle 1] played=2731, FT 1/X/2=46.9%/29.3%/23.8%, avg_total=1.989, BTTS=37.8%, over2.5=33.6%
+      [Ligue 2] played=1484, FT 1/X/2=49.5%/28.8%/21.7%, avg_total=2.123, BTTS=40.8%, over2.5=37.7%
+    levels:
+      [unclassified] played=4215, FT 1/X/2=47.9%/29.1%/23.1%, avg_total=2.036, BTTS=38.8%, over2.5=35.0%
+  [turkey] records_in_file=15703, used=15703, played=15419, unplayed=284, duplicate_marked=0
+    FT: 1=44.7% (6889), X=26.1% (4018), 2=29.3% (4512)
+    HT: 1=32.6%, X=43.5%, 2=23.8%
+    goals_avg: FT home=1.492, away=1.166, total=2.658; HT home=0.64, away=0.506
+    total_goals_dist: {'0': 1334, '1': 2817, '2': 3659, '3': 3323, '4': 2103, '5': 1217, '6+': 966}
+    BTTS=50.7%, over1.5=73.1%, over2.5=49.3%, over3.5=27.8%, clean_home=33.4%, clean_away=24.5%
+    HT->FT: {'1->1': 3764, '1->2': 287, '1->X': 700, '2->1': 384, '2->2': 2410, '2->X': 677, 'X->1': 2386, 'X->2': 1551, 'X->X': 2399}
+    scorers_completeness: {'exact': 12478, 'missing': 944, 'partial': 1997, 'unplayed': 284}
+    scorers_exact: matches=12478, goal_entries=30861, distinct_players=4289, top=[('Paixao Marco', 91), ('Nayir Umut', 88), ('Kurumus Sinan', 83), ('Tozlu Eren', 80), ('Akbaba Emre', 79), ('Kose Bahattin', 74), ('Unsal Berk Ismail', 73), ('Ozgun Ali', 71), ('Cam Sertac', 68), ('Erdem Can', 68)]
+    odds_be: complete=12787 (82.9% played), mean_overround=9.85%, devig 1/X/2=43.4%/26.1%/30.5%
+    by_book: matches=12787 (82.9% played)
+    leagues:
+      [1 Lig] played=5650, FT 1/X/2=43.8%/26.0%/30.2%, avg_total=2.607, BTTS=49.8%, over2.5=48.5%
+      [2 Lig Red Group] played=3285, FT 1/X/2=45.3%/25.8%/29.0%, avg_total=2.647, BTTS=49.1%, over2.5=48.6%
+      [2 Lig White Group] played=3284, FT 1/X/2=45.0%/26.9%/28.1%, avg_total=2.59, BTTS=48.5%, over2.5=47.3%
+      [Super Lig] played=3200, FT 1/X/2=45.3%/25.6%/29.1%, avg_total=2.83, BTTS=56.2%, over2.5=53.7%
+    levels:
+      [unclassified] played=15419, FT 1/X/2=44.7%/26.1%/29.3%, avg_total=2.658, BTTS=50.7%, over2.5=49.3%
+  [uganda] records_in_file=2280, used=2280, played=2185, unplayed=95, duplicate_marked=0
+    FT: 1=45.5% (995), X=28.4% (621), 2=26.0% (569)
+    HT: 1=33.6%, X=45.2%, 2=21.2%
+    goals_avg: FT home=1.327, away=0.925, total=2.252; HT home=0.638, away=0.433
+    total_goals_dist: {'0': 275, '1': 545, '2': 496, '3': 430, '4': 244, '5': 117, '6+': 78}
+    BTTS=43.3%, over1.5=62.5%, over2.5=39.8%, over3.5=20.1%, clean_home=40.4%, clean_away=28.9%
+    HT->FT: {'1->1': 621, '1->2': 21, '1->X': 87, '2->1': 32, '2->2': 333, '2->X': 96, 'X->1': 338, 'X->2': 213, 'X->X': 431}
+    scorers_completeness: {'exact': 1837, 'missing': 67, 'partial': 281, 'unplayed': 95}
+    scorers_exact: matches=1837, goal_entries=3795, distinct_players=750, top=[('Senkatuka Nelson', 58), ('Karisa Milton', 55), ('Rwothomio Cromwel', 52), ('Ahimbisibwe Ivan', 47), ('Okello Allan', 44), ('Sentamu Yunus', 43), ('Shaban Muhammad', 40), ('Amaku Fred', 36), ('Mucureezi Paul', 35), ('Sekajugo Viane', 35)]
+    odds_be: complete=1923 (88.0% played), mean_overround=10.48%, devig 1/X/2=43.5%/27.9%/28.6%
+    by_book: matches=1923 (88.0% played)
+    leagues:
+      [Premier League] played=2185, FT 1/X/2=45.5%/28.4%/26.0%, avg_total=2.252, BTTS=43.3%, over2.5=39.8%
+    levels:
+      [L1] played=2185, FT 1/X/2=45.5%/28.4%/26.0%, avg_total=2.252, BTTS=43.3%, over2.5=39.8%
+  [ukraine] records_in_file=7242, used=7230, played=6692, unplayed=538, duplicate_marked=12
+    FT: 1=42.8% (2862), X=24.7% (1655), 2=32.5% (2175)
+    HT: 1=31.4%, X=42.5%, 2=26.1%
+    goals_avg: FT home=1.36, away=1.114, total=2.474; HT home=0.596, away=0.502
+    total_goals_dist: {'0': 589, '1': 1427, '2': 1690, '3': 1408, '4': 820, '5': 453, '6+': 305}
+    BTTS=44.5%, over1.5=69.9%, over2.5=44.6%, over3.5=23.6%, clean_home=35.6%, clean_away=28.7%
+    HT->FT: {'1->1': 1511, '1->2': 111, '1->X': 243, '2->1': 130, '2->2': 1158, '2->X': 264, 'X->1': 879, 'X->2': 674, 'X->X': 971}
+    scorers_completeness: {'exact': 4781, 'missing': 1038, 'partial': 873, 'unplayed': 538}
+    scorers_exact: matches=4781, goal_entries=10836, distinct_players=1839, top=[('Yarmolenko Andriy', 93), ('Junior Moraes', 70), ('Seleznyov Yevgen', 67), ('Budkivskyi Pylyp', 59), ('Tsygankov Viktor', 56), ('Marlos', 51), ('Alex Teixeira', 51), ('Buyalsky Vitali', 50), ('Luiz Adriano', 48), ('Filippov Oleksandr', 45)]
+    odds_be: complete=5466 (81.7% played), mean_overround=10.73%, devig 1/X/2=41.9%/25.6%/32.5%
+    by_book: matches=5279 (78.9% played)
+    leagues:
+      [Premier League] played=4187, FT 1/X/2=42.4%/25.2%/32.5%, avg_total=2.499, BTTS=44.8%, over2.5=45.2%
+      [Persha Liga] played=2505, FT 1/X/2=43.4%/24.0%/32.6%, avg_total=2.433, BTTS=44.1%, over2.5=43.6%
+    levels:
+      [L1] played=4187, FT 1/X/2=42.4%/25.2%/32.5%, avg_total=2.499, BTTS=44.8%, over2.5=45.2%
+      [unclassified] played=2505, FT 1/X/2=43.4%/24.0%/32.6%, avg_total=2.433, BTTS=44.1%, over2.5=43.6%
+  [united-arab-emirates] records_in_file=4067, used=4067, played=3960, unplayed=107, duplicate_marked=0
+    FT: 1=41.7% (1651), X=23.2% (917), 2=35.2% (1392)
+    HT: 1=31.6%, X=40.4%, 2=28.0%
+    goals_avg: FT home=1.623, away=1.459, total=3.082; HT home=0.705, away=0.634
+    total_goals_dist: {'0': 205, '1': 564, '2': 781, '3': 954, '4': 655, '5': 428, '6+': 373}
+    BTTS=60.2%, over1.5=80.6%, over2.5=60.9%, over3.5=36.8%, clean_home=24.2%, clean_away=20.8%
+    HT->FT: {'1->1': 920, '1->2': 114, '1->X': 212, '2->1': 125, '2->2': 801, '2->X': 176, 'X->1': 597, 'X->2': 471, 'X->X': 526}
+    scorers_completeness: {'exact': 3191, 'missing': 203, 'partial': 566, 'unplayed': 107}
+    scorers_exact: matches=3191, goal_entries=9267, distinct_players=1665, top=[('Tagliabue Sebastian', 153), ('Mabkhout Ali', 152), ('Lima Fabio', 133), ('Laba Kodjo', 115), ('Diogo Acosta', 84), ('Caio Canedo', 75), ('Khribin Omar', 73), ('Caio Lucas', 64), ('Diop Makhete', 62), ('Joao Pedro', 58)]
+    odds_be: complete=3576 (90.3% played), mean_overround=10.66%, devig 1/X/2=41.5%/23.6%/34.8%
+    by_book: matches=3576 (90.3% played)
+    leagues:
+      [UAE League] played=2528, FT 1/X/2=42.2%/23.3%/34.5%, avg_total=3.14, BTTS=60.7%, over2.5=62.0%
+      [Division 1] played=1432, FT 1/X/2=40.9%/22.8%/36.3%, avg_total=2.979, BTTS=59.2%, over2.5=58.9%
+    levels:
+      [L1] played=1432, FT 1/X/2=40.9%/22.8%/36.3%, avg_total=2.979, BTTS=59.2%, over2.5=58.9%
+      [unclassified] played=2528, FT 1/X/2=42.2%/23.3%/34.5%, avg_total=3.14, BTTS=60.7%, over2.5=62.0%
+  [uruguay] records_in_file=6755, used=6755, played=6686, unplayed=69, duplicate_marked=0
+    FT: 1=40.2% (2690), X=26.3% (1757), 2=33.5% (2239)
+    HT: 1=30.6%, X=44.6%, 2=24.7%
+    goals_avg: FT home=1.341, away=1.187, total=2.528; HT home=0.581, away=0.496
+    total_goals_dist: {'0': 550, '1': 1380, '2': 1664, '3': 1422, '4': 877, '5': 494, '6+': 299}
+    BTTS=50.7%, over1.5=71.1%, over2.5=46.2%, over3.5=25.0%, clean_home=31.3%, clean_away=26.3%
+    HT->FT: {'1->1': 1546, '1->2': 143, '1->X': 359, '2->1': 157, '2->2': 1188, '2->X': 307, 'X->1': 987, 'X->2': 906, 'X->X': 1091}
+    scorers_completeness: {'exact': 4760, 'missing': 1145, 'partial': 781, 'unplayed': 69}
+    scorers_exact: matches=4760, goal_entries=10783, distinct_players=1666, top=[('Ramirez Ignacio', 84), ('Fernandez Sebastian', 75), ('Arezo Matias', 62), ('Franco Maureen', 60), ('Bergessio Gonzalo', 60), ('Colman Gaston', 58), ('Perez Maximiliano', 58), ('Silvera Maximiliano', 52), ('Gonzalez Nicolas', 50), ('Palacios Cristian', 49)]
+    odds_be: complete=6124 (91.6% played), mean_overround=10.96%, devig 1/X/2=40.1%/28.0%/31.9%
+    by_book: matches=6123 (91.6% played)
+    leagues:
+      [Primera Division] played=5175, FT 1/X/2=40.6%/25.7%/33.7%, avg_total=2.613, BTTS=52.0%, over2.5=48.5%
+      [Segunda Division] played=1511, FT 1/X/2=39.0%/28.3%/32.8%, avg_total=2.236, BTTS=45.9%, over2.5=38.5%
+    levels:
+      [L1] played=5175, FT 1/X/2=40.6%/25.7%/33.7%, avg_total=2.613, BTTS=52.0%, over2.5=48.5%
+      [unclassified] played=1511, FT 1/X/2=39.0%/28.3%/32.8%, avg_total=2.236, BTTS=45.9%, over2.5=38.5%
+  [usa] records_in_file=14248, used=14248, played=13375, unplayed=873, duplicate_marked=0
+    FT: 1=49.1% (6573), X=22.2% (2971), 2=28.6% (3831)
+    HT: 1=37.2%, X=39.3%, 2=23.6%
+    goals_avg: FT home=1.693, away=1.24, total=2.933; HT home=0.758, away=0.547
+    total_goals_dist: {'0': 771, '1': 2244, '2': 2753, '3': 3105, '4': 2061, '5': 1390, '6+': 1051}
+    BTTS=56.8%, over1.5=77.5%, over2.5=56.9%, over3.5=33.7%, clean_home=29.8%, clean_away=19.2%
+    HT->FT: {'1->1': 3988, '1->2': 320, '1->X': 661, '2->1': 433, '2->2': 2108, '2->X': 612, 'X->1': 2152, 'X->2': 1403, 'X->X': 1697}
+    scorers_completeness: {'exact': 10248, 'missing': 1034, 'partial': 2093, 'unplayed': 873}
+    scorers_exact: matches=10248, goal_entries=28153, distinct_players=4126, top=[('Wondolowski Chris', 112), ('White Brian', 90), ('Wright-Phillips Bradley', 90), ('Martinez Josef', 89), ('Kamara Kei', 84), ('Zardes Gyasi', 77), ('Mukhtar Hany', 74), ('Messi Lionel', 71), ('Dwyer Dom', 71), ('Bruin Will', 71)]
+    odds_be: complete=13037 (97.5% played), mean_overround=9.44%, devig 1/X/2=46.0%/25.5%/28.5%
+    by_book: matches=13037 (97.5% played)
+    leagues:
+      [MLS] played=7479, FT 1/X/2=49.4%/25.2%/25.4%, avg_total=2.872, BTTS=57.0%, over2.5=55.8%
+      [USL] played=3238, FT 1/X/2=45.5%/24.3%/30.2%, avg_total=2.801, BTTS=54.2%, over2.5=52.6%
+      [MLS Next Pro] played=1495, FT 1/X/2=58.9%/0.0%/41.1%, avg_total=3.578, BTTS=59.3%, over2.5=72.1%
+      [USL League One] played=1163, FT 1/X/2=44.9%/25.9%/29.2%, avg_total=2.868, BTTS=59.2%, over2.5=56.1%
+    levels:
+      [L1] played=7479, FT 1/X/2=49.4%/25.2%/25.4%, avg_total=2.872, BTTS=57.0%, over2.5=55.8%
+      [L2] played=3238, FT 1/X/2=45.5%/24.3%/30.2%, avg_total=2.801, BTTS=54.2%, over2.5=52.6%
+      [L3] played=2658, FT 1/X/2=52.8%/11.3%/35.9%, avg_total=3.267, BTTS=59.3%, over2.5=65.1%
+  [uzbekistan] records_in_file=2021, used=2021, played=2009, unplayed=12, duplicate_marked=0
+    FT: 1=44.6% (897), X=25.9% (520), 2=29.5% (592)
+    HT: 1=31.2%, X=46.2%, 2=22.6%
+    goals_avg: FT home=1.386, away=1.07, total=2.456; HT home=0.586, away=0.459
+    total_goals_dist: {'0': 180, '1': 438, '2': 461, '3': 459, '4': 264, '5': 129, '6+': 78}
+    BTTS=48.5%, over1.5=69.2%, over2.5=46.3%, over3.5=23.4%, clean_home=35.9%, clean_away=24.6%
+    HT->FT: {'1->1': 495, '1->2': 34, '1->X': 97, '2->1': 43, '2->2': 321, '2->X': 90, 'X->1': 359, 'X->2': 237, 'X->X': 333}
+    scorers_completeness: {'exact': 1645, 'missing': 44, 'partial': 320, 'unplayed': 12}
+    scorers_exact: matches=1645, goal_entries=3729, distinct_players=669, top=[('Ceran Dragan', 88), ('Sergeev Igor', 56), ('Abdukholikov Temurkhuzha', 55), ('Khamdamov Dostonbek', 48), ('Abdikholikov Bobur', 47), ('Norchaev Khusayin', 46), ('Norkhonov Shokhruz', 46), ('Bikmaev Marat', 43), ('Doriev Ljupche', 39), ('Giyosov Khurshid', 37)]
+    odds_be: complete=1855 (92.3% played), mean_overround=10.3%, devig 1/X/2=43.9%/26.3%/29.8%
+    by_book: matches=1855 (92.3% played)
+    leagues:
+      [Super League] played=2009, FT 1/X/2=44.6%/25.9%/29.5%, avg_total=2.456, BTTS=48.5%, over2.5=46.3%
+    levels:
+      [unclassified] played=2009, FT 1/X/2=44.6%/25.9%/29.5%, avg_total=2.456, BTTS=48.5%, over2.5=46.3%
+  [venezuela] records_in_file=4839, used=4839, played=4642, unplayed=197, duplicate_marked=0
+    FT: 1=44.1% (2049), X=29.6% (1375), 2=26.2% (1218)
+    HT: 1=32.6%, X=46.3%, 2=21.1%
+    goals_avg: FT home=1.413, away=1.046, total=2.458; HT home=0.62, away=0.456
+    total_goals_dist: {'0': 494, '1': 886, '2': 1165, '3': 995, '4': 582, '5': 322, '6+': 198}
+    BTTS=50.3%, over1.5=70.3%, over2.5=45.2%, over3.5=23.7%, clean_home=35.9%, clean_away=24.5%
+    HT->FT: {'1->1': 1185, '1->2': 90, '1->X': 235, '2->1': 90, '2->2': 672, '2->X': 216, 'X->1': 772, 'X->2': 453, 'X->X': 923}
+    scorers_completeness: {'exact': 3940, 'missing': 89, 'partial': 613, 'unplayed': 197}
+    scorers_exact: matches=3940, goal_entries=9045, distinct_players=1582, top=[('Blanco Richard', 104), ('Farias Edder', 80), ('Ocanto Aquiles', 66), ('Uribe Anthony', 63), ('Ortiz Charlis', 59), ('Rojas Ruben', 56), ('Gonzalez Cesar', 53), ('Moreno Johan', 52), ('Hernandez Jesus', 48), ('Romero Antonio', 48)]
+    odds_be: complete=4244 (91.4% played), mean_overround=10.4%, devig 1/X/2=43.5%/28.0%/28.5%
+    by_book: matches=4244 (91.4% played)
+    leagues:
+      [Primera Division] played=3666, FT 1/X/2=44.0%/29.7%/26.3%, avg_total=2.464, BTTS=50.6%, over2.5=45.1%
+      [Segunda Division] played=976, FT 1/X/2=44.8%/29.3%/25.9%, avg_total=2.439, BTTS=49.1%, over2.5=45.3%
+    levels:
+      [L1] played=3666, FT 1/X/2=44.0%/29.7%/26.3%, avg_total=2.464, BTTS=50.6%, over2.5=45.1%
+      [unclassified] played=976, FT 1/X/2=44.8%/29.3%/25.9%, avg_total=2.439, BTTS=49.1%, over2.5=45.3%
+  [vietnam] records_in_file=2870, used=2870, played=2777, unplayed=93, duplicate_marked=0
+    FT: 1=45.4% (1262), X=26.9% (747), 2=27.7% (768)
+    HT: 1=32.8%, X=44.7%, 2=22.5%
+    goals_avg: FT home=1.526, away=1.158, total=2.685; HT home=0.654, away=0.495
+    total_goals_dist: {'0': 219, '1': 524, '2': 659, '3': 594, '4': 388, '5': 201, '6+': 192}
+    BTTS=53.4%, over1.5=73.2%, over2.5=49.5%, over3.5=28.1%, clean_home=32.2%, clean_away=22.3%
+    HT->FT: {'1->1': 727, '1->2': 56, '1->X': 128, '2->1': 77, '2->2': 404, '2->X': 144, 'X->1': 458, 'X->2': 307, 'X->X': 475}
+    scorers_completeness: {'exact': 2385, 'missing': 40, 'partial': 352, 'unplayed': 93}
+    scorers_exact: matches=2385, goal_entries=6036, distinct_players=1050, top=[('Hoang Vu Samson', 99), ('Nguyen Van Quyet', 63), ('Nguyen Tien Linh', 60), ('Dinh Thanh Trung', 59), ('Oseni Ganiyu', 56), ('Merlo Sebastian Gaston', 53), ('Rafaelson (Nguyen Son)', 52), ('Le Van Thang', 52), ('Gordon Rimario', 51), ('Tambwe Patiyo', 50)]
+    odds_be: complete=2602 (93.7% played), mean_overround=10.28%, devig 1/X/2=44.5%/25.9%/29.5%
+    by_book: matches=2602 (93.7% played)
+    leagues:
+      [V League] played=2065, FT 1/X/2=46.3%/26.2%/27.5%, avg_total=2.809, BTTS=56.7%, over2.5=52.1%
+      [V League 2] played=712, FT 1/X/2=42.8%/29.1%/28.1%, avg_total=2.323, BTTS=44.1%, over2.5=42.0%
+    levels:
+      [unclassified] played=2777, FT 1/X/2=45.4%/26.9%/27.7%, avg_total=2.685, BTTS=53.4%, over2.5=49.5%
+  [wales] records_in_file=3923, used=3923, played=3854, unplayed=69, duplicate_marked=0
+    FT: 1=44.2% (1703), X=20.8% (802), 2=35.0% (1349)
+    HT: 1=35.0%, X=38.3%, 2=26.8%
+    goals_avg: FT home=1.68, away=1.416, total=3.096; HT home=0.758, away=0.626
+    total_goals_dist: {'0': 223, '1': 582, '2': 786, '3': 830, '4': 604, '5': 421, '6+': 408}
+    BTTS=54.1%, over1.5=79.1%, over2.5=58.7%, over3.5=37.2%, clean_home=28.3%, clean_away=23.4%
+    HT->FT: {'1->1': 839, '1->2': 71, '1->X': 130, '2->1': 83, '2->2': 596, '2->X': 118, 'X->1': 403, 'X->2': 375, 'X->X': 360}
+    scorers_completeness: {'exact': 2600, 'missing': 864, 'partial': 390, 'unplayed': 69}
+    scorers_exact: matches=2600, goal_entries=7544, distinct_players=898, top=[('Venables Chris', 172), ('Draper Greg', 125), ('Wilde Michael', 124), ('Brobbel Ryan', 100), ('Jones Mark', 76), ('Thomas Liam', 74), ('Hayes Mike', 67), ('Hunt Lee', 65), ('Cieslewicz Adrian', 64), ('Rushton Nicky', 63)]
+    odds_be: complete=3518 (91.3% played), mean_overround=11.53%, devig 1/X/2=43.0%/23.9%/33.1%
+    by_book: matches=3518 (91.3% played)
+    leagues:
+      [Premier League] played=3854, FT 1/X/2=44.2%/20.8%/35.0%, avg_total=3.096, BTTS=54.1%, over2.5=58.7%
+    levels:
+      [L1] played=3854, FT 1/X/2=44.2%/20.8%/35.0%, avg_total=3.096, BTTS=54.1%, over2.5=58.7%
+OK: True
