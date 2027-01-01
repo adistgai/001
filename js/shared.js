@@ -9,19 +9,29 @@ window.DAWID = (function () {
   function fmtPct(x) { return (x * 100).toFixed(1).replace(".", ",") + "%"; }
   function points(s) { return s.w * 3 + s.d; }
 
-  // Wszystkie mecze ligi z Supabase (paginacja po 1000), tylko rozegrane.
+  // Mecze z Supabase (paginacja po 1000), tylko rozegrane.
+  // params: country, league (opcjonalne), from, to, order, select (domyślnie
+  // date,home,away,ft_home,ft_away), orTeam (szukaj w gospodarzach i gościach),
+  // hasOdds, minOddsHome, maxOddsHome, cap (maks. pobranych wierszy).
   async function fetchMatchesPaged(params) {
     const rows = [];
     const pageSize = 1000;
     let offset = 0;
     for (;;) {
-      let qs = "select=date,home,away,ft_home,ft_away"
-        + "&country=eq." + encodeURIComponent(params.country)
-        + "&league=eq." + encodeURIComponent(params.league)
-        + "&ft_home=not.is.null&order=" + (params.order || "date.asc")
+      let qs = "select=" + (params.select || "date,home,away,ft_home,ft_away");
+      if (params.country) { qs += "&country=eq." + encodeURIComponent(params.country); }
+      if (params.league) { qs += "&league=eq." + encodeURIComponent(params.league); }
+      qs += "&ft_home=not.is.null&order=" + (params.order || "date.asc")
         + "&limit=" + pageSize + "&offset=" + offset;
       if (params.from) { qs += "&date=gte." + params.from; }
       if (params.to) { qs += "&date=lte." + params.to; }
+      if (params.orTeam) {
+        const t = encodeURIComponent("*" + params.orTeam + "*");
+        qs += "&or=(home.ilike." + t + ",away.ilike." + t + ")";
+      }
+      if (params.hasOdds) { qs += "&odds_home=not.is.null"; }
+      if (params.minOddsHome) { qs += "&odds_home=gte." + encodeURIComponent(params.minOddsHome); }
+      if (params.maxOddsHome) { qs += "&odds_home=lte." + encodeURIComponent(params.maxOddsHome); }
       const res = await fetch(supabaseUrl() + "/rest/v1/matches?" + qs, {
         headers: { "apikey": anonKey(), "Authorization": "Bearer " + anonKey() }
       });
@@ -30,8 +40,9 @@ window.DAWID = (function () {
       rows.push.apply(rows, page);
       if (page.length < pageSize) { break; }
       offset += page.length;
+      if (params.cap && rows.length >= params.cap) { break; }
     }
-    return rows;
+    return params.cap ? rows.slice(0, params.cap) : rows;
   }
 
   // Listy kraj -> liga z LEAGUE_CATALOG (dostepny z pierwszego skryptu strony).
