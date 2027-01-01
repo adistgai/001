@@ -91,6 +91,13 @@ Skrypt utworzy `C:\Users\Adria\BUKI\.env` i wypisze pełną ścieżkę.
 
 ## Krok 5: wpisz klucze
 
+**Wariant A — skrypt zapyta o klucze (najbezpieczniejszy, bez Notatnika):**
+```powershell
+.\run.cmd --set-keys --provider tigris
+```
+Wklej `tid_...`, Enter, potem `tsec_...` (sekret **nie jest widoczny** na ekranie). Skrypt sam zapisze wartości do `.env`.
+
+**Wariant B — Notatnik:**
 ```powershell
 notepad .env
 ```
@@ -101,6 +108,8 @@ S3_KEY_ID=tid_twoj_nowy_klucz
 S3_APP_KEY=tsec_twoj_nowy_sekret
 ```
 Zapisz (Ctrl+S) i zamknij Notatnik.
+
+> Jeśli zobaczysz `BLAD: brakuje zmiennych srodowiskowych: S3_KEY_ID, S3_APP_KEY` — to znaczy, że `.env` istnieje, ale te dwie linie są nadal puste. Wróć do tego kroku.
 
 > ⚠️ Notatnik może zapisać jako `.env.txt` — wybierz „Wszystkie pliki" w polu typu, albo sprawdź: `dir .env*`
 

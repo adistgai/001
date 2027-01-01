@@ -360,6 +360,61 @@ def init_env(provider: str | None) -> int:
     return 0
 
 
+def set_keys(provider: str | None) -> int:
+    """Interaktywnie wpisuje klucze do .env (sekret niewidoczny na ekranie)."""
+    import getpass
+
+    root = project_root()
+    env_path = root / ".env"
+
+    if not env_path.exists():
+        init_env(provider)
+        print()
+
+    print(f"Plik: {env_path}")
+    print("Wklej NOWY klucz z konsoli Tigris (console.storage.dev -> Access Keys).")
+    print("Sekret nie bedzie widoczny na ekranie. Anuluj: Ctrl+C")
+    print()
+
+    try:
+        key_id = input("Access Key ID  (tid_...): ").strip().strip('"').strip("'")
+        secret = getpass.getpass("Secret Key     (tsec_..., niewidoczne): ").strip().strip('"').strip("'")
+    except (KeyboardInterrupt, EOFError):
+        print("\nAnulowano — plik bez zmian.")
+        return 1
+
+    problems = []
+    if not key_id:
+        problems.append("Access Key ID jest pusty")
+    elif not key_id.startswith("tid_"):
+        problems.append("Access Key ID powinien zaczynac sie od 'tid_'")
+    if not secret:
+        problems.append("Secret jest pusty")
+    elif not secret.startswith("tsec_"):
+        problems.append("Secret powinien zaczynac sie od 'tsec_'")
+    if problems:
+        print("\n❌ Nie zapisano:")
+        for pr in problems:
+            print(f"   - {pr}")
+        return 1
+
+    lines = env_path.read_text(encoding="utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("S3_KEY_ID="):
+            lines[i] = f"S3_KEY_ID={key_id}"
+        elif line.startswith("S3_APP_KEY="):
+            lines[i] = f"S3_APP_KEY={secret}"
+    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    masked = f"{key_id[:6]}...{key_id[-4:]}"
+    print(f"\n✅ Zapisano do .env")
+    print(f"   S3_KEY_ID  {masked}")
+    print(f"   S3_APP_KEY ******** (zapisany, nie pokazuje sie)")
+    print()
+    print("Teraz sprawdz:  python scripts/pack-and-upload.py --check --provider tigris")
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> int:
@@ -379,10 +434,14 @@ def main() -> int:
                     help="tylko sprawdz polaczenie i uprawnienia (nic nie wysyla)")
     ap.add_argument("--init-env", action="store_true",
                     help="utworz plik .env w katalogu glownym projektu")
+    ap.add_argument("--set-keys", action="store_true",
+                    help="wpisz klucze do .env interaktywnie (bez Notatnika)")
     args = ap.parse_args()
 
     if args.init_env:
         return init_env(args.provider)
+    if args.set_keys:
+        return set_keys(args.provider)
 
     # --- tryb --check: diagnoza konfiguracji ---
     if args.check:
