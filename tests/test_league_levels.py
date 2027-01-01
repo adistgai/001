@@ -55,6 +55,44 @@ def test_universal_rules_for_other_countries():
     assert level_for_league("mexico", "Liga MX") == 1
     assert level_for_league("netherlands", "Eerste Divisie") == 2
     assert level_for_league("netherlands", "Eredivisie") == 1
+
+
+def test_builder_iteration_2027_01_01():
+    # Reguły generyczne z listy unclassified.
+    assert level_for_league("romania", "Liga 1") == 1
+    assert level_for_league("peru", "Liga 2") == 2
+    assert level_for_league("tunisia", "Ligue Professionnelle 1") == 1
+    assert level_for_league("argentina", "Primera B Nacional") == 2
+    assert level_for_league("chile", "Primera B") == 2
+    assert level_for_league("spain", "Primera RFEF – Group 1") == 3
+    assert level_for_league("spain", "Tercera RFEF – Group 7") == 5
+    assert level_for_league("france", "National") == 3
+    assert level_for_league("france", "National 2 – Group A") == 4
+    assert level_for_league("switzerland", "Challenge League") == 2
+    assert level_for_league("switzerland", "Promotion League") == 3
+    assert level_for_league("denmark", "Superliga") == 1
+    assert level_for_league("japan", "J3 League") == 3
+    assert level_for_league("germany", "Regionalliga West") == 4
+    assert level_for_league("austria", "Regionalliga East") == 3
+    assert level_for_league("finland", "Kakkonen Group B") == 3
+    assert level_for_league("portugal", "Campeonato de Portugal – Group C") == 4
+    assert level_for_league("australia", "NPL Victoria") == 2
+    assert level_for_league("australia", "NSW League One") == 3
+    assert level_for_league("australia", "Victoria Premier League") == 3
+    assert level_for_league("australia", "Northern NSW State League") == 3
+    assert level_for_league("dominican-republic", "LDF") == 1
+    # Jawna mapa: znane ligi spoza PL/EN/USA/CY.
+    assert level_for_league("argentina", "Torneo Betano") == 1
+    assert level_for_league("colombia", "Liga Aguila") == 1
+    assert level_for_league("russia", "FNL") == 2
+    assert level_for_league("belgium", "Jupiler League") == 1
+    assert level_for_league("sweden", "Superettan") == 2
+    assert level_for_league("norway", "OBOS-Ligaen") == 2
+    assert level_for_league("scotland", "League Two") == 4
+    assert level_for_league("india", "ISL") == 1
+    assert level_for_league("india", "I-League") == 2
+    assert level_for_league("serbia", "Prva Liga") == 2
+    assert level_for_league("slovenia", "Prva Liga") == 1
     assert level_for_league("somewhere", "Premier League") == 1
     assert level_for_league("somewhere", "Championship") == 2
 

@@ -51,6 +51,106 @@ _KNOWN_RAW: dict[tuple[str, str], int] = {
     ("cyprus", "Cyprus League"): 1,
     # Holandia: Eredivisie to poziom 1 (reguła nazw top-lig), Eerste Divisie to poziom 2.
     ("netherlands", "Eerste Divisie"): 2,
+    # Kolejne iteracje buildera (2027-01-01): znane ligi spoza PL/EN/USA/CY,
+    # wypisane z listy unclassified raportu all-countries. Poziom wynika z piramidy
+    # danej ligi (nazwy własne/marki sponsorów bez generycznej reguły).
+    ("argentina", "Torneo Betano"): 1,
+    ("argentina", "Primera B"): 3,
+    ("argentina", "Primera C"): 4,
+    ("argentina", "Torneo Federal"): 3,
+    ("colombia", "Liga Aguila"): 1,
+    ("colombia", "Torneo Aguila"): 2,
+    ("russia", "FNL"): 2,
+    ("belgium", "Jupiler League"): 1,
+    ("belgium", "Proximus League"): 2,
+    ("sweden", "Superettan"): 2,
+    ("norway", "OBOS-Ligaen"): 2,
+    ("israel", "Ligat Ha Al"): 1,
+    ("israel", "Leumit League"): 2,
+    ("south-africa", "Betway Premiership"): 1,
+    ("south-africa", "Motsepe Foundation Championship"): 2,
+    ("bulgaria", "Efbet League"): 1,
+    ("bulgaria", "Vtora Liga"): 2,
+    ("hungary", "NB I"): 1,
+    ("hungary", "NB II"): 2,
+    ("bolivia", "Division Profesional"): 1,
+    ("ireland", "Premier Division"): 1,
+    ("finland", "Veikkausliiga"): 1,
+    ("finland", "Ykkonen"): 2,
+    ("austria", "Tipico Bundesliga"): 1,
+    ("nigeria", "NPFL"): 1,
+    ("scotland", "Premiership"): 1,
+    ("scotland", "League One"): 3,
+    ("scotland", "League Two"): 4,
+    ("guatemala", "Liga Nacional"): 1,
+    ("iran", "Persian Gulf Pro League"): 1,
+    ("iran", "Azadegan League"): 2,
+    ("luxembourg", "BGL Ligue"): 1,
+    ("bosnia-and-herzegovina", "WWIN Liga BiH"): 1,
+    ("bosnia-and-herzegovina", "Prva Liga – RS"): 2,
+    ("bosnia-and-herzegovina", "Prva Liga – FbiH"): 2,
+    ("australia", "A-League"): 1,
+    ("china", "Jia League"): 2,
+    ("china", "Yi League"): 3,
+    ("estonia", "Meistrliiga"): 1,
+    ("estonia", "Esiliiga"): 2,
+    ("estonia", "Esiliiga B"): 3,
+    ("singapore", "S League"): 1,
+    ("czech-republic", "MSFL"): 3,
+    ("czech-republic", "CFL – Group A"): 3,
+    ("czech-republic", "CFL – Group B"): 3,
+    ("croatia", "HNL"): 1,
+    ("croatia", "Prva NL"): 2,
+    ("croatia", "Druga NL"): 3,
+    ("iceland", "Besta deild karla"): 1,
+    ("slovenia", "Prva Liga"): 1,
+    ("slovenia", "2 SNL"): 2,
+    ("ukraine", "Persha Liga"): 2,
+    ("serbia", "Prva Liga"): 2,
+    ("iraq", "Stars League"): 1,
+    ("saudi-arabia", "Saudi Professional League"): 1,
+    ("cameroon", "Elite One"): 1,
+    ("lithuania", "A Lyga"): 1,
+    ("lithuania", "I Lyga"): 2,
+    ("morocco", "Botola Pro"): 1,
+    ("morocco", "Botola 2"): 2,
+    ("latvia", "Virsliga"): 1,
+    ("latvia", "Nakotnes liga"): 2,
+    ("vietnam", "V League"): 1,
+    ("oman", "Professional League"): 1,
+    ("montenegro", "Prva Crnogorska Liga"): 1,
+    ("georgia", "Crystalbet Erovnuli Liga"): 1,
+    ("india", "ISL"): 1,
+    ("india", "I-League"): 2,
+    ("albania", "Abissnet Superiore"): 1,
+    ("north-macedonia", "1 MFL"): 1,
+    ("angola", "Girabola"): 1,
+    ("gambia", "GFA League"): 1,
+    ("mali", "Premiere Division"): 1,
+    ("kazakhstan", "First League"): 2,
+    ("northern-ireland", "NIFL Championship"): 2,
+    ("northern-ireland", "NIFL Premiership"): 1,
+    ("san-marino", "Campionato Sammarinese"): 1,
+    ("belarus", "Vysshaya Liga"): 1,
+    ("moldova", "Divizia Nationala"): 1,
+    ("cambodia", "CPL"): 1,
+    ("andorra", "Primera Divisio"): 1,
+    ("canada", "Canadian Premier League"): 1,
+    ("myanmar", "National League"): 1,
+    ("azerbaijan", "I Liqa"): 2,
+    ("philippines", "PFL"): 1,
+    ("macao", "Elite League"): 1,
+    ("mexico", "Liga de Expansion MX"): 2,
+    ("tanzania", "Ligi Kuu Bara"): 1,
+    ("costa-rica", "Liga de Ascenso"): 2,
+    ("united-arab-emirates", "UAE League"): 1,
+    ("netherlands", "Tweede Divisie"): 3,
+    ("paraguay", "Division Intermedia"): 2,
+    ("panama", "LPF"): 1,
+    ("israel", "Liga Alef North"): 3,
+    ("israel", "Liga Alef South"): 3,
+    ("nicaragua", "Liga Primera"): 1,
+    ("dominican-republic", "LDF"): 1,
 }
 
 _ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
@@ -97,6 +197,53 @@ def level_for_league(country_slug: str, league: str | None) -> int | None:
     if known is not None:
         return known
 
+    # Reguły zależne od kraju (te same słowa znaczą inny poziom w innej piramidzie).
+    if slug == "germany" and norm.startswith("regionalliga"):
+        return 4
+    if slug == "austria" and norm.startswith("regionalliga"):
+        return 3
+    if slug == "switzerland" and norm == "promotion league":
+        return 3
+    if slug == "finland" and norm.startswith("kakkonen"):
+        return 3
+    if slug == "portugal" and norm.startswith("campeonato de portugal"):
+        return 4
+    if slug == "australia" and norm.startswith("npl"):
+        return 2
+    if slug == "australia" and norm.endswith("league one"):
+        return 3
+    # Australijskie ligi stanowe grają poniżej NPL (poziom 3).
+    if slug == "australia" and ("state league" in norm or norm.endswith("premier league")):
+        return 3
+    if slug == "new-zealand" and norm.startswith("football championship"):
+        return 2
+    if slug == "finland" and norm.startswith("ykkosliiga"):
+        return 2
+    if slug == "honduras" and norm.startswith("liga nacional"):
+        return 1
+
+    # Hiszpania: Primera RFEF = 3, Segunda RFEF = 4 (niżej), Tercera RFEF = 5.
+    if norm.startswith("primera rfef"):
+        return 3
+    if norm.startswith("tercera rfef"):
+        return 5
+    # Francja: National = 3, National 2 = 4, National 3 = 5.
+    if norm == "national":
+        return 3
+    match = re.match(r"national\s+(\d+)\b", norm)
+    if match:
+        return int(match.group(1)) + 2
+    # Primera B (Argentyna/Chile/Kolumbia) = poziom 2.
+    if re.match(r"primera b\b", norm):
+        return 2
+    if norm == "challenge league":
+        return 2
+    if norm == "superliga":
+        return 1
+    match = re.match(r"j(\d)\s+league$", norm)
+    if match:
+        return int(match.group(1))
+
     # Reguły uniwersalne z tokenów Division / Liga.
     match = re.search(r"\bdivision\s*(\d+)\b", norm)
     if match:
@@ -130,7 +277,7 @@ def level_for_league(country_slug: str, league: str | None) -> int | None:
     match = re.match(r"laliga(\d+)$", norm)
     if match:
         return int(match.group(1))
-    match = re.search(r"\blig(?:ue)?\s+(\d+)$", norm)
+    match = re.search(r"\bli(?:ga|gue)?\s+(\d+)$", norm) or re.search(r"\b(?:ligue|liga)\b.*\s(\d+)$", norm)
     if match:
         return int(match.group(1))
 
