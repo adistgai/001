@@ -415,6 +415,47 @@ def set_keys(provider: str | None) -> int:
     return 0
 
 
+def list_buckets(provider: str | None) -> int:
+    """Diagnostyka: pokazuje wszystkie buckety widoczne dla klucza."""
+    client, configured = make_s3_client(provider)
+    print(f"Endpoint: {client.meta.endpoint_url}")
+    print(f"Bucket w .env: {configured}")
+    print()
+    print("Buckety widoczne dla tego klucza:")
+    try:
+        resp = client.list_buckets()
+        buckets = resp.get("Buckets", [])
+        if not buckets:
+            print("  (zadnych — klucz nie ma uprawnien na poziomie konta)")
+            print("  To normalne dla klucza zawezonego do jednego bucketa.")
+        for b in buckets:
+            name = b["Name"]
+            mark = "  <-- uzywa go .env" if name == configured else ""
+            print(f"  - {name}{mark}")
+        if buckets and configured not in [b["Name"] for b in buckets]:
+            print()
+            print(f"⚠️  Bucketa '{configured}' NIE MA na liscie — sprawdz nazwe w .env")
+    except Exception as exc:  # noqa: BLE001
+        print(f"  (brak dostepu do listy bucketow: {type(exc).__name__})")
+        print("  To normalne dla klucza zawezonego do jednego bucketa.")
+
+    print()
+    print(f"Test dostepu do bucketa '{configured}' (HeadBucket):")
+    try:
+        client.head_bucket(Bucket=configured)
+        print("  ✅ bucket istnieje i klucz ma do niego dostep")
+        return 0
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ❌ {explain_error(exc)}")
+        print()
+        print("Co sprawdzic:")
+        print("  1. Czy bucket o tej nazwie istnieje (konsola -> Buckets)?")
+        print("  2. Czy klucz ma przypisany TEN bucket (konsola -> Access Keys)?")
+        print("     Klucz utworzony bez wskazania bucketa NIE ma do niego dostepu.")
+        print("  3. Czy nazwa nie ma literowki (myslnik vs podkreslnik)?")
+        return 1
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> int:
@@ -436,12 +477,16 @@ def main() -> int:
                     help="utworz plik .env w katalogu glownym projektu")
     ap.add_argument("--set-keys", action="store_true",
                     help="wpisz klucze do .env interaktywnie (bez Notatnika)")
+    ap.add_argument("--buckets", action="store_true",
+                    help="diagnostyka: pokaz buckety widoczne dla klucza i sprawdz dostep")
     args = ap.parse_args()
 
     if args.init_env:
         return init_env(args.provider)
     if args.set_keys:
         return set_keys(args.provider)
+    if args.buckets:
+        return list_buckets(args.provider)
 
     # --- tryb --check: diagnoza konfiguracji ---
     if args.check:

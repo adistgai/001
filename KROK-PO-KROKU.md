@@ -155,13 +155,41 @@ https://console.storage.dev → **Buckets** → `mecze-archiwum` → powinny by�
 | Komunikat | Co zrobić |
 |---|---|
 | `brakuje zmiennych srodowiskowych: S3_KEY_ID` | krok 4 — linie w `.env` są nadal puste |
-| `AccessDenied` | krok 2 — klucz nie ma przypisanego bucketa `mecze-archiwum` |
+| `AccessDenied` | klucz nie ma przypisanego bucketa — patrz sekcja niżej |
 | `SignatureDoesNotMatch` | zły sekret **albo** `S3_REGION` nie jest `auto` |
 | `InvalidAccessKeyId` | klucz usunięty albo ID i sekret zamienione miejscami |
 | `NoSuchBucket` | literówka w `S3_BUCKET` — musi być `mecze-archiwum` |
 | `SSLError` / `ConnectionError` | VPN, firewall, antywirus — wyłącz VPN i spróbuj |
 | `.env.txt` zamiast `.env` | `Rename-Item .env.txt .env` |
 | `can't open file '...[pack-and-upload.py](http://...)'` | wkleiły się nawiasy z czatu — wpisz `run.cmd` sam |
+
+---
+
+## `AccessDenied` — co zrobić dokładnie
+
+Ten błąd znaczy: **połączenie działa, ale klucz nie ma praw do tego bucketa.** Trzy możliwe przyczyny:
+
+**1. Klucz nie ma przypisanego bucketa (najczęściej)**
+- https://console.storage.dev → **Access Keys**
+- Znajdź swój klucz (`tid_...`) → **Edit** / **Permissions**
+- **Dodaj rolę na buckecie `mecze-archiwum`**: **Editor** albo **ReadWrite**
+- Zapisz
+
+Klucz utworzony bez wskazania bucketa **nie ma do niego dostępu** — nawet jeśli jest „Editor" w nazwie.
+
+**2. Bucket nie istnieje albo nazwa się różni**
+- **Buckets** → sprawdź dokładną nazwę
+- `mecze-archiwum` (myślnik) to **nie** to samo co `mecze_archiwum` (podkreślnik)
+- Jeśli nazwa jest inna — popraw `S3_BUCKET` w `.env`
+
+**3. Klucz jest za stary / został unieważniony**
+- Utwórz nowy klucz z dostępem do bucketa
+
+**Diagnostyka jednym poleceniem:**
+```powershell
+.\run.cmd --buckets --provider tigris
+```
+Pokaże endpoint, bucket z `.env`, listę bucketów widocznych dla klucza i wynik testu dostępu (`HeadBucket`).
 
 ---
 
