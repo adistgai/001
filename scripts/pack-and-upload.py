@@ -126,6 +126,19 @@ def group_key(dt: datetime, group: str) -> str:
 
 # ---------------------------------------------------------------- pakowanie
 
+# Pliki, ktorych nigdy nie wolno wyslac do chmury
+BLOCKED_NAMES = {".env", ".env.local", ".env.production", ".env.development"}
+SECRET_MARKERS = ("tsec_", "tid_", "PRIVATE KEY", "AKIA")
+
+
+def looks_like_secret(path: Path, text: str) -> bool:
+    """Wykrywa pliki z sekretami (klucze API, klucze prywatne)."""
+    if path.name in BLOCKED_NAMES or path.name.startswith(".env"):
+        return True
+    head = text[:65536]  # wystarczy poczatek
+    return any(marker in head for marker in SECRET_MARKERS)
+
+
 def parse_json_file(path: Path) -> list[dict]:
     """Wczytuje plik JSON: obsluga tablicy, pojedynczego obiektu i NDJSON."""
     text = path.read_text(encoding="utf-8").strip()
@@ -155,13 +168,28 @@ def parse_json_file(path: Path) -> list[dict]:
 def build_bundles(src: Path, group: str) -> dict[str, list[dict]]:
     """Grupuje rekordy w paczki wedlug prefiksu daty."""
     bundles: dict[str, list[dict]] = {}
+    skipped: list[str] = []
     for path in iter_json_files(src):
+        try:
+            raw = path.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            skipped.append(f"{path} (nie da sie odczytac)")
+            continue
+        if looks_like_secret(path, raw):
+            skipped.append(f"{path} (wyglada na plik z sekretami — POMINIETY)")
+            continue
         records = parse_json_file(path)
         for rec in records:
             dt = record_date(path, rec)
             if dt is None:
                 continue
             bundles.setdefault(group_key(dt, group), []).append(rec)
+
+    if skipped:
+        print("⚠️  Pominiete pliki (nie zostana wyslane):")
+        for item in skipped:
+            print(f"   - {item}")
+        print()
     return bundles
 
 

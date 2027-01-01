@@ -86,6 +86,17 @@ Jeśli tu jest ✅ — **konfiguracja jest skończona**. Dalej to już tylko dan
 
 ---
 
+## ⚠️ Sprzątanie: usuń obiekt `.env` z bucketa
+
+Jeśli `--check` pokazał obiekt o nazwie `.env` — prawdopodobnie Twój plik konfiguracyjny trafił do chmury (razem z kluczami).
+
+1. Konsola → **Buckets** → `mecze-archiwum`
+2. Zaznacz obiekt `.env` → **Delete**
+
+Skrypt **nigdy** nie wysyła plików `.env` ani plików zawierających `tsec_` / `tid_` / `PRIVATE KEY` — pomija je z ostrzeżeniem. Ale pliki wgrane ręcznie przez konsolę trzeba usunąć samodzielnie.
+
+---
+
 ## KROK 6 — Wrzuć swoje pliki JSON do folderu `dane`
 
 ```powershell
