@@ -57,10 +57,33 @@ py -m pip install boto3 python-dotenv
 Będąc w katalogu projektu (`C:\Users\Adria\BUKI`):
 
 ```powershell
+cd C:\Users\Adria\BUKI
 py scripts\pack-and-upload.py --init-env --provider tigris
 ```
 
-> W PowerShell działa też `/`: `py scripts/pack-and-upload.py`. **Nie kopiuj** nawiasów `[ ]` ani `(http://...)` — to tylko formatowanie.
+### ⚠️ Jeśli dostajesz błąd „can't open file ... [pack-and-upload.py](http://...)"
+
+To znaczy, że w komendę wkleiły się **nawiasy i link** z formatowania czatu. Prawdziwa nazwa pliku to `pack-and-upload.py` — bez `[ ]` i bez `(http://...)`.
+
+**Nie pisz nazwy ręcznie — użyj TAB:** wpisz `py scripts\pack` i naciśnij **Tab**. PowerShell sam dokończy nazwę pliku.
+
+Jeszcze prościej — użyj skrótu `run.cmd` (jest w projekcie):
+```powershell
+.\run.cmd --init-env --provider tigris
+```
+```powershell
+.\run.cmd --check --provider tigris
+```
+```powershell
+.\run.cmd --src dane --group month --gzip --provider tigris --upload --verify
+```
+`run.cmd` sam wywołuje `py` z właściwą ścieżką, więc działa z każdego katalogu.
+
+**Sprawdź, czy plik w ogóle istnieje:**
+```powershell
+dir scripts
+```
+Powinieneś zobaczyć `pack-and-upload.py`. Jeśli nie ma — nie masz plików projektu w `C:\Users\Adria\BUKI` (patrz sekcja „Ściągnij projekt" na końcu).
 
 Skrypt utworzy `C:\Users\Adria\BUKI\.env` i wypisze pełną ścieżkę.
 
@@ -129,7 +152,8 @@ py scripts\pack-and-upload.py --src dane --group month --gzip --provider tigris 
 | `AccessDenied` | klucz bez dostępu do bucketa | konsola Tigris → Access Keys → nadaj dostęp do `mecze-archiwum` |
 | `SignatureDoesNotMatch` | zły sekret **albo** region ≠ `auto` | sprawdź `S3_REGION=auto` i wklej sekret ponownie |
 | `SSLError` / `ConnectionError` | firewall, VPN, antywirus | wyłącz VPN; dodaj wyjątek dla `python.exe`; sprawdź firmową sieć |
-| `SyntaxError` przy uruchomieniu | wklejone `[ ]` lub `( )` z czatu | wpisz ścieżkę ręcznie: `scripts\pack-and-upload.py` |
+| `can't open file '...[pack-and-upload.py](http://...)'` | wklejone nawiasy i link z czatu | `py scripts\pack` + **Tab**, albo `.\run.cmd --init-env --provider tigris` |
+| `SyntaxError` przy uruchomieniu | wklejone `[ ]` lub `( )` z czatu | użyj `run.cmd` albo TAB |
 | Notatnik zapisał `.env.txt` | domyślne rozszerzenie | `Rename-Item .env.txt .env` |
 
 ---
