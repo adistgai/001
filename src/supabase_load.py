@@ -37,9 +37,10 @@ from typing import Any
 from urllib.parse import urlparse
 
 from src.recent_matches import (
+    _DATE_RE,
     NORMALIZED_PREFIX,
     _clean_str,
-    compact_row,
+    _is_int,
     derive_country_slugs,
 )
 from src.tigris_client import (
@@ -123,19 +124,39 @@ def synthetic_match_id(country: str, date: str, league: str, home: str, away: st
     return f"syn:{digest[:24]}"
 
 
-def match_row(record: Mapping[str, Any], country_slug: str) -> dict[str, Any] | None:
-    """Rekord kanoniczny -> wiersz tabeli ``matches`` albo None, gdy się nie kwalifikuje."""
-    base = compact_row(record)
-    if base is None:
+def match_row(
+    record: Mapping[str, Any], country_slug: str, *, include_unplayed: bool = False
+) -> dict[str, Any] | None:
+    """Rekord kanoniczny -> wiersz tabeli ``matches`` albo None, gdy się nie kwalifikuje.
+
+    Domyślnie tylko mecze z wynikiem FT. Z ``include_unplayed=True`` także
+    nierozegrane (FT NULL, ``played=False``) — wymagają migracji schematu
+    z ``sql/supabase_schema.sql`` (kolumny FT bez NOT NULL)."""
+    date_str = _clean_str(record.get("match_date"))
+    if (
+        date_str is None
+        or not _DATE_RE.match(date_str)
+        or not _valid_calendar_date(date_str)
+    ):
         return None
-    date_str, league, home, away, ht_home, ht_away, ft_home, ft_away = base
-    if not _valid_calendar_date(date_str):
-        return None
-    home = _clean_text(home)
-    away = _clean_text(away)
-    league = _clean_text(league) or "?"
+    home = _clean_text(record.get("home_team"))
+    away = _clean_text(record.get("away_team"))
     if home is None or away is None:
         return None
+    league = _clean_text(record.get("league")) or "?"
+    ft_home_raw, ft_away_raw = record.get("ft_home"), record.get("ft_away")
+    if _is_int(ft_home_raw) and _is_int(ft_away_raw):
+        ft_home, ft_away, played = ft_home_raw, ft_away_raw, True
+    elif include_unplayed:
+        ft_home, ft_away, played = None, None, False
+    else:
+        return None
+    ht_home_raw, ht_away_raw = record.get("ht_home"), record.get("ht_away")
+    ht_pair = (
+        [ht_home_raw, ht_away_raw]
+        if _is_int(ht_home_raw) and _is_int(ht_away_raw)
+        else [None, None]
+    )
     match_id = _clean_text(record.get("match_id")) or synthetic_match_id(
         country_slug, date_str, league, home, away
     )
@@ -149,10 +170,11 @@ def match_row(record: Mapping[str, Any], country_slug: str) -> dict[str, Any] | 
         "league": league,
         "home": home,
         "away": away,
-        "ht_home": ht_home,
-        "ht_away": ht_away,
+        "ht_home": ht_pair[0],
+        "ht_away": ht_pair[1],
         "ft_home": ft_home,
         "ft_away": ft_away,
+        "played": played,
         "kickoff_time": _clean_text(record.get("kickoff_time")),
         "odds_home": _odds_value(be_odds.get("home")),
         "odds_draw": _odds_value(be_odds.get("draw")),
@@ -166,6 +188,7 @@ def rows_from_payload(
     *,
     include_duplicates: bool = False,
     limit: int = 0,
+    include_unplayed: bool = False,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     """Wiersze do Supabase z envelope ``normalized/v1`` + statystyki odrzuceń."""
     records = payload.get("matches") if isinstance(payload, Mapping) else None
@@ -174,6 +197,7 @@ def rows_from_payload(
     rows: list[dict[str, Any]] = []
     duplicates_skipped = 0
     skipped = 0
+    unplayed_included = 0
     for record in records:
         if not isinstance(record, Mapping):
             skipped += 1
@@ -181,11 +205,13 @@ def rows_from_payload(
         if not include_duplicates and record.get("duplicate"):
             duplicates_skipped += 1
             continue
-        row = match_row(record, country_slug)
+        row = match_row(record, country_slug, include_unplayed=include_unplayed)
         if row is None:
             skipped += 1
             continue
         rows.append(row)
+        if row["ft_home"] is None:
+            unplayed_included += 1
     deduped: dict[tuple[str, str], dict[str, Any]] = {}
     for row in rows:
         deduped[(row["country"], row["match_id"])] = row
@@ -198,6 +224,7 @@ def rows_from_payload(
         "duplicates_skipped": duplicates_skipped,
         "skipped_unplayed_or_invalid": skipped,
         "duplicate_match_ids_deduped": deduped_count,
+        "unplayed_included": unplayed_included,
     }
     return rows, stats
 
@@ -316,6 +343,7 @@ def run_supabase_load(
     batch_size: int = DEFAULT_BATCH_SIZE,
     dry_run: bool = True,
     write_duplicates: bool = False,
+    include_unplayed: bool = False,
 ) -> dict[str, Any]:
     """Ładunek wybranych krajów; błąd kraju nie zatrzymuje pozostałych."""
     if not dry_run and supabase is None:
@@ -326,6 +354,7 @@ def run_supabase_load(
     total_rows = 0
     total_upserted = 0
     total_duplicates_extracted = 0
+    total_unplayed_included = 0
     for slug in slugs:
         try:
             payload = get_json(s3_client, bucket, f"{NORMALIZED_PREFIX}{slug}.json")
@@ -334,6 +363,7 @@ def run_supabase_load(
                 slug,
                 include_duplicates=include_duplicates,
                 limit=limit_per_country,
+                include_unplayed=include_unplayed,
             )
             dup_records = duplicates_from_payload(payload)
             duplicates_file = None
@@ -371,6 +401,7 @@ def run_supabase_load(
         total_rows += len(rows)
         total_upserted += upserted
         total_duplicates_extracted += duplicates_extracted
+        total_unplayed_included += stats.get("unplayed_included", 0)
         details.append(
             {
                 "country_slug": slug,
@@ -388,6 +419,7 @@ def run_supabase_load(
         "ok": not failures,
         "dry_run": dry_run,
         "write_duplicates": write_duplicates,
+        "include_unplayed": include_unplayed,
         "supabase_host": urlparse(supabase.base_url).hostname if supabase else None,
         "include_duplicates": include_duplicates,
         "limit_per_country": limit_per_country,
@@ -399,6 +431,7 @@ def run_supabase_load(
             "rows": total_rows,
             "upserted": total_upserted,
             "duplicates_extracted": total_duplicates_extracted,
+            "unplayed_included": total_unplayed_included,
         },
     }
 
@@ -427,7 +460,7 @@ def format_text(report: Mapping[str, Any]) -> str:
     totals = report.get("totals", {})
     lines.append(
         f"RAZEM: kraje={totals.get('countries')}, rows={totals.get('rows')}, "
-        f"upserted={totals.get('upserted')}"
+        f"upserted={totals.get('upserted')}, w tym nierozegranych={totals.get('unplayed_included')}"
     )
     lines.append(f"OK: {report.get('ok')}")
     return "\n".join(lines)
@@ -479,6 +512,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--include-duplicates",
         action="store_true",
         help="Ładuj też rekordy duplicate=true (domyślnie pomijane; upsert je scali po match_id).",
+    )
+    parser.add_argument(
+        "--include-unplayed",
+        action="store_true",
+        help="Dodaj też mecze bez wyniku FT (wiersze z FT NULL, played=false; "
+        "wymaga migracji schematu z sql/supabase_schema.sql).",
     )
     parser.add_argument(
         "--limit-per-country",
@@ -548,6 +587,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             batch_size=args.batch_size,
             dry_run=not args.write,
             write_duplicates=args.write_duplicates,
+            include_unplayed=args.include_unplayed,
         )
     except Exception as exc:  # noqa: BLE001 — czysta diagnostyka CLI, bez sekretów
         print(f"FAIL — {_redact(f'{type(exc).__name__}: {exc}', settings, supabase_key)}", file=sys.stderr)

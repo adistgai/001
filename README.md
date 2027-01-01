@@ -232,7 +232,9 @@ python -m src.supabase_load --all-countries --write             # pełny ładune
 
 Loader upsertuje po `(country, match_id)`, więc ponowne uruchomienie jest
 bezpieczne (dogrywa zmiany, nie duplikuje). Domyślnie pomija
-`duplicate=true`; mecze bez wyniku FT nie trafiają do tabeli.
+`duplicate=true`. Mecze bez wyniku FT (nierozegrane) trafiają do tabeli
+tylko z `--include-unplayed` (wiersze z FT NULL i `played=false`; wymaga
+migracji z `sql/supabase_schema.sql` — kolumny FT bez NOT NULL).
 
 Duplikaty (`duplicate=true`) są wycinane z głównej tabeli — współdzielą
 `match_id` z rekordem głównym, więc unikatowy indeks `(country, match_id)`

@@ -86,7 +86,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V020</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V021</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -759,7 +759,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V020 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V021 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
   analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
@@ -1197,7 +1197,7 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
     rows.forEach(function (r) {
       const tr = document.createElement("tr");
       const ht = (r.ht_home === null || r.ht_away === null) ? "—" : r.ht_home + "-" + r.ht_away;
-      const ft = r.ft_home + "-" + r.ft_away;
+      const ft = (r.ft_home === null || r.ft_away === null) ? "—" : r.ft_home + "-" + r.ft_away;
       [r.date, r.league, r.home, r.away, ht, ft].forEach(function (v) {
         const td = document.createElement("td");
         td.textContent = (v === null || v === undefined) ? "" : String(v);
@@ -1341,7 +1341,7 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
     const qs = "select=date,home,away,ft_home,ft_away"
       + "&country=eq." + encodeURIComponent(country)
       + "&league=eq." + encodeURIComponent(league)
-      + "&order=date.desc&limit=3000";
+      + "&order=date.desc&limit=3000&ft_home=not.is.null";
     try {
       const res = await fetch(SUPABASE_URL + "/rest/v1/matches?" + qs, {
         headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
