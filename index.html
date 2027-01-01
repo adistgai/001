@@ -2,13 +2,226 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=docs/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DAWID — archiwum i analiza meczów</title>
-<link rel="canonical" href="docs/">
+<meta name="description" content="Status budowy systemu DAWID: archiwum meczów w Tigris Storage, inwentaryzacja, sonda schematu (strzelcy, kursy), loader/normalizacja i plan etapów.">
+<style>
+  :root {
+    --bg: #0b1220; --panel: #111a2e; --panel2: #16233c; --text: #e8eef7;
+    --muted: #9db0c9; --accent: #4f9cf9; --green: #35c46a; --amber: #f2b04a;
+    --border: #24344f; --code: #0d1526;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px 64px; }
+  header { padding: 44px 0 8px; }
+  h1 { font-size: 2.2rem; margin: 0 0 6px; letter-spacing: .02em; }
+  h1 .dot { color: var(--green); }
+  .sub { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+  .pills span { display: inline-block; border: 1px solid var(--border); background: var(--panel); color: var(--muted); border-radius: 999px; padding: 3px 12px; font-size: .82rem; margin: 2px 4px 2px 0; }
+  .pills .ok { color: #b9f4cd; border-color: #1f5136; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 22px 0 6px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card .num { font-size: 1.55rem; font-weight: 700; }
+  .card .lab { color: var(--muted); font-size: .88rem; }
+  h2 { margin-top: 40px; font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  h3 { margin-top: 22px; font-size: 1.05rem; }
+  p, li { color: var(--text); }
+  .muted { color: var(--muted); }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); font-size: .93rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; background: var(--panel2); }
+  tr:last-child td { border-bottom: none; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  pre { background: var(--code); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: .85rem; }
+  .pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 14px 0; }
+  .step { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; flex: 1 1 160px; }
+  .step b { display: block; font-size: .95rem; }
+  .step span { color: var(--muted); font-size: .83rem; }
+  .arrow { align-self: center; color: var(--accent); font-weight: 700; }
+  .done { color: var(--green); font-weight: 700; }
+  .next { color: var(--amber); font-weight: 700; }
+  details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px 16px; margin: 12px 0; }
+  summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+  footer { margin-top: 48px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); padding-top: 16px; }
+</style>
 </head>
 <body>
-<!-- Shim dla GitHub Pages zrodlo=main:/ (root): strona projektu zyje w docs/. -->
-<p>Przekierowanie do strony projektu DAWID… <a href="docs/">otwórz docs/</a></p>
-<script>location.replace('docs/');</script>
+<div class="wrap">
+
+<header>
+  <h1>DAWID<span class="dot">.</span></h1>
+  <p class="sub">System archiwum i analizy meczów. Kod w GitHubie, dane meczowe wyłącznie w Tigris Storage.
+  Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
+  i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
+  <div class="pills">
+    <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
+    <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
+    <span class="ok">● Sonda schematu: PL / EN / USA</span>
+    <span>Loader: kod gotowy (dry-run)</span>
+    <span>Dashboard: w planie</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card"><div class="num">123</div><div class="lab">obiektów w buckecie <code>mecze-archiwum</code><br>wszystkie pod prefiksem <code>mecze/</code></div></div>
+  <div class="card"><div class="num">122 + 1</div><div class="lab">plików krajów <code>mecze/&lt;kraj&gt;.json</code><br>+ <code>mecze/_provenance.json</code></div></div>
+  <div class="card"><div class="num">1081,32 MB</div><div class="lab">łączny rozmiar archiwum<br>(inwentaryzacja CI, 2027-01-01)</div></div>
+  <div class="card"><div class="num">70 308</div><div class="lab">meczów w <code>mecze/england.json</code><br>(Polska: 23 517, USA: 14 248)</div></div>
+</div>
+
+<h2>Jak działa system</h2>
+<div class="pipe">
+  <div class="step"><b>Tigris (źródło)</b><span><code>mecze/&lt;kraj&gt;.json</code>: <code>generated_at, demo, count, matches[]</code>; manifest <code>_provenance.json</code></span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Inwentaryzacja + sonda</b><span>listowanie bez pobierania treści; sonda schematu rekordów (v1: pierwsze 10k, v2: <code>--full-scan</code>)</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Loader / normalizacja</b><span><code>normalized/v1/&lt;kraj&gt;.json</code> z QC i proweniencją; domyślnie dry-run</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Analizy rozkładów</b><span>poziomy lig, wyniki FT/HT, strzelcy, kursy i bukmacherzy</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Model + kursy</b><span>Poisson / Dixon-Coles, devig, EV/CLV, backtest walk-forward</span></div>
+</div>
+<p class="muted">Jeden rekord meczu niesie: kontekst (kraj, liga, etap, data, godzina, drużyny), wynik do przerwy (HT)
+i końcowy (FT), listę strzelców (<code>goals[]</code>: nazwisko, minuta, strona, karny/gol samobójczy)
+oraz kursy <code>odds_*</code>, <code>be_odds_*</code> i per bukmacher (<code>be_odds_by_book[]</code>).</p>
+
+<h2>Co zostało zbudowane</h2>
+<div class="tablewrap"><table>
+  <tr><th>Etap</th><th>Zakres</th><th>Status</th><th>Kod / dowód</th></tr>
+  <tr>
+    <td>Start</td>
+    <td>Klient Tigris (S3), diagnostyka połączenia bez wypisywania sekretów, testy bez sieci, workflow CI, <code>.env.example</code></td>
+    <td><span class="done">zmergowane</span> PR #1</td>
+    <td><a href="https://github.com/adistgai/001/blob/main/src/tigris_client.py">src/tigris_client.py</a> ·
+        <a href="https://github.com/adistgai/001/pull/1">PR #1</a></td>
+  </tr>
+  <tr>
+    <td>Inwentaryzacja + sonda v1</td>
+    <td>Lista obiektów bez pobierania treści (grupy, rozmiary, kraje, manifest), sonda schematu <code>matches</code> dla PL/EN/USA</td>
+    <td><span class="done">zmergowane</span> PR #2</td>
+    <td><a href="https://github.com/adistgai/001/blob/main/src/inventory.py">src/inventory.py</a> ·
+        <a href="https://github.com/adistgai/001/pull/2">PR #2</a></td>
+  </tr>
+  <tr>
+    <td>Sonda v2 + loader</td>
+    <td><code>--full-scan</code>: kompletność strzelców vs FT, semantyka kursów i bukmacherów, duplikaty ID, distinct lig/etapów; loader z QC i proweniencją (dry-run)</td>
+    <td><span class="done">zmergowane</span> PR #3</td>
+    <td><a href="https://github.com/adistgai/001/blob/main/src/loader.py">src/loader.py</a> ·
+        <a href="https://github.com/adistgai/001/pull/3">PR #3</a></td>
+  </tr>
+  <tr>
+    <td>Analizy / model / dashboard</td>
+    <td>Rozkłady poziomów i wyników, model Poissona/Dixona-Colesa, devig/EV/CLV, backtest, dashboard</td>
+    <td><span class="next">następne etapy</span></td>
+    <td><a href="https://github.com/adistgai/001/blob/main/README.md">README: plan etapów</a></td>
+  </tr>
+</table></div>
+
+<h3>Zweryfikowane przebiegi w GitHub Actions</h3>
+<div class="tablewrap"><table>
+  <tr><th>Sprawdzenie</th><th>Wynik</th><th>Run</th></tr>
+  <tr><td>Połączenie z Tigris (bez pobierania)</td><td>success — <code>list_buckets → head_bucket → list_objects_v2</code></td>
+      <td><a href="https://github.com/adistgai/001/actions/runs/53163912155">53163912155</a></td></tr>
+  <tr><td>Pobranie próbki <code>mecze/poland.json</code></td><td>success — JSON object: <code>generated_at, demo, count, matches</code></td>
+      <td><a href="https://github.com/adistgai/001/actions/runs/53165937743">53165937743</a></td></tr>
+  <tr><td>Inwentaryzacja <code>mecze/</code></td><td>success — 123 obiekty, 1081,32 MB, 122 kraje + <code>_provenance.json</code></td>
+      <td><a href="https://github.com/adistgai/001/actions/runs/53166471097">53166471097</a></td></tr>
+  <tr><td>Sonda schematu PL/EN/USA + manifest</td><td>success — identyczny schemat 28 pól; <code>count</code> zgodny z liczbą meczów</td>
+      <td><a href="https://github.com/adistgai/001/actions/runs/53166680386">53166680386</a></td></tr>
+</table></div>
+
+<h2>Przykładowy rekord (jeden mecz)</h2>
+<p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
+pełny wpis źródłowy. W sondzie v2 dla pozostałych krajów sprawdzamy ten sam układ pól w pełnym skanie.</p>
+<details>
+<summary>Pokaż rekord wraz z kursami per bukmacher</summary>
+<pre>{
+  "country": "CYPRUS", "league": "Cyprus League", "stage": "Main",
+  "match_date": "2026-12-20", "kickoff_time": "14:00",
+  "home_team": "AEK Larnaca", "away_team": "Nea Salamis",
+  "ht_home": 3, "ht_away": 0, "ft_home": 5, "ft_away": 0,
+  "odds_home": 1.46, "odds_draw": 4.05, "odds_away": 6.05, "odds_books": 4,
+  "be_odds_home": 1.46, "be_odds_draw": 4.05, "be_odds_away": 6.05, "be_odds_books": 4,
+  "op_odds_home": null, "op_odds_draw": null, "op_odds_away": null, "op_odds_books": 0,
+  "source": "betexplorer", "source_match_id": "fqfqzrGM",
+  "goals": [
+    {"player": "Bajic Riad", "minute": "9", "team": "home", "penalty": false, "own_goal": false},
+    {"player": "Bajic Riad", "minute": "36", "team": "home", "penalty": false, "own_goal": false},
+    {"player": "Milicevic Hrvoje", "minute": "41", "team": "home", "penalty": false, "own_goal": false},
+    {"player": "Naoum Giorgos", "minute": "81", "team": "home", "penalty": false, "own_goal": false},
+    {"player": "Trica Atanas", "minute": "89", "team": "home", "penalty": false, "own_goal": false}
+  ],
+  "be_odds_by_book": [
+    {"book": "bet-at-home.de", "home": 1.43, "draw": 3.9, "away": 5.75},
+    {"book": "Betano.de", "home": 1.5, "draw": 4.1, "away": 6.3},
+    {"book": "Interwetten", "home": 1.47, "draw": 4.0, "away": 5.75},
+    {"book": "Neobet", "home": 1.42, "draw": 4.2, "away": 6.4}
+  ]
+}</pre>
+</details>
+<p class="muted">Uwaga z analizy załączonego <code>cyprus.json</code> (4410 meczów): listy strzelców bywają
+niekompletne względem wyniku FT (w Cyprze: 2479 meczów kompletnych, 535 częściowych, 1352 rozegrane bez listy goli),
+a flagi <code>penalty/own_goal</code> są tam zawsze <code>false</code>. Dlatego loader oznacza każdy rekord flagą
+kompletności strzelców, a wynikiem autorytatywnym zostaje FT.</p>
+
+<h2>Skille użyte przy pracy</h2>
+<h3>Aktywnie używane (skille projektowe w repo)</h3>
+<div class="tablewrap"><table>
+  <tr><th>Skill</th><th>Zakres</th></tr>
+  <tr><td><a href="https://github.com/adistgai/001/blob/main/.claude/skills/tigris-match-archive/SKILL.md"><code>tigris-match-archive</code></a></td>
+      <td>Konwencje Tigris: układ kluczy (źródło <code>mecze/</code> read-only → <code>normalized/v1/</code>), sekrety, QC, inwentaryzacja i sonda</td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/blob/main/.claude/skills/model-discipline/SKILL.md"><code>model-discipline</code></a></td>
+      <td>Walk-forward bez wycieku danych, devig, EV/CLV, kalibracja i uczciwe raportowanie wyników</td></tr>
+</table></div>
+<h3>Przeanalizowane na GitHubie — NIE zainstalowane</h3>
+<p class="muted">Te źródła zostały wybrane i opisane w <a href="https://github.com/adistgai/001/blob/main/skills/README.md"><code>skills/README.md</code></a>
+jako kandydaci do późniejszego doinstalowania po przeglądzie plików i licencji. Kod loadera i sondy
+powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
+<div class="tablewrap"><table>
+  <tr><th>Źródło</th><th>Potencjalne zastosowanie</th></tr>
+  <tr><td><a href="https://github.com/asimcreative/data-analysis-skills">asimcreative/data-analysis-skills</a></td><td>Provenance danych, plan EDA, uczciwe wykresy i raporty</td></tr>
+  <tr><td><a href="https://github.com/tanster1234/sports-betting-agent">tanster1234/sports-betting-agent</a> (<code>betlab</code>)</td><td>Devig/EV/CLV, backtester bez look-ahead — wzorce do weryfikacji</td></tr>
+  <tr><td><a href="https://skills.lc/nhouseholder/nicks-claude-code-superpowers/nhouseholder-nicks-claude-code-superpowers-skills-sports-betting-intelligence-skill-md">sports-betting-intelligence</a></td><td>Metodologia walidacji edge’a (CLV, próby, bramy decyzyjne)</td></tr>
+  <tr><td><a href="https://github.com/holtzy/dataviz-skills">holtzy/dataviz-skills</a></td><td>Wizualizacje i dashboard</td></tr>
+  <tr><td><a href="https://github.com/IceCool30/match-prediction-engine">IceCool30/match-prediction-engine</a></td><td>Referencja obliczeń Poisson/Dixon-Coles</td></tr>
+</table></div>
+
+<h2>Następne kroki</h2>
+<ol>
+  <li><b>Sonda v2 w Actions</b> — pełny skan PL/EN/USA/Cypr (strzelcy, kursy, duplikaty, ligi):</li>
+</ol>
+<pre>gh workflow run inventory.yml --ref main -R adistgai/001 -f mode=probe -f probe_keys="mecze/poland.json,mecze/england.json,mecze/usa.json,mecze/cyprus.json" -f full_scan=true</pre>
+<ol start="2">
+  <li><b>Loader dry-run</b> — raport QC bez zapisu do bucketa:</li>
+</ol>
+<pre>gh workflow run loader.yml --ref main -R adistgai/001 -f countries="poland,england,usa,cyprus"</pre>
+<ol start="3">
+  <li>Po akceptacji raportów: zapis <code>normalized/v1/</code>, analizy rozkładów poziomów, potem model i dashboard na tej stronie.</li>
+</ol>
+
+<h2>Linki</h2>
+<ul>
+  <li>Repozytorium: <a href="https://github.com/adistgai/001">github.com/adistgai/001</a></li>
+  <li>Pull requesty: <a href="https://github.com/adistgai/001/pull/1">#1</a> ·
+      <a href="https://github.com/adistgai/001/pull/2">#2</a> ·
+      <a href="https://github.com/adistgai/001/pull/3">#3</a></li>
+  <li>Workflowy: <a href="https://github.com/adistgai/001/actions/workflows/test-tigris.yml">Test Tigris connection</a> ·
+      <a href="https://github.com/adistgai/001/actions/workflows/inventory.yml">Inventory / probe</a> ·
+      <a href="https://github.com/adistgai/001/actions/workflows/loader.yml">Loader</a></li>
+  <li>Dokumentacja projektu: <a href="https://github.com/adistgai/001/blob/main/README.md">README</a> ·
+      <a href="https://github.com/adistgai/001/blob/main/.claude/skills/tigris-match-archive/SKILL.md">skill archiwum</a> ·
+      <a href="https://github.com/adistgai/001/blob/main/.claude/skills/model-discipline/SKILL.md">skill modelu</a></li>
+</ul>
+
+<footer>
+  Strona statyczna (GitHub Pages, katalog <code>docs/</code>) — migawka statusu na 2027-01-01.
+  Nie łączy się z bucketem i nie zawiera danych meczowych ani sekretów; liczby pochodzą z cytowanych
+  przebiegów Actions i analizy pliku <code>cyprus.json</code>. Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
+</footer>
+
+</div>
 </body>
 </html>
