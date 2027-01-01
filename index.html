@@ -71,7 +71,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V010</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V011</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -378,7 +378,7 @@ Kompletność strzelców poniżej wg definicji loadera
   <tr><td>Cypr</td><td>Cyprus League</td><td>4366</td><td>44,1%</td><td>23,6%</td><td>32,4%</td><td>2,678</td><td>48,9%</td><td>50,7%</td></tr>
 </table></div>
 <h3>Poziomy ligowe — builder uniwersalny</h3>
-<p class="muted">Poziom ligi wybiera sam system z jej nazwy (<code>src/league_levels.py</code>): jawna mapa PL/EN/USA/CY (ligi równoległe mają ten sam poziom) + reguły uniwersalne (<code>Division N</code>, Serie B/C/D, <code>2 Bundesliga</code>, Segunda, LaLiga/Ligue, znane ligi najwyższego poziomu). Brak dopasowania = <code>unclassified</code>. Analizy wszystkich 122 krajów: run <code>53176890439</code> (raport <code>reports/analyses-53176890439</code>) — rozegranych 885 098 meczów (<code>duplicate=false</code>), globalnie FT 44,4/25,9/29,8%, średnio 2,673 gola; builder sklasyfikował 59,0% rozegranych meczów do poziomów (71 krajów ma ≥1 poziom; pozostałe 167 lig o nazwach sponsorskich/specyficznych czeka na rozszerzenie mapy).</p>
+<p class="muted">Poziom ligi wybiera sam system z jej nazwy (<code>src/league_levels.py</code>): jawna mapa znanych lig (121 wpisów; ligi równoległe mają ten sam poziom) + reguły uniwersalne i krajowe (<code>Division N</code>, Serie B/C/D, <code>2 Bundesliga</code>, Segunda, LaLiga/Ligue, Regionalliga, NPL/ligi stanowe, znane ligi najwyższego poziomu). Brak dopasowania = <code>unclassified</code> — nie występuje już w archiwum. Analizy wszystkich 122 krajów: run <code>53177859682</code> (raport <code>reports/analyses-53177859682</code>) — rozegranych 885 098 meczów (<code>duplicate=false</code>), globalnie FT 44,4/25,9/29,8%, średnio 2,673 gola; builder sklasyfikował <b>100,0%</b> rozegranych meczów do poziomów (885 098/885 098; wszystkie 324 ligi i wszystkie 122 kraje mają ≥1 poziom). Globalnie per poziom: L1 = 407 022, L2 = 235 480, L3 = 86 625, L4 = 90 262, L5 = 43 406, L6 = 8 825, L7 = 7 543, L8 = 5 935.</p>
 <div class="tablewrap"><table>
   <tr><th>Kraj</th><th>Poziom</th><th>Liga(-i) na tym poziomie</th><th>n rozegranych</th><th>1</th><th>X</th><th>2</th><th>Śr. goli</th><th>BTTS</th><th>Over 2,5</th></tr>
   <tr><td>Polska</td><td>L1</td><td>Ekstraklasa</td><td>5439</td><td>45,0%</td><td>26,6%</td><td>28,4%</td><td>2,574</td><td>50,6%</td><td>47,7%</td></tr>
@@ -398,7 +398,7 @@ Kompletność strzelców poniżej wg definicji loadera
   <tr><td>USA</td><td>L3</td><td>MLS Next Pro, USL League One</td><td>2658</td><td>52,8%</td><td>11,3%</td><td>35,9%</td><td>3,267</td><td>59,3%</td><td>65,1%</td></tr>
   <tr><td>Cypr</td><td>L1</td><td>Cyprus League</td><td>4366</td><td>44,1%</td><td>23,6%</td><td>32,4%</td><td>2,678</td><td>48,9%</td><td>50,7%</td></tr>
 </table></div>
-<p class="muted">Uwaga: USA — MLS Next Pro nie ma remisów w źródle (X=0,0% przy n=1495), więc jego rozkład 1X2 traktujemy ostrożnie. Następny krok: rozszerzanie mapy poziomów o ligi unclassified oraz model z walk-forward (etap 4).</p>
+<p class="muted">Uwaga: USA — MLS Next Pro nie ma remisów w źródle (X=0,0% przy n=1495), więc jego rozkład 1X2 traktujemy ostrożnie. Mapa poziomów pokrywa wszystkie 324 ligi z archiwum. Następny krok: model z walk-forward (etap 4).</p>
 
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
@@ -488,7 +488,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
   <li><span class="done">Wykonane:</span> sonda v2 <code>--full-scan</code> PL/EN/USA/CY oraz loader dla wszystkich 122 krajów —
   raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla wszystkich 122 krajów (duplikaty zachowane i oznaczone).</li>
   <li><span class="done">Wykonane:</span> rozkłady z <code>normalized/v1/</code> per kraj, liga i poziom (builder <code>src/league_levels.py</code>)
-  oraz agregat wszystkich 122 krajów. Dalej: rozszerzanie mapy poziomów o ligi <code>unclassified</code>.</li>
+  oraz agregat wszystkich 122 krajów (<code>unclassified</code> = 0 lig; 100,0% rozegranych sklasyfikowanych do poziomów).</li>
   <li><b>Duplikaty:</b> zachowane i oznaczone w <code>normalized/v1/</code> (<code>duplicate</code>, <code>duplicate_index</code>,
   <code>duplicate_group_size</code>). Otwarta decyzja na przyszłość: przy analizach per liga deduplikować do jednego rekordu
   z kanoniczną ligą, czy liczyć wszystkie kopie z flagą grupy.</li>
@@ -510,7 +510,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V010 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V011 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera danych meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>. Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
 </footer>
