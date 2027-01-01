@@ -186,6 +186,24 @@ python -m src.model --country poland --league Ekstraklasa --min-train 800 --json
    automatycznie w jednym runie; raport publikuje się wspólnie do brancha
    `reports/model-<run_id>` (`publish_report=true`).
 
+## Ostatnie mecze — snapshot do tabeli na stronie (`src/recent_matches.py`)
+
+Eksportuje ostatnie `--per-country` rozegrane mecze (data malejąco,
+domyślnie bez `duplicate=true`) dla wybranych krajów albo wszystkich
+z `normalized/v1/` jako zwarty JSON z wierszami
+`[data, liga, gospodarz, gość, ht_home, ht_away, ft_home, ft_away]`.
+CI publikuje snapshot do brancha `reports/matches-<run_id>`
+(plik `reports/recent-matches.json`), a strona osadza go jako tabelę
+wyników z wyborem kraju. Pełne archiwum JSON pozostaje wyłącznie
+w Tigris Storage — snapshot niesie tylko wiersze wynikowe.
+
+```bash
+python -m src.recent_matches --all-countries --per-country 10 --json --report-out recent.json
+python -m src.recent_matches --country cyprus --per-country 5
+```
+
+W Actions: *Actions → Recent matches snapshot → Run workflow*.
+
 ## Dalej
 
 Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
