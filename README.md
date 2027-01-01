@@ -116,10 +116,12 @@ W Actions: *Actions → Loader normalization (dry-run default) → Run workflow*
 
 ## Analizy rozkładów (`src/analyses.py`)
 
-Czyta wyłącznie `normalized/v1/<kraj>.json` i liczy agregaty per kraj oraz
-per liga (1X2 HT/FT, średnie gole, rozkład sumy goli, BTTS, over/under,
-czyste konta, macierz HT→FT, strzelcy tylko na meczach `exact`, pokrycie
-i marża/devig `be_odds`). Domyślnie pomija kopie `duplicate=true`
+Czyta wyłącznie `normalized/v1/<kraj>.json` i liczy agregaty per kraj,
+per liga oraz per poziom ligowy (1X2 HT/FT, średnie gole, rozkład sumy goli,
+BTTS, over/under, czyste konta, macierz HT→FT, strzelcy tylko na meczach
+`exact`, pokrycie i marża/devig `be_odds`). Poziomy wybiera uniwersalny
+builder `src/league_levels.py` (jawna mapa PL/EN/USA/CY + reguły z nazw lig;
+brak dopasowania = `unclassified`). Domyślnie pomija kopie `duplicate=true`
 (`--include-duplicates` je włącza). Raport można opublikować do brancha
 `reports/analyses-<run_id>` (`publish_report=true` w workflow).
 

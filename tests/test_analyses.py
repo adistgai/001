@@ -121,6 +121,9 @@ def test_analyze_payload_groups_by_league():
     assert result["overall"]["records_played"] == 2
     assert [item["league"] for item in result["leagues"]] == ["Ekstraklasa", "I liga"]
     assert result["leagues"][1]["ft_2_pct"] == 100.0
+    # Poziomy z buildera: Ekstraklasa=L1; "I liga" (reguła uniwersalna) też L1.
+    assert [item["label"] for item in result["levels"]] == ["L1"]
+    assert result["levels"][0]["records_played"] == 2
 
 
 def test_run_analyses_with_fake_client():

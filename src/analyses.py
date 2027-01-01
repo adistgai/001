@@ -29,6 +29,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from src.league_levels import level_for_league, level_label
 from src.tigris_client import (
     MissingConfigError,
     build_s3_client,
@@ -199,6 +200,18 @@ def analyze_payload(payload: Any, *, country_slug: str, include_duplicates: bool
         stats = analyze_records(league_records, include_duplicates=include_duplicates)
         leagues.append({"league": league_name, **stats})
     leagues.sort(key=lambda item: (-item["records_played"], item["league"]))
+
+    # Poziomy ligowe z uniwersalnego buildera (src/league_levels.py).
+    by_level: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+    for record in records:
+        level = level_for_league(country_slug, record.get("league"))
+        by_level[str(level) if level is not None else "unclassified"].append(record)
+    levels = []
+    for key in sorted(by_level, key=lambda k: (k == "unclassified", int(k) if k.isdigit() else 0)):
+        stats = analyze_records(by_level[key], include_duplicates=include_duplicates)
+        level_value = int(key) if key.isdigit() else None
+        levels.append({"level": key, "label": level_label(level_value), **stats})
+
     return {
         "country_slug": country_slug,
         "source_key": payload.get("source_key"),
@@ -206,6 +219,7 @@ def analyze_payload(payload: Any, *, country_slug: str, include_duplicates: bool
         "duplicate_marked_records": sum(1 for r in records if r.get("duplicate")),
         "overall": analyze_records(records, include_duplicates=include_duplicates),
         "leagues": leagues,
+        "levels": levels,
     }
 
 
@@ -300,6 +314,14 @@ def format_analyses_text(report: Mapping[str, Any]) -> str:
                 f"FT 1/X/2={_pct_text(league['ft_1_pct'])}/{_pct_text(league['ft_x_pct'])}/"
                 f"{_pct_text(league['ft_2_pct'])}, avg_total={league['avg_total_ft']}, "
                 f"BTTS={_pct_text(league['btts_pct'])}, over2.5={_pct_text(league['over25_pct'])}"
+            )
+        lines.append("    levels:")
+        for level in country.get("levels", []):
+            lines.append(
+                f"      [{level['label']}] played={level['records_played']}, "
+                f"FT 1/X/2={_pct_text(level['ft_1_pct'])}/{_pct_text(level['ft_x_pct'])}/"
+                f"{_pct_text(level['ft_2_pct'])}, avg_total={level['avg_total_ft']}, "
+                f"BTTS={_pct_text(level['btts_pct'])}, over2.5={_pct_text(level['over25_pct'])}"
             )
     for failure in report.get("failures", []):
         lines.append(f"[FAIL] {failure}")
