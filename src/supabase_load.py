@@ -202,7 +202,6 @@ class SupabaseRestClient:
             data=body,
             headers={
                 "apikey": self._service_key,
-                "Authorization": f"Bearer {self._service_key}",
                 "Content-Type": "application/json",
                 "Prefer": "resolution=merge-duplicates,return=minimal",
             },
