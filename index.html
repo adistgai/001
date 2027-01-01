@@ -71,13 +71,13 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V011</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V012</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
     <span>Loader: wszystkie mecze zachowane · duplikaty oznaczone · normalized/v1: 122 kraje</span>
     <span>Analizy wstępne: Cypr (próbka)</span>
-    <span>Model: etap 4</span>
+    <span>Model: pilotaż wykonany</span>
   </div>
 </header>
 
@@ -398,7 +398,7 @@ Kompletność strzelców poniżej wg definicji loadera
   <tr><td>USA</td><td>L3</td><td>MLS Next Pro, USL League One</td><td>2658</td><td>52,8%</td><td>11,3%</td><td>35,9%</td><td>3,267</td><td>59,3%</td><td>65,1%</td></tr>
   <tr><td>Cypr</td><td>L1</td><td>Cyprus League</td><td>4366</td><td>44,1%</td><td>23,6%</td><td>32,4%</td><td>2,678</td><td>48,9%</td><td>50,7%</td></tr>
 </table></div>
-<p class="muted">Uwaga: USA — MLS Next Pro nie ma remisów w źródle (X=0,0% przy n=1495), więc jego rozkład 1X2 traktujemy ostrożnie. Mapa poziomów pokrywa wszystkie 324 ligi z archiwum. Następny krok: model z walk-forward (etap 4).</p>
+<p class="muted">Uwaga: USA — MLS Next Pro nie ma remisów w źródle (X=0,0% przy n=1495), więc jego rozkład 1X2 traktujemy ostrożnie. Mapa poziomów pokrywa wszystkie 324 ligi z archiwum. Pilot modelu z walk-forward (etap 4) wykonany dla Premier League — szczegóły w sekcji „Model i backtest”.</p>
 
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
@@ -434,13 +434,31 @@ niekompletne względem wyniku FT (w Cyprze: 2479 meczów kompletnych, 535 częś
 a flagi <code>penalty/own_goal</code> są tam zawsze <code>false</code>. Dlatego loader oznacza każdy rekord flagą
 kompletności strzelców, a wynikiem autorytatywnym zostaje FT.</p>
 
-<h2 id="model">Model i backtest</h2>
-<p><span class="next">Etap 4 — jeszcze nie rozpoczęty.</span> Ta sekcja celowo nie pokazuje żadnych liczb:
-wyniki modelu opublikujemy dopiero po prawdziwym backteście.</p>
+<h2 id="model">Model i backtest — pilotaż Premier League</h2>
+<p><span class="done">Etap 4 — pilot wykonany.</span> Poisson/Dixon-Coles (<code>src/model.py</code> v1) dla jednej ligi,
+run <code>53178836719</code> (raport <code>reports/model-53178836719</code>). Dane: 7393 rozegrane mecze ligowe
+(2007-08-11…2026-12-29); test walk-forward <code>n=6393</code> (2010-02-07…2026-12-29), wszystkie z kursami
+<code>be_odds</code>. Protokół: predykcje grupowane datami, trening wyłącznie na meczach sprzed daty meczu
+(okno rosnące, <code>min_train=1000</code>, refit co 100 predykcji, 64 refity); atak/obrona osobno dla domu i wyjazdu;
+korekta Dixona-Colesa <code>rho=-0.05</code> w ostatnim ficie (bazy 1,449/1,148 gola). 105 predykcji dotyczyło drużyny
+spoza treningu (beniaminek = parametry neutralne).</p>
+<div class="tablewrap"><table>
+  <tr><th>Predykcja 1X2</th><th>n</th><th>Log-loss ↓</th><th>Brier ↓</th><th>Accuracy</th></tr>
+  <tr><td>Model Poisson/Dixon-Coles</td><td>6393</td><td>1,0120</td><td>0,5997</td><td>51,2%</td></tr>
+  <tr><td>Baseline: częstości 1X2 z treningu</td><td>6393</td><td>1,0674</td><td>0,6454</td><td>44,8%</td></tr>
+  <tr><td>Rynek: prawdopodobieństwa po devig <code>be_odds</code></td><td>6393</td><td>0,9641</td><td>0,5717</td><td>54,5%</td></tr>
+</table></div>
 <ul>
-  <li><b>Pilotaż jednej ligi:</b> Poisson / Dixon-Coles na rekordach znormalizowanych — wyłącznie pola pojedynczego meczu (HT/FT, strzelcy, kursy), bez xG, składów i źródeł zewnętrznych.</li>
-  <li><b>Walk-forward:</b> każda predykcja tylko na danych wcześniejszych niż mecz; bez wycieku z przyszłości.</li>
-  <li><b>Metryki:</b> log-loss, kalibracja, EV/CLV i ROI — zawsze razem z liczbą prób <code>n</code>. Dopóki backtest nie powstanie, tu nie ma wyników do pokazania.</li>
+  <li><b>Kalibracja decylowa 1X2</b> jest bliska diagonali (np. dla „1”: najniższy decyl pred 15,6% wobec rzeczywistych 21,9%;
+  najwyższy 77,5% wobec 75,7%) — model nieznacznie niedoszacowuje małych prawdopodobieństw. Pełne tabele (też BTTS/over 2,5) są w raporcie.</li>
+  <li><b>Rynki z macierzy wyników:</b> BTTS log-loss modelu 0,7037 wobec baseline’u 0,6926; over 2,5: 0,6948 wobec 0,6916 (<code>n=6393</code>) —
+  tu pilot nie ma przewagi. Średnie gole predykowane 1,540/1,180 wobec rzeczywistych 1,555/1,241 (dom/wyjazd).</li>
+  <li><b>Zakłady hipotetyczne (flat 1u, edge vs devig ≥ 0,05):</b> 3932 zakłady, trafień 1303 (33,1%), średni kurs 3,621,
+  zysk −512,56u, <b>ROI −13,04%</b>. Moment zapisu kursów <code>be_odds</code> w rekordzie nie jest znany, więc to symulacja na kursach
+  z archiwum, nie dowód EV przedmeczowego; CLV niedostępny (brak osobnych kursów zamknięcia). Wniosek pilotażu: prosty Poisson
+  bije baseline częstości, ale przegrywa z rynkiem — żadnej przewagi nie ogłaszamy.</li>
+  <li><b>Ograniczenia v1:</b> brak wag czasowych (decay), jedno okno rosnące 2007–2026, jedna liga. Rozbicie per rok w raporcie:
+  model lepszy od baseline’u w każdym roku poza 2026, gorszy od rynku w każdym roku.</li>
 </ul>
 
 <h2 id="automatyzacja">Automatyzacja</h2>
@@ -457,6 +475,9 @@ wyniki modelu opublikujemy dopiero po prawdziwym backteście.</p>
       <td>Domyślnie dry-run; zapis tylko przy <code>write=true</code> i zerowej liczbie odrzuceń; źródła read-only</td></tr>
   <tr><td><a href="https://github.com/adistgai/001/actions/workflows/analyses.yml">Analyses distributions</a></td>
       <td>Rozkłady z <code>normalized/v1/</code> per kraj i liga (raport do brancha <code>reports/analyses-…</code>)</td>
+      <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/model.yml">Model pilot Poisson/Dixon-Coles</a></td>
+      <td>Pilot walk-forward jednej ligi z <code>normalized/v1/</code> (raport do brancha <code>reports/model-…</code>)</td>
       <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
 </table></div>
 <p class="muted">Docelowy łańcuch: sonda → loader dry-run → potwierdzony zapis → analizy → model/backtest → raporty na tej stronie.</p>
@@ -492,7 +513,9 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
   <li><b>Duplikaty:</b> zachowane i oznaczone w <code>normalized/v1/</code> (<code>duplicate</code>, <code>duplicate_index</code>,
   <code>duplicate_group_size</code>). Otwarta decyzja na przyszłość: przy analizach per liga deduplikować do jednego rekordu
   z kanoniczną ligą, czy liczyć wszystkie kopie z flagą grupy.</li>
-  <li>Potem model Poisson/Dixon-Coles z walk-forward i backtestem (etap 4) oraz automatyczny dashboard z raportów.</li>
+  <li><span class="done">Wykonane:</span> pilotaż modelu Poisson/Dixon-Coles (etap 4) dla Premier League z walk-forward — wynik
+  uczciwie raportowany w sekcji „Model i backtest” (bez przewagi nad rynkiem). Dalej: decyzja o rozszerzeniu pilotażu
+  (kolejne ligi, decay czasowy, kursy z znanym momentem zapisu dla prawdziwego EV/CLV) oraz automatyczny dashboard z raportów.</li>
 </ol>
 
 <h2 id="linki">Linki</h2>
@@ -510,7 +533,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V011 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V012 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera danych meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>. Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
 </footer>
