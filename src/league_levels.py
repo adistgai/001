@@ -49,6 +49,8 @@ _KNOWN_RAW: dict[tuple[str, str], int] = {
     ("usa", "MLS Next Pro"): 3,
     # Cypr: jedna liga w archiwum
     ("cyprus", "Cyprus League"): 1,
+    # Holandia: Eredivisie to poziom 1 (reguła nazw top-lig), Eerste Divisie to poziom 2.
+    ("netherlands", "Eerste Divisie"): 2,
 }
 
 _ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
@@ -56,6 +58,8 @@ _ROMAN = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5}
 # Dokładne nazwy lig najwyższego poziomu dla krajów spoza jawnej mapy.
 _TOP_LEAGUE_NAMES = {
     "premier league",
+    "laliga",
+    "liga mx",
     "ekstraklasa",
     "primera division",
     "serie a",
@@ -123,6 +127,12 @@ def level_for_league(country_slug: str, league: str | None) -> int | None:
         return int(match.group(1))
     if norm in {"super league", "super lig", "premiership", "j league", "allsvenskan", "eliteserien"}:
         return 1
+    match = re.match(r"laliga(\d+)$", norm)
+    if match:
+        return int(match.group(1))
+    match = re.search(r"\blig(?:ue)?\s+(\d+)$", norm)
+    if match:
+        return int(match.group(1))
 
     if norm in _TOP_LEAGUE_NAMES:
         return 1
