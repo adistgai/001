@@ -11,6 +11,9 @@ Zasady (patrz .claude/skills/tigris-match-archive/SKILL.md):
   (wynik FT/HT, strzelcy z `goals`, kursy `odds_/be_/op_/by_book`, kontekst meczu).
   Pełna lista strzelców jest oznaczana flagą kompletności względem FT
   (`exact`/`partial`/`missing`/`unplayed`) — FT pozostaje wynikiem autorytatywnym.
+- Duplikaty `match_id` (ten sam `source:source_match_id`) są zachowywane
+  i oznaczane (`duplicate`, `duplicate_index`, `duplicate_group_size`) — nie odrzucamy ich;
+  odrzucane są tylko rekordy niespełniające QC schematu/wyników.
 
 Przykłady::
 
@@ -317,6 +320,10 @@ def canonicalize_record(
         "clean_sheet_home": (ft_away == 0) if played else None,
         "clean_sheet_away": (ft_home == 0) if played else None,
         "goals": goals,
+        # Domyślnie brak duplikatu; load_country_payload oznacza grupy po całym pliku.
+        "duplicate": False,
+        "duplicate_index": 0,
+        "duplicate_group_size": 1,
         "scorers_completeness": scorer_completeness,
         "missing_goals_vs_ft": missing_goals,
         "first_goal": goals[0] if goals else None,
@@ -375,15 +382,24 @@ def load_country_payload(
                 rejection_reasons[_short_reason(error)] += 1
             continue
         match_id = canonical["match_id"]
-        if match_id in seen_ids:
-            rejected += 1
-            rejection_reasons["duplicate_match_id"] += 1
-            if len(duplicate_ids) < 20:
-                duplicate_ids.append(match_id)
-            continue
+        if match_id in seen_ids and match_id not in duplicate_ids and len(duplicate_ids) < 20:
+            duplicate_ids.append(match_id)
         seen_ids.add(match_id)
         completeness[str(canonical["scorers_completeness"])] += 1
         canonical_records.append(canonical)
+
+    # Duplikaty zostają zachowane (decyzja użytkownika z 2027-01-01): oznaczamy je
+    # zamiast odrzucać. Pierwszy rekord grupy: duplicate=False; kolejne kopie: True.
+    group_counts = Counter(rec["match_id"] for rec in canonical_records)
+    seen_counts: Counter[str] = Counter()
+    for rec in canonical_records:
+        idx = seen_counts[rec["match_id"]]
+        seen_counts[rec["match_id"]] += 1
+        rec["duplicate"] = idx > 0
+        rec["duplicate_index"] = idx
+        rec["duplicate_group_size"] = group_counts[rec["match_id"]]
+    duplicate_groups = sum(1 for size in group_counts.values() if size > 1)
+    duplicate_extra = sum(size - 1 for size in group_counts.values() if size > 1)
 
     count_field = payload.get("count")
     envelope: dict[str, Any] = {
@@ -409,6 +425,9 @@ def load_country_payload(
         "rejection_reasons": dict(sorted(rejection_reasons.items())),
         "warning_reasons": dict(sorted(warning_reasons.items())),
         "scorers_completeness": dict(sorted(completeness.items())),
+        "duplicate_groups": duplicate_groups,
+        "duplicate_extra_records": duplicate_extra,
+        "duplicate_marked_records": duplicate_extra,
         "duplicate_match_ids_sample": duplicate_ids,
         "output_key": f"{OUTPUT_PREFIX}{country_slug}.json",
     }
@@ -513,6 +532,11 @@ def format_loader_text(report: Mapping[str, Any]) -> str:
             f"written={country.get('written', False)}"
         )
         lines.append(f"    scorers_completeness: {country['scorers_completeness']}")
+        if country.get("duplicate_extra_records"):
+            lines.append(
+                f"    duplicates: groups={country.get('duplicate_groups')}, "
+                f"extra_records={country['duplicate_extra_records']} (marked, kept)"
+            )
         if country["rejection_reasons"]:
             lines.append(f"    rejection_reasons: {country['rejection_reasons']}")
         if country["warning_reasons"]:

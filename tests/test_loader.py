@@ -223,6 +223,9 @@ def test_load_country_payload_envelope_and_report():
     assert envelope["manifest_entry"]["origin"] == "local-de"
     assert envelope["source_sha256"]
     assert report["accepted"] == 1 and report["rejected"] == 0
+    assert report["duplicate_groups"] == 0 and report["duplicate_extra_records"] == 0
+    assert envelope["matches"][0]["duplicate"] is False
+    assert envelope["matches"][0]["duplicate_group_size"] == 1
     assert report["count_field_matches"] is True
     assert report["output_key"] == "normalized/v1/poland.json"
 
@@ -247,18 +250,27 @@ def test_run_loader_write_mode_puts_normalized():
     assert envelope["matches"][0]["match_id"] == "betexplorer:fqfqzrGM"
 
 
-def test_run_loader_rejects_duplicates_and_skips_write():
+def test_run_loader_keeps_duplicates_marked():
     duplicate = record_copy()
     client = make_client(records=[SAMPLE_RECORD, duplicate])
-    # count field celowo bez znaczenia; liczy loader (duplikat odrzucany)
+    # Decyzja użytkownika: duplikaty zostają zachowane i oznaczone, nie odrzucane.
     report = run_loader(client, "bucket", ["poland"], write=True)
     country = report["countries"][0]
-    assert report["ok"] is False
-    assert country["accepted"] == 1
-    assert country["rejected"] == 1
-    assert country["rejection_reasons"]["duplicate_match_id"] == 1
-    assert country.get("write_skipped_reason") == "rejected_records_present"
-    assert client.put_calls == []
+    assert report["ok"] is True
+    assert country["accepted"] == 2
+    assert country["rejected"] == 0
+    assert "duplicate_match_id" not in country["rejection_reasons"]
+    assert country["duplicate_groups"] == 1
+    assert country["duplicate_extra_records"] == 1
+    assert len(client.put_calls) == 1
+    envelope = json.loads(client.put_calls[0][2].decode("utf-8"))
+    first, second = envelope["matches"]
+    assert first["duplicate"] is False
+    assert first["duplicate_index"] == 0
+    assert first["duplicate_group_size"] == 2
+    assert second["duplicate"] is True
+    assert second["duplicate_index"] == 1
+    assert second["duplicate_group_size"] == 2
 
 
 def test_derive_country_slugs_excludes_provenance():
