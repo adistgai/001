@@ -1,0 +1,470 @@
+Model pilotaz DAWID — batch lig (normalized/v1) Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  specs: england:Premier League, germany:Bundesliga, spain:LaLiga, italy:Serie A, france:Ligue 1
+  summary:
+    [england:Premier League] test_n=6393, model_ll=1.012, baseline_ll=1.0674, book_ll=0.9641, bets=3932, roi=-13.04%
+    [germany:Bundesliga] test_n=4940, model_ll=1.0135, baseline_ll=1.0671, book_ll=0.9817, bets=2847, roi=-4.89%
+    [spain:LaLiga] test_n=6392, model_ll=0.9804, baseline_ll=1.0603, book_ll=0.9528, bets=3633, roi=-9.94%
+    [italy:Serie A] test_n=6378, model_ll=1.0027, baseline_ll=1.0761, book_ll=0.961, bets=3860, roi=-13.77%
+    [france:Ligue 1] test_n=6036, model_ll=1.0368, baseline_ll=1.0729, book_ll=0.9935, bets=3588, roi=-9.98%
+
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: england / Premier League
+  source_key: mecze/england.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=7393 [2007-08-11..2026-12-29], test_n=6393 [2010-02-07..2026-12-29], with_odds=6393, unseen_team_predictions=105
+  model_1x2: n=6393, log_loss=1.012, brier=0.5997, accuracy=51.2%
+  baseline_freq_1x2: n=6393, log_loss=1.0674, brier=0.6454, accuracy=44.8%
+  book_devig_1x2: n=6393, log_loss=0.9641, brier=0.5717, accuracy=54.5%
+  model_on_odds_subset: n=6393, log_loss=1.012, brier=0.5997, accuracy=51.2%
+  expected_goals: pred_home=1.54 actual_home=1.555, pred_away=1.18 actual_away=1.241
+  btts: model_log_loss=0.7037, baseline_log_loss=0.6926 (n=6393)
+  over25: model_log_loss=0.6948, baseline_log_loss=0.6916 (n=6393)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=640, pred=0.1562, actual=0.2188
+    1x2_1 bin2: n=640, pred=0.239, actual=0.2562
+    1x2_1 bin3: n=640, pred=0.3084, actual=0.3516
+    1x2_1 bin4: n=639, pred=0.3663, actual=0.3599
+    1x2_1 bin5: n=639, pred=0.4155, actual=0.3928
+    1x2_1 bin6: n=639, pred=0.4635, actual=0.4757
+    1x2_1 bin7: n=639, pred=0.518, actual=0.4648
+    1x2_1 bin8: n=639, pred=0.5835, actual=0.5524
+    1x2_1 bin9: n=639, pred=0.6701, actual=0.6495
+    1x2_1 bin10: n=639, pred=0.7752, actual=0.7574
+    1x2_X bin1: n=640, pred=0.1496, actual=0.1453
+    1x2_X bin2: n=640, pred=0.1996, actual=0.1859
+    1x2_X bin3: n=640, pred=0.2253, actual=0.2281
+    1x2_X bin4: n=639, pred=0.2399, actual=0.2441
+    1x2_X bin5: n=639, pred=0.2511, actual=0.216
+    1x2_X bin6: n=639, pred=0.2602, actual=0.2723
+    1x2_X bin7: n=639, pred=0.2686, actual=0.2754
+    1x2_X bin8: n=639, pred=0.2785, actual=0.2817
+    1x2_X bin9: n=639, pred=0.2906, actual=0.2692
+    1x2_X bin10: n=639, pred=0.3243, actual=0.3192
+    1x2_2 bin1: n=640, pred=0.0674, actual=0.0984
+    1x2_2 bin2: n=640, pred=0.1214, actual=0.1672
+    1x2_2 bin3: n=640, pred=0.1712, actual=0.2047
+    1x2_2 bin4: n=639, pred=0.2183, actual=0.2441
+    1x2_2 bin5: n=639, pred=0.2616, actual=0.2598
+    1x2_2 bin6: n=639, pred=0.3028, actual=0.3036
+    1x2_2 bin7: n=639, pred=0.3492, actual=0.349
+    1x2_2 bin8: n=639, pred=0.4104, actual=0.3818
+    1x2_2 bin9: n=639, pred=0.5014, actual=0.4804
+    1x2_2 bin10: n=639, pred=0.6152, actual=0.5962
+    btts bin1: n=640, pred=0.3301, actual=0.4922
+    btts bin2: n=640, pred=0.4298, actual=0.4828
+    btts bin3: n=640, pred=0.4599, actual=0.4953
+    btts bin4: n=639, pred=0.4823, actual=0.5415
+    btts bin5: n=639, pred=0.5008, actual=0.5227
+    btts bin6: n=639, pred=0.5181, actual=0.5008
+    btts bin7: n=639, pred=0.5362, actual=0.5274
+    btts bin8: n=639, pred=0.5566, actual=0.543
+    btts bin9: n=639, pred=0.5798, actual=0.5665
+    btts bin10: n=639, pred=0.6319, actual=0.5743
+    over25 bin1: n=640, pred=0.3176, actual=0.4453
+    over25 bin2: n=640, pred=0.4111, actual=0.4766
+    over25 bin3: n=640, pred=0.4485, actual=0.5359
+    over25 bin4: n=639, pred=0.4763, actual=0.5149
+    over25 bin5: n=639, pred=0.4999, actual=0.5055
+    over25 bin6: n=639, pred=0.5222, actual=0.5446
+    over25 bin7: n=639, pred=0.5442, actual=0.5728
+    over25 bin8: n=639, pred=0.5679, actual=0.5477
+    over25 bin9: n=639, pred=0.5966, actual=0.5931
+    over25 bin10: n=639, pred=0.6741, actual=0.6354
+  betting_hypothetical_flat1u: bets=3932, wins=1303, hit=33.1%, mean_odds=3.621, profit_units=-512.56, ROI=-13.04% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=330, model_ll=1.0131, baseline_ll=1.0617, book_ll=0.9922 (n_odds=330), bets=210, roi=-11.18%
+    2011: n=377, model_ll=1.0038, baseline_ll=1.0671, book_ll=0.974 (n_odds=377), bets=249, roi=-12.92%
+    2012: n=391, model_ll=1.0132, baseline_ll=1.063, book_ll=0.983 (n_odds=391), bets=234, roi=-12.64%
+    2013: n=372, model_ll=0.977, baseline_ll=1.0717, book_ll=0.9537 (n_odds=372), bets=188, roi=-8.04%
+    2014: n=380, model_ll=0.9742, baseline_ll=1.0618, book_ll=0.9511 (n_odds=380), bets=217, roi=-5.71%
+    2015: n=380, model_ll=1.0434, baseline_ll=1.0786, book_ll=1.0139 (n_odds=380), bets=208, roi=-16.22%
+    2016: n=378, model_ll=0.9866, baseline_ll=1.0619, book_ll=0.9545 (n_odds=378), bets=221, roi=-15.94%
+    2017: n=401, model_ll=1.0436, baseline_ll=1.0583, book_ll=0.9241 (n_odds=401), bets=234, roi=-25.23%
+    2018: n=371, model_ll=0.9563, baseline_ll=1.0578, book_ll=0.9226 (n_odds=371), bets=227, roi=-12.49%
+    2019: n=379, model_ll=0.9839, baseline_ll=1.0554, book_ll=0.9485 (n_odds=379), bets=212, roi=-9.25%
+    2020: n=336, model_ll=1.0046, baseline_ll=1.0781, book_ll=0.9926 (n_odds=336), bets=213, roi=14.96%
+    2021: n=408, model_ll=1.0333, baseline_ll=1.0844, book_ll=0.9612 (n_odds=408), bets=256, roi=-6.14%
+    2022: n=361, model_ll=0.9842, baseline_ll=1.059, book_ll=0.9475 (n_odds=361), bets=224, roi=-16.25%
+    2023: n=412, model_ll=1.0211, baseline_ll=1.043, book_ll=0.9478 (n_odds=412), bets=289, roi=-11.13%
+    2024: n=372, model_ll=1.0026, baseline_ll=1.0818, book_ll=0.9322 (n_odds=372), bets=243, roi=-37.67%
+    2025: n=378, model_ll=1.0179, baseline_ll=1.0651, book_ll=0.9557 (n_odds=378), bets=262, roi=-11.65%
+    2026: n=367, model_ll=1.1407, baseline_ll=1.1002, book_ll=1.0454 (n_odds=367), bets=245, roi=-20.16%
+  latest_fit: fits=64, rho=-0.05, base_home=1.449, base_away=1.148, home_adv_log=0.233, train_n=7379 [2007-08-11..2026-12-20], teams=44
+    top_attack_home: [('Manchester City', 0.621), ('Liverpool', 0.48), ('Arsenal', 0.448)]
+    top_attack_away: [('Manchester City', 0.542), ('Liverpool', 0.493), ('Arsenal', 0.474)]
+    weakest_defence_home: [('Coventry', 0.596), ('Derby', 0.541), ('Ipswich', 0.421)]
+    weakest_defence_away: [('Luton', 0.373), ('Derby', 0.359), ('Reading', 0.235)]
+OK: True
+
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: germany / Bundesliga
+  source_key: mecze/germany.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=5940 [2007-08-10..2026-12-20], test_n=4940 [2010-10-30..2026-12-20], with_odds=4931, unseen_team_predictions=104
+  model_1x2: n=4940, log_loss=1.0135, brier=0.6054, accuracy=50.4%
+  baseline_freq_1x2: n=4940, log_loss=1.0671, brier=0.6452, accuracy=44.8%
+  book_devig_1x2: n=4931, log_loss=0.9817, brier=0.5844, accuracy=52.4%
+  model_on_odds_subset: n=4931, log_loss=1.0135, brier=0.6054, accuracy=50.4%
+  expected_goals: pred_home=1.642 actual_home=1.7, pred_away=1.29 actual_away=1.337
+  btts: model_log_loss=0.6836, baseline_log_loss=0.6827 (n=4940)
+  over25: model_log_loss=0.6807, baseline_log_loss=0.6788 (n=4940)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=494, pred=0.16, actual=0.2348
+    1x2_1 bin2: n=494, pred=0.2718, actual=0.2632
+    1x2_1 bin3: n=494, pred=0.3365, actual=0.3664
+    1x2_1 bin4: n=494, pred=0.385, actual=0.4231
+    1x2_1 bin5: n=494, pred=0.4269, actual=0.417
+    1x2_1 bin6: n=494, pred=0.4681, actual=0.415
+    1x2_1 bin7: n=494, pred=0.5041, actual=0.4696
+    1x2_1 bin8: n=494, pred=0.553, actual=0.5263
+    1x2_1 bin9: n=494, pred=0.6237, actual=0.6113
+    1x2_1 bin10: n=494, pred=0.7525, actual=0.7571
+    1x2_X bin1: n=494, pred=0.1533, actual=0.1478
+    1x2_X bin2: n=494, pred=0.2081, actual=0.2126
+    1x2_X bin3: n=494, pred=0.2267, actual=0.2389
+    1x2_X bin4: n=494, pred=0.2387, actual=0.2834
+    1x2_X bin5: n=494, pred=0.2476, actual=0.253
+    1x2_X bin6: n=494, pred=0.2551, actual=0.2247
+    1x2_X bin7: n=494, pred=0.2627, actual=0.2571
+    1x2_X bin8: n=494, pred=0.271, actual=0.2632
+    1x2_X bin9: n=494, pred=0.2813, actual=0.2976
+    1x2_X bin10: n=494, pred=0.3035, actual=0.2692
+    1x2_2 bin1: n=494, pred=0.0866, actual=0.0992
+    1x2_2 bin2: n=494, pred=0.1555, actual=0.1579
+    1x2_2 bin3: n=494, pred=0.2034, actual=0.2247
+    1x2_2 bin4: n=494, pred=0.2398, actual=0.2753
+    1x2_2 bin5: n=494, pred=0.2703, actual=0.2895
+    1x2_2 bin6: n=494, pred=0.3024, actual=0.2976
+    1x2_2 bin7: n=494, pred=0.3406, actual=0.2895
+    1x2_2 bin8: n=494, pred=0.3916, actual=0.3988
+    1x2_2 bin9: n=494, pred=0.4656, actual=0.4615
+    1x2_2 bin10: n=494, pred=0.6146, actual=0.5749
+    btts bin1: n=494, pred=0.4084, actual=0.4919
+    btts bin2: n=494, pred=0.4805, actual=0.5506
+    btts bin3: n=494, pred=0.5089, actual=0.5587
+    btts bin4: n=494, pred=0.5302, actual=0.5162
+    btts bin5: n=494, pred=0.5491, actual=0.581
+    btts bin6: n=494, pred=0.5677, actual=0.5729
+    btts bin7: n=494, pred=0.5857, actual=0.5729
+    btts bin8: n=494, pred=0.6055, actual=0.6053
+    btts bin9: n=494, pred=0.6294, actual=0.6377
+    btts bin10: n=494, pred=0.6748, actual=0.6437
+    over25 bin1: n=494, pred=0.3855, actual=0.5223
+    over25 bin2: n=494, pred=0.4605, actual=0.5162
+    over25 bin3: n=494, pred=0.4949, actual=0.5061
+    over25 bin4: n=494, pred=0.5231, actual=0.5607
+    over25 bin5: n=494, pred=0.5488, actual=0.5992
+    over25 bin6: n=494, pred=0.5704, actual=0.6235
+    over25 bin7: n=494, pred=0.5921, actual=0.6194
+    over25 bin8: n=494, pred=0.6166, actual=0.6275
+    over25 bin9: n=494, pred=0.6483, actual=0.6235
+    over25 bin10: n=494, pred=0.7116, actual=0.6599
+  betting_hypothetical_flat1u: bets=2847, wins=973, hit=34.2%, mean_odds=3.532, profit_units=-139.21, ROI=-4.89% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=71, model_ll=1.1033, baseline_ll=1.0415, book_ll=1.0107 (n_odds=71), bets=49, roi=-19.0%
+    2011: n=307, model_ll=1.0694, baseline_ll=1.0617, book_ll=1.0194 (n_odds=307), bets=189, roi=-9.71%
+    2012: n=306, model_ll=1.0563, baseline_ll=1.071, book_ll=0.9912 (n_odds=306), bets=196, roi=-17.6%
+    2013: n=305, model_ll=0.9849, baseline_ll=1.0726, book_ll=0.964 (n_odds=305), bets=180, roi=1.93%
+    2014: n=307, model_ll=1.0078, baseline_ll=1.0555, book_ll=0.9826 (n_odds=307), bets=182, roi=-10.54%
+    2015: n=306, model_ll=1.0258, baseline_ll=1.0615, book_ll=0.9815 (n_odds=306), bets=174, roi=-15.88%
+    2016: n=297, model_ll=1.0174, baseline_ll=1.0619, book_ll=0.9908 (n_odds=297), bets=166, roi=-2.92%
+    2017: n=315, model_ll=1.0133, baseline_ll=1.0596, book_ll=0.9948 (n_odds=315), bets=163, roi=-3.64%
+    2018: n=306, model_ll=1.0018, baseline_ll=1.0639, book_ll=0.9978 (n_odds=306), bets=166, roi=8.22%
+    2019: n=306, model_ll=0.9881, baseline_ll=1.0619, book_ll=0.974 (n_odds=306), bets=164, roi=20.16%
+    2020: n=270, model_ll=1.016, baseline_ll=1.1182, book_ll=0.9684 (n_odds=261), bets=141, roi=-26.48%
+    2021: n=342, model_ll=1.0065, baseline_ll=1.0466, book_ll=0.9709 (n_odds=342), bets=203, roi=3.71%
+    2022: n=288, model_ll=1.0117, baseline_ll=1.0639, book_ll=0.9946 (n_odds=288), bets=164, roi=4.15%
+    2023: n=314, model_ll=0.9765, baseline_ll=1.0546, book_ll=0.9618 (n_odds=314), bets=183, roi=2.37%
+    2024: n=297, model_ll=1.0073, baseline_ll=1.0797, book_ll=0.9544 (n_odds=297), bets=180, roi=-28.03%
+    2025: n=306, model_ll=1.0184, baseline_ll=1.0943, book_ll=0.9904 (n_odds=306), bets=178, roi=6.17%
+    2026: n=297, model_ll=0.9956, baseline_ll=1.0613, book_ll=0.963 (n_odds=297), bets=169, roi=-6.82%
+  latest_fit: fits=49, rho=-0.1, base_home=1.492, base_away=1.183, home_adv_log=0.232, train_n=5886 [2007-08-10..2026-11-01], teams=37
+    top_attack_home: [('Elversberg', 0.883), ('Bayern Munich', 0.734), ('Dortmund', 0.505)]
+    top_attack_away: [('Bayern Munich', 0.683), ('Dortmund', 0.482), ('RB Leipzig', 0.443)]
+    weakest_defence_home: [('Holstein Kiel', 0.497), ('Paderborn', 0.381), ('Greuther Furth', 0.344)]
+    weakest_defence_away: [('Holstein Kiel', 0.241), ('Greuther Furth', 0.184), ('Braunschweig', 0.173)]
+OK: True
+
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: spain / LaLiga
+  source_key: mecze/spain.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=7392 [2007-08-25..2026-12-21], test_n=6392 [2010-03-06..2026-12-21], with_odds=6392, unseen_team_predictions=97
+  model_1x2: n=6392, log_loss=0.9804, brier=0.582, accuracy=52.6%
+  baseline_freq_1x2: n=6392, log_loss=1.0603, brier=0.6399, accuracy=46.6%
+  book_devig_1x2: n=6392, log_loss=0.9528, brier=0.5645, accuracy=54.7%
+  model_on_odds_subset: n=6392, log_loss=0.9804, brier=0.582, accuracy=52.6%
+  expected_goals: pred_home=1.583 actual_home=1.546, pred_away=1.144 actual_away=1.136
+  btts: model_log_loss=0.7019, baseline_log_loss=0.6931 (n=6392)
+  over25: model_log_loss=0.6872, baseline_log_loss=0.6933 (n=6392)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=640, pred=0.1498, actual=0.1688
+    1x2_1 bin2: n=640, pred=0.2857, actual=0.2953
+    1x2_1 bin3: n=639, pred=0.3528, actual=0.349
+    1x2_1 bin4: n=639, pred=0.3956, actual=0.4085
+    1x2_1 bin5: n=639, pred=0.4355, actual=0.4351
+    1x2_1 bin6: n=639, pred=0.4766, actual=0.4742
+    1x2_1 bin7: n=639, pred=0.5204, actual=0.4679
+    1x2_1 bin8: n=639, pred=0.5738, actual=0.5649
+    1x2_1 bin9: n=639, pred=0.6535, actual=0.6745
+    1x2_1 bin10: n=639, pred=0.8163, actual=0.8263
+    1x2_X bin1: n=640, pred=0.1167, actual=0.1109
+    1x2_X bin2: n=640, pred=0.1854, actual=0.175
+    1x2_X bin3: n=639, pred=0.2163, actual=0.2316
+    1x2_X bin4: n=639, pred=0.2356, actual=0.2504
+    1x2_X bin5: n=639, pred=0.2497, actual=0.277
+    1x2_X bin6: n=639, pred=0.2602, actual=0.2754
+    1x2_X bin7: n=639, pred=0.2689, actual=0.2707
+    1x2_X bin8: n=639, pred=0.2779, actual=0.3067
+    1x2_X bin9: n=639, pred=0.2894, actual=0.313
+    1x2_X bin10: n=639, pred=0.3213, actual=0.2973
+    1x2_2 bin1: n=640, pred=0.0631, actual=0.0734
+    1x2_2 bin2: n=640, pred=0.141, actual=0.1219
+    1x2_2 bin3: n=639, pred=0.1873, actual=0.2034
+    1x2_2 bin4: n=639, pred=0.2231, actual=0.2332
+    1x2_2 bin5: n=639, pred=0.255, actual=0.2316
+    1x2_2 bin6: n=639, pred=0.2859, actual=0.2613
+    1x2_2 bin7: n=639, pred=0.321, actual=0.3067
+    1x2_2 bin8: n=639, pred=0.3654, actual=0.3521
+    1x2_2 bin9: n=639, pred=0.4357, actual=0.4272
+    1x2_2 bin10: n=639, pred=0.6427, actual=0.6182
+    btts bin1: n=640, pred=0.3477, actual=0.4781
+    btts bin2: n=640, pred=0.4264, actual=0.4672
+    btts bin3: n=639, pred=0.4525, actual=0.5211
+    btts bin4: n=639, pred=0.4734, actual=0.4601
+    btts bin5: n=639, pred=0.4905, actual=0.5243
+    btts bin6: n=639, pred=0.5069, actual=0.4977
+    btts bin7: n=639, pred=0.5254, actual=0.543
+    btts bin8: n=639, pred=0.5458, actual=0.5274
+    btts bin9: n=639, pred=0.5705, actual=0.5352
+    btts bin10: n=639, pred=0.6254, actual=0.5509
+    over25 bin1: n=640, pred=0.3009, actual=0.4109
+    over25 bin2: n=640, pred=0.3844, actual=0.4406
+    over25 bin3: n=639, pred=0.4226, actual=0.4163
+    over25 bin4: n=639, pred=0.4521, actual=0.4366
+    over25 bin5: n=639, pred=0.4783, actual=0.5008
+    over25 bin6: n=639, pred=0.5073, actual=0.5102
+    over25 bin7: n=639, pred=0.536, actual=0.4773
+    over25 bin8: n=639, pred=0.5743, actual=0.5258
+    over25 bin9: n=639, pred=0.6318, actual=0.5947
+    over25 bin10: n=639, pred=0.7447, actual=0.6792
+  betting_hypothetical_flat1u: bets=3633, wins=1300, hit=35.8%, mean_odds=3.433, profit_units=-361.06, ROI=-9.94% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=300, model_ll=0.9515, baseline_ll=1.0289, book_ll=0.9074 (n_odds=300), bets=201, roi=-27.17%
+    2011: n=380, model_ll=0.9993, baseline_ll=1.035, book_ll=0.9536 (n_odds=380), bets=229, roi=-8.95%
+    2012: n=390, model_ll=0.9598, baseline_ll=1.039, book_ll=0.9456 (n_odds=390), bets=202, roi=-12.56%
+    2013: n=380, model_ll=0.9766, baseline_ll=1.0516, book_ll=0.9318 (n_odds=380), bets=177, roi=-10.47%
+    2014: n=369, model_ll=0.9677, baseline_ll=1.0683, book_ll=0.9669 (n_odds=369), bets=204, roi=8.05%
+    2015: n=390, model_ll=0.9428, baseline_ll=1.054, book_ll=0.916 (n_odds=390), bets=211, roi=-15.26%
+    2016: n=370, model_ll=0.9515, baseline_ll=1.0513, book_ll=0.9284 (n_odds=370), bets=163, roi=-12.82%
+    2017: n=390, model_ll=0.9404, baseline_ll=1.0532, book_ll=0.9121 (n_odds=390), bets=193, roi=-6.08%
+    2018: n=380, model_ll=1.0261, baseline_ll=1.077, book_ll=0.9943 (n_odds=380), bets=203, roi=-13.49%
+    2019: n=391, model_ll=1.003, baseline_ll=1.0611, book_ll=0.977 (n_odds=391), bets=226, roi=-6.06%
+    2020: n=355, model_ll=1.0315, baseline_ll=1.0856, book_ll=1.0013 (n_odds=355), bets=233, roi=-3.58%
+    2021: n=407, model_ll=1.0063, baseline_ll=1.0895, book_ll=0.9725 (n_odds=407), bets=261, roi=-13.33%
+    2022: n=348, model_ll=0.9917, baseline_ll=1.0734, book_ll=0.968 (n_odds=348), bets=203, roi=0.43%
+    2023: n=410, model_ll=0.9853, baseline_ll=1.0557, book_ll=0.9696 (n_odds=410), bets=243, roi=-1.19%
+    2024: n=381, model_ll=0.9835, baseline_ll=1.0699, book_ll=0.9582 (n_odds=381), bets=245, roi=-15.78%
+    2025: n=370, model_ll=0.9712, baseline_ll=1.0674, book_ll=0.9388 (n_odds=370), bets=232, roi=-21.73%
+    2026: n=381, model_ll=0.9751, baseline_ll=1.06, book_ll=0.9498 (n_odds=381), bets=207, roi=-8.87%
+  latest_fit: fits=64, rho=-0.03, base_home=1.391, base_away=1.022, home_adv_log=0.308, train_n=7340 [2007-08-25..2026-11-20], teams=40
+    top_attack_home: [('Barcelona', 0.782), ('Real Madrid', 0.74), ('Atl. Madrid', 0.44)]
+    top_attack_away: [('Barcelona', 0.813), ('Real Madrid', 0.739), ('Atl. Madrid', 0.34)]
+    weakest_defence_home: [('Cordoba', 0.351), ('Xerez CD', 0.263), ('Tenerife', 0.253)]
+    weakest_defence_away: [('Numancia', 0.403), ('Tenerife', 0.364), ('Oviedo', 0.252)]
+OK: True
+
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: italy / Serie A
+  source_key: mecze/italy.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=7378 [2007-08-25..2026-12-20], test_n=6378 [2010-02-21..2026-12-20], with_odds=6376, unseen_team_predictions=78
+  model_1x2: n=6378, log_loss=1.0027, brier=0.5977, accuracy=51.7%
+  baseline_freq_1x2: n=6378, log_loss=1.0761, brier=0.6512, accuracy=43.5%
+  book_devig_1x2: n=6376, log_loss=0.961, brier=0.5707, accuracy=54.7%
+  model_on_odds_subset: n=6376, log_loss=1.0025, brier=0.5976, accuracy=51.7%
+  expected_goals: pred_home=1.504 actual_home=1.492, pred_away=1.184 actual_away=1.216
+  btts: model_log_loss=0.7089, baseline_log_loss=0.6916 (n=6378)
+  over25: model_log_loss=0.703, baseline_log_loss=0.6938 (n=6378)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=638, pred=0.1562, actual=0.1614
+    1x2_1 bin2: n=638, pred=0.257, actual=0.2414
+    1x2_1 bin3: n=638, pred=0.3166, actual=0.3166
+    1x2_1 bin4: n=638, pred=0.3703, actual=0.3433
+    1x2_1 bin5: n=638, pred=0.4197, actual=0.395
+    1x2_1 bin6: n=638, pred=0.4694, actual=0.4687
+    1x2_1 bin7: n=638, pred=0.5154, actual=0.5282
+    1x2_1 bin8: n=638, pred=0.5674, actual=0.5361
+    1x2_1 bin9: n=637, pred=0.6286, actual=0.6295
+    1x2_1 bin10: n=637, pred=0.7253, actual=0.7268
+    1x2_X bin1: n=638, pred=0.1688, actual=0.1928
+    1x2_X bin2: n=638, pred=0.2136, actual=0.221
+    1x2_X bin3: n=638, pred=0.2324, actual=0.2398
+    1x2_X bin4: n=638, pred=0.2452, actual=0.2759
+    1x2_X bin5: n=638, pred=0.255, actual=0.2571
+    1x2_X bin6: n=638, pred=0.2624, actual=0.2931
+    1x2_X bin7: n=638, pred=0.2693, actual=0.2618
+    1x2_X bin8: n=638, pred=0.2767, actual=0.2492
+    1x2_X bin9: n=637, pred=0.2865, actual=0.2904
+    1x2_X bin10: n=637, pred=0.3192, actual=0.303
+    1x2_2 bin1: n=638, pred=0.0916, actual=0.094
+    1x2_2 bin2: n=638, pred=0.1478, actual=0.1426
+    1x2_2 bin3: n=638, pred=0.1865, actual=0.1614
+    1x2_2 bin4: n=638, pred=0.2226, actual=0.2179
+    1x2_2 bin5: n=638, pred=0.2582, actual=0.2743
+    1x2_2 bin6: n=638, pred=0.3002, actual=0.3088
+    1x2_2 bin7: n=638, pred=0.347, actual=0.3119
+    1x2_2 bin8: n=638, pred=0.4039, actual=0.4451
+    1x2_2 bin9: n=637, pred=0.475, actual=0.4961
+    1x2_2 bin10: n=637, pred=0.614, actual=0.6185
+    btts bin1: n=638, pred=0.3355, actual=0.4843
+    btts bin2: n=638, pred=0.4376, actual=0.5172
+    btts bin3: n=638, pred=0.467, actual=0.5063
+    btts bin4: n=638, pred=0.4873, actual=0.5125
+    btts bin5: n=638, pred=0.5053, actual=0.5266
+    btts bin6: n=638, pred=0.5235, actual=0.5549
+    btts bin7: n=638, pred=0.5394, actual=0.5298
+    btts bin8: n=638, pred=0.5565, actual=0.5423
+    btts bin9: n=637, pred=0.5773, actual=0.5746
+    btts bin10: n=637, pred=0.6201, actual=0.5495
+    over25 bin1: n=638, pred=0.318, actual=0.4624
+    over25 bin2: n=638, pred=0.4144, actual=0.4812
+    over25 bin3: n=638, pred=0.4496, actual=0.4953
+    over25 bin4: n=638, pred=0.4744, actual=0.4765
+    over25 bin5: n=638, pred=0.4942, actual=0.4875
+    over25 bin6: n=638, pred=0.5126, actual=0.5188
+    over25 bin7: n=638, pred=0.5327, actual=0.547
+    over25 bin8: n=638, pred=0.5537, actual=0.5188
+    over25 bin9: n=637, pred=0.5818, actual=0.5526
+    over25 bin10: n=637, pred=0.6545, actual=0.5714
+  betting_hypothetical_flat1u: bets=3860, wins=1195, hit=31.0%, mean_odds=3.747, profit_units=-531.45, ROI=-13.77% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=307, model_ll=1.0235, baseline_ll=1.047, book_ll=0.9708 (n_odds=307), bets=203, roi=-14.55%
+    2011: n=373, model_ll=1.0198, baseline_ll=1.0729, book_ll=0.992 (n_odds=371), bets=219, roi=-6.94%
+    2012: n=399, model_ll=1.046, baseline_ll=1.0593, book_ll=0.9958 (n_odds=399), bets=240, roi=-24.57%
+    2013: n=370, model_ll=1.029, baseline_ll=1.0637, book_ll=0.9568 (n_odds=370), bets=220, roi=-16.59%
+    2014: n=370, model_ll=1.0033, baseline_ll=1.0819, book_ll=0.9729 (n_odds=370), bets=216, roi=-9.61%
+    2015: n=389, model_ll=1.034, baseline_ll=1.0721, book_ll=1.0121 (n_odds=389), bets=253, roi=-2.69%
+    2016: n=388, model_ll=0.9711, baseline_ll=1.0538, book_ll=0.9391 (n_odds=388), bets=225, roi=-10.66%
+    2017: n=390, model_ll=0.9421, baseline_ll=1.0774, book_ll=0.8951 (n_odds=390), bets=246, roi=-16.54%
+    2018: n=382, model_ll=0.9557, baseline_ll=1.0732, book_ll=0.9102 (n_odds=382), bets=229, roi=-10.41%
+    2019: n=359, model_ll=1.0221, baseline_ll=1.0848, book_ll=0.9784 (n_odds=359), bets=215, roi=-14.98%
+    2020: n=348, model_ll=1.0132, baseline_ll=1.093, book_ll=0.9541 (n_odds=348), bets=210, roi=-26.77%
+    2021: n=431, model_ll=0.9796, baseline_ll=1.0753, book_ll=0.9146 (n_odds=431), bets=264, roi=-19.84%
+    2022: n=341, model_ll=0.998, baseline_ll=1.0891, book_ll=0.9682 (n_odds=341), bets=183, roi=-18.58%
+    2023: n=411, model_ll=1.0174, baseline_ll=1.0789, book_ll=0.991 (n_odds=411), bets=232, roi=-7.09%
+    2024: n=378, model_ll=1.0221, baseline_ll=1.1, book_ll=0.9694 (n_odds=378), bets=237, roi=-20.73%
+    2025: n=368, model_ll=1.0022, baseline_ll=1.094, book_ll=0.9741 (n_odds=368), bets=248, roi=-5.2%
+    2026: n=374, model_ll=0.9737, baseline_ll=1.076, book_ll=0.9491 (n_odds=374), bets=220, roi=-9.95%
+  latest_fit: fits=63, rho=-0.05, base_home=1.373, base_away=1.087, home_adv_log=0.234, train_n=7278 [2007-08-25..2026-10-12], teams=42
+    top_attack_home: [('Inter', 0.491), ('Juventus', 0.449), ('AS Roma', 0.445)]
+    top_attack_away: [('Inter', 0.501), ('AC Milan', 0.457), ('Napoli', 0.456)]
+    weakest_defence_home: [('Pescara', 0.469), ('Benevento', 0.449), ('Salernitana', 0.316)]
+    weakest_defence_away: [('Pisa', 0.354), ('Crotone', 0.326), ('Pescara', 0.314)]
+OK: True
+
+Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:
+  bucket: mecze-archiwum
+  country/league: france / Ligue 1
+  source_key: mecze/france.json
+  method: walk-forward po dacie (expanding, bez wycieku tego samego dnia), min_train=1000, refit_every=100, bet_min_edge=0.05, time_decay=None
+  data: eligible=7041 [2007-08-04..2026-12-13], test_n=6036 [2010-02-21..2026-12-13], with_odds=6036, unseen_team_predictions=82
+  model_1x2: n=6036, log_loss=1.0368, brier=0.6205, accuracy=48.4%
+  baseline_freq_1x2: n=6036, log_loss=1.0729, brier=0.6488, accuracy=44.2%
+  book_devig_1x2: n=6036, log_loss=0.9935, brier=0.5936, accuracy=51.5%
+  model_on_odds_subset: n=6036, log_loss=1.0368, brier=0.6205, accuracy=48.4%
+  expected_goals: pred_home=1.418 actual_home=1.479, pred_away=1.063 actual_away=1.151
+  btts: model_log_loss=0.7095, baseline_log_loss=0.6938 (n=6036)
+  over25: model_log_loss=0.6964, baseline_log_loss=0.6944 (n=6036)
+  calibration_deciles (mean_pred vs obs_freq):
+    1x2_1 bin1: n=604, pred=0.2007, actual=0.2285
+    1x2_1 bin2: n=604, pred=0.287, actual=0.3046
+    1x2_1 bin3: n=604, pred=0.3365, actual=0.3477
+    1x2_1 bin4: n=604, pred=0.3785, actual=0.4089
+    1x2_1 bin5: n=604, pred=0.4155, actual=0.4106
+    1x2_1 bin6: n=604, pred=0.4525, actual=0.4421
+    1x2_1 bin7: n=603, pred=0.4925, actual=0.4859
+    1x2_1 bin8: n=603, pred=0.5387, actual=0.5672
+    1x2_1 bin9: n=603, pred=0.5926, actual=0.5771
+    1x2_1 bin10: n=603, pred=0.7028, actual=0.6501
+    1x2_X bin1: n=604, pred=0.1878, actual=0.207
+    1x2_X bin2: n=604, pred=0.2382, actual=0.2401
+    1x2_X bin3: n=604, pred=0.2585, actual=0.2219
+    1x2_X bin4: n=604, pred=0.2711, actual=0.2632
+    1x2_X bin5: n=604, pred=0.2807, actual=0.2947
+    1x2_X bin6: n=604, pred=0.2896, actual=0.2682
+    1x2_X bin7: n=603, pred=0.2983, actual=0.267
+    1x2_X bin8: n=603, pred=0.3076, actual=0.2968
+    1x2_X bin9: n=603, pred=0.3194, actual=0.2902
+    1x2_X bin10: n=603, pred=0.3503, actual=0.3035
+    1x2_2 bin1: n=604, pred=0.0964, actual=0.1358
+    1x2_2 bin2: n=604, pred=0.153, actual=0.1623
+    1x2_2 bin3: n=604, pred=0.1866, actual=0.1987
+    1x2_2 bin4: n=604, pred=0.2158, actual=0.2169
+    1x2_2 bin5: n=604, pred=0.2458, actual=0.2798
+    1x2_2 bin6: n=604, pred=0.2774, actual=0.2781
+    1x2_2 bin7: n=603, pred=0.3133, actual=0.3416
+    1x2_2 bin8: n=603, pred=0.3565, actual=0.3632
+    1x2_2 bin9: n=603, pred=0.4174, actual=0.4179
+    1x2_2 bin10: n=603, pred=0.5409, actual=0.5323
+    btts bin1: n=604, pred=0.3175, actual=0.4735
+    btts bin2: n=604, pred=0.415, actual=0.5083
+    btts bin3: n=604, pred=0.4402, actual=0.5017
+    btts bin4: n=604, pred=0.458, actual=0.5298
+    btts bin5: n=604, pred=0.4739, actual=0.5149
+    btts bin6: n=604, pred=0.4899, actual=0.5232
+    btts bin7: n=603, pred=0.5052, actual=0.5041
+    btts bin8: n=603, pred=0.5218, actual=0.4975
+    btts bin9: n=603, pred=0.5458, actual=0.5837
+    btts bin10: n=603, pred=0.6032, actual=0.5124
+    over25 bin1: n=604, pred=0.2764, actual=0.4023
+    over25 bin2: n=604, pred=0.3529, actual=0.4156
+    over25 bin3: n=604, pred=0.3831, actual=0.4652
+    over25 bin4: n=604, pred=0.4078, actual=0.4421
+    over25 bin5: n=604, pred=0.4314, actual=0.4967
+    over25 bin6: n=604, pred=0.4546, actual=0.5116
+    over25 bin7: n=603, pred=0.4788, actual=0.4925
+    over25 bin8: n=603, pred=0.5067, actual=0.5224
+    over25 bin9: n=603, pred=0.5455, actual=0.5158
+    over25 bin10: n=603, pred=0.6339, actual=0.6086
+  betting_hypothetical_flat1u: bets=3588, wins=1124, hit=31.3%, mean_odds=3.693, profit_units=-358.09, ROI=-9.98% (edge>=0.05 vs devig)
+  betting_caveat: Symulacja hipotetyczna na kursach be_odds zapisanych w rekordzie; moment kursu nie jest znany w źródle, więc ROI nie jest dowodem przewagi dostępnej przed meczem.
+  CLV: available=False (brak osobnych kursów zamknięcia (jeden zestaw kursów w rekordzie))
+  period_breakdown (per rok kalendarzowy):
+    2010: n=323, model_ll=1.0831, baseline_ll=1.083, book_ll=1.0461 (n_odds=323), bets=186, roi=-12.01%
+    2011: n=382, model_ll=1.0411, baseline_ll=1.0689, book_ll=1.0215 (n_odds=382), bets=226, roi=-6.19%
+    2012: n=380, model_ll=1.0846, baseline_ll=1.0621, book_ll=1.0059 (n_odds=380), bets=231, roi=-18.97%
+    2013: n=378, model_ll=1.0728, baseline_ll=1.0719, book_ll=0.9983 (n_odds=378), bets=257, roi=-18.68%
+    2014: n=380, model_ll=1.038, baseline_ll=1.0686, book_ll=0.9921 (n_odds=380), bets=233, roi=-19.56%
+    2015: n=381, model_ll=1.0365, baseline_ll=1.0814, book_ll=1.0108 (n_odds=381), bets=208, roi=-1.11%
+    2016: n=378, model_ll=1.0285, baseline_ll=1.0511, book_ll=0.9922 (n_odds=378), bets=212, roi=3.54%
+    2017: n=383, model_ll=1.0247, baseline_ll=1.0626, book_ll=0.9503 (n_odds=383), bets=225, roi=-13.42%
+    2018: n=372, model_ll=1.0201, baseline_ll=1.0849, book_ll=0.9841 (n_odds=372), bets=221, roi=-15.62%
+    2019: n=390, model_ll=1.0092, baseline_ll=1.0523, book_ll=0.9864 (n_odds=390), bets=236, roi=2.06%
+    2020: n=260, model_ll=1.0473, baseline_ll=1.0954, book_ll=1.0026 (n_odds=260), bets=163, roi=-16.07%
+    2021: n=404, model_ll=1.053, baseline_ll=1.1038, book_ll=1.013 (n_odds=404), bets=240, roi=-18.6%
+    2022: n=354, model_ll=1.0155, baseline_ll=1.0748, book_ll=0.9581 (n_odds=354), bets=214, roi=-24.19%
+    2023: n=373, model_ll=1.0342, baseline_ll=1.0787, book_ll=0.9954 (n_odds=373), bets=222, roi=-14.41%
+    2024: n=291, model_ll=0.9927, baseline_ll=1.0829, book_ll=0.9883 (n_odds=291), bets=155, roi=15.26%
+    2025: n=317, model_ll=1.008, baseline_ll=1.0482, book_ll=0.9512 (n_odds=317), bets=198, roi=7.59%
+    2026: n=290, model_ll=1.0266, baseline_ll=1.0756, book_ll=0.9913 (n_odds=290), bets=161, roi=-8.57%
+  latest_fit: fits=60, rho=-0.07, base_home=1.359, base_away=0.924, home_adv_log=0.386, train_n=7005 [2007-08-04..2026-11-08], teams=43
+    top_attack_home: [('PSG', 0.601), ('Lyon', 0.415), ('Paris FC', 0.344)]
+    top_attack_away: [('PSG', 0.757), ('Lyon', 0.57), ('Marseille', 0.503)]
+    weakest_defence_home: [('Red Star', 3.0), ('GFC Ajaccio', 0.337), ('Metz', 0.3)]
+    weakest_defence_away: [('Troyes', 0.305), ('Rodez', 0.282), ('Arles-Avignon', 0.26)]
+OK: True
+OK: True
