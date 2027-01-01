@@ -1,0 +1,39 @@
+# Cloudflare Pages — automatyczny deploy po pushu na main
+#
+# WYMAGANE SEKRETY w GitHub (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   — token z uprawnieniem "Cloudflare Pages: Edit"
+#   CLOUDFLARE_ACCOUNT_ID  — 309311bb67710b869f8e964c596f6931
+#
+# Token tworzysz tutaj (NIE wklejaj go do czatu!):
+# https://dash.cloudflare.com/profile/api-tokens
+#   -> Create Token -> Custom token
+#   -> Permissions: Account > Cloudflare Pages > Edit
+#   -> Account Resources: Twoje konto
+#
+# Projekt Pages musi istnieć ALBO zostanie utworzony przy pierwszym deployu.
+
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy site/
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=moja-strona --branch=main

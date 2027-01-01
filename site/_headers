@@ -1,0 +1,15 @@
+# Nagłówki bezpieczeństwa i cache dla Cloudflare Pages
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+# HTML zawsze świeży
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Statyczne assety — długi cache (Cloudflare i tak unieważnia po deployu)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
