@@ -453,6 +453,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     if args.report_out:
+        Path(args.report_out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.report_out).write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
