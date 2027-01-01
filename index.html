@@ -74,7 +74,7 @@
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
-    <span>Loader: 122 kraje załadowane · 96 zapisanych do normalized/v1</span>
+    <span>Loader: wszystkie mecze zachowane · duplikaty oznaczone · normalized/v1: 122 kraje</span>
     <span>Analizy wstępne: Cypr (próbka)</span>
     <span>Model: etap 4</span>
   </div>
@@ -167,9 +167,11 @@ wystarczy wynik FT jako autorytatywny oraz flaga kompletności strzelców. Pełn
   <tr><td>Minuty i flagi</td><td>minuta zawsze string; 714 wpisów z czasem doliczonym (8,6%). <code>penalty</code> i <code>own_goal</code> zawsze <code>false</code> (0/8315) — dla CY nie traktujemy ich jako prawdziwych</td></tr>
   <tr><td>Kursy per bukmacher</td><td>6293 wpisy w <code>be_odds_by_book</code> u 4 bukmacherów — szczegóły poniżej; semantykę <code>odds_/be_/op_</code> rozstrzyga sonda v2 w pełnym skanie</td></tr>
 </table></div>
-<p class="muted">Loader v1 na tej podstawie oznacza każdy rekord flagą kompletności strzelców, a wynik FT zostawia
-autorytatywny. QC odrzuca m.in. brak drużyn/dat/<code>source_match_id</code>, niepełne/ujemne wyniki i HT&gt;FT
-oraz duplikaty <code>match_id</code>; zapis <code>normalized/v1</code> tylko przy zerowych odrzuceniach.</p>
+<p class="muted">Loader v1 oznacza każdy rekord flagą kompletności strzelców, a wynik FT zostawia autorytatywny.
+QC odrzuca m.in. brak drużyn/dat/<code>source_match_id</code>, niepełne/ujemne wyniki i HT&gt;FT.
+Duplikatów <code>match_id</code> nie odrzucamy: zostają zachowane i oznaczone
+(<code>duplicate=true</code> dla kopii, <code>duplicate_index</code>, <code>duplicate_group_size</code>);
+zapis <code>normalized/v1</code> tylko przy zerowych odrzuceniach QC.</p>
 </details>
 
 <h2 id="analizy">Analizy wstępne — rozkłady</h2>
@@ -250,7 +252,8 @@ dry-run w GitHub Actions. Przy każdym wykresie podajemy mianownik, liczebność
 <h2 id="analizy-pelne">Analizy pełne per kraj i QC loadera</h2>
 <p class="muted">Sonda v2 <code>--full-scan</code> (PL/EN/USA/CY) oraz loader dla <b>wszystkich 122 krajów</b> są wykonane.
 Raporty: branche <code>reports/inventory-53173217009</code>, <code>reports/loader-53173219822</code> (dry-run) i
-<code>reports/loader-53173480865</code> (zapis). Kompletność strzelców poniżej wg definicji loadera
+<code>reports/loader-53174858682</code> (zapis wszystkich krajów z oznaczeniami duplikatów; zastępuje wcześniejszy zapis 96 krajów).
+Kompletność strzelców poniżej wg definicji loadera
 (puste <code>goals[]</code> przy 0:0 liczy się jako <code>exact</code>).</p>
 <div class="tablewrap"><table>
   <tr><th>Kraj</th><th>Rekordy</th><th>Loader: przyjęte / odrzucone</th><th>Ligi</th><th>Strzelcy wg loadera (exact · partial · missing · unplayed)</th></tr>
@@ -260,17 +263,18 @@ Raporty: branche <code>reports/inventory-53173217009</code>, <code>reports/loade
   <tr><td>Cypr</td><td>4410</td><td>4410 / 0</td><td>1</td><td>2809 · 535 · 1022 · 44</td></tr>
 </table></div>
 <ul>
-  <li><b>Wszystkie kraje:</b> 915 549 rekordów załadowanych; przyjęto 911 224, odrzucono 4325 — wyłącznie
-  <code>duplicate_match_id</code> w 26 krajach (najwięcej Finlandia 1862, Hiszpania 1354, Włochy 412).
-  Bez odrzuceń: 96 krajów, w tym PL/EN/USA/CY. Błędów ładowania plików: brak.</li>
+  <li><b>Wszystkie kraje:</b> 915 549 rekordów zachowanych w <code>normalized/v1</code> (122 kraje), odrzuconych 0.
+  Duplikaty: 2663 grupy / 4325 kopii oznaczonych polami <code>duplicate</code>, <code>duplicate_index</code>,
+  <code>duplicate_group_size</code> (najwięcej kopii: Finlandia 1862, Hiszpania 1354, Włochy 412 — we wszystkich tych krajach
+  kopie to ten sam mecz pod innymi etykietami ligi). Błędów ładowania plików: brak.</li>
   <li><b>Duplikaty zweryfikowane polem po polu (2663 grupy, raport <code>reports/inventory-53174365128</code>):</b>
   zero grup identycznych w całości, ale we wszystkich grupach ta sama data, drużyny oraz wynik HT i FT.
   Różni się głównie <code>league</code> (wszystkie grupy), rzadziej <code>stage</code> (519 grup) i <code>match_url</code> (834 grupy);
   kursy różnią się tylko w 1 grupie. To ten sam mecz wpisany wielokrotnie pod różnymi etykietami ligi/etapu —
-  odrzucenie nadmiarowych kopii nie gubi odrębnych meczów ani wyników, ale etykieta ligi pierwszego rekordu
-  może wymagać kanonizacji przy deduplikacji.</li>
-  <li><b>Zapis <code>normalized/v1</code> wykonany</b> dla 96 czystych krajów; 26 krajów z duplikatami pominięto
-  (<code>write_skipped_reason=rejected_records_present</code>). Źródła w <code>mecze/</code> bez zmian.</li>
+  loader zachowuje wszystkie kopie i oznacza je (<code>duplicate=true</code>), więc żaden mecz ani wynik nie ginie;
+  otwarta zostaje tylko kanoniczna etykieta ligi, gdyby kiedyś deduplikować do jednego rekordu.</li>
+  <li><b>Zapis <code>normalized/v1</code> wykonany dla wszystkich 122 krajów</b> (run 53174858682: OK, 915 549 rekordów,
+  0 odrzuceń, duplikaty oznaczone). Źródła w <code>mecze/</code> bez zmian.</li>
   <li><b>Kursy (sonda v2):</b> <code>odds_*</code> = <code>be_odds_*</code> zawsze, gdy da się porównać (PL/EN/USA/CY: 100%).
   <code>be_odds_*</code> równe maksimum z <code>be_odds_by_book</code> tylko częściowo (PL 82%, EN 81%, USA 67%, CY 78%) —
   najlepszy kurs z listy bukmacherów często różni się od <code>be_odds_*</code>. <code>op_*</code> w tych czterech krajach
@@ -365,12 +369,12 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 <h2>Następne kroki</h2>
 <ol>
   <li><span class="done">Wykonane:</span> sonda v2 <code>--full-scan</code> PL/EN/USA/CY oraz loader dla wszystkich 122 krajów —
-  raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla 96 krajów bez odrzuceń.</li>
+  raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla wszystkich 122 krajów (duplikaty zachowane i oznaczone).</li>
   <li><b>Rozkłady z <code>normalized/v1/</code>:</b> per kraj × liga × etap/sezon (1X2, HT→FT, BTTS, over/under, gole, devig)
   jako poziome wykresy na tej stronie.</li>
-  <li><b>Duplikaty:</b> zweryfikowane jako ten sam mecz (data, drużyny i wynik identyczne; różnią się etykiety ligi/etapu) —
-  następny krok to deduplikacja w loaderze: jeden rekord na <code>(source, source_match_id)</code> z flagą grupy i listą etykiet,
-  zamiast pomijania całych krajów.</li>
+  <li><b>Duplikaty:</b> zachowane i oznaczone w <code>normalized/v1/</code> (<code>duplicate</code>, <code>duplicate_index</code>,
+  <code>duplicate_group_size</code>). Otwarta decyzja na przyszłość: przy analizach per liga deduplikować do jednego rekordu
+  z kanoniczną ligą, czy liczyć wszystkie kopie z flagą grupy.</li>
   <li>Potem model Poisson/Dixon-Coles z walk-forward i backtestem (etap 4) oraz automatyczny dashboard z raportów.</li>
 </ol>
 
