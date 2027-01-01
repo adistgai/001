@@ -138,9 +138,7 @@
     <div class="brand">DAWID</div>
     <nav id="nav">
       <a href="#wykresy" class="active">Wykresy</a>
-      <a href="#analizy">Analizy</a>
       <a href="#mecze">Mecze</a>
-      <a href="#forma">Forma</a>
       <a href="#tabela">Tabela</a>
       <a href="#poisson">Poisson</a>
       <a href="#backtest">Backtest</a>
@@ -209,20 +207,6 @@
     <div class="charts" id="charts"></div>
   </section>
 
-  <section class="card" id="analizy">
-    <header><h2>Analizy</h2><span class="muted">z wybranych filtrów</span></header>
-    <h4 class="agg-only">Kraje</h4>
-    <div id="anCountries" class="agg-only"></div>
-    <h4>Ligi</h4>
-    <div id="anLeagues"></div>
-    <h4>Zespoły</h4>
-    <div id="anTeams"></div>
-    <div class="grid2">
-      <div><h4 id="hGoals">Najbardziej bramkostre mecze</h4><div id="anGoals"></div></div>
-      <div class="row-only"><h4 id="hWins">Największe różnice bramek</h4><div id="anWins"></div></div>
-    </div>
-  </section>
-
   <section class="card" id="sezon">
     <header><h2>Tabela końcowa sezonu</h2><span class="muted">pozycje 1–4 wyróżnione</span></header>
     <div class="filters-bar" style="padding:0"><div class="wrap" style="padding:0">
@@ -240,7 +224,7 @@
   </section>
 
   <section class="card row-only" id="tabela">
-    <header><h2>Tabela Home / Away</h2>
+    <header><h2>Tabela</h2>
       <div class="chips" id="tableModes">
         <button class="ghost" data-mode="all">Wszystkie</button>
         <button class="ghost" data-mode="home">Dom</button>
@@ -773,45 +757,6 @@ LIMIT 20;</textarea>
     el.innerHTML = out.join("");
   }
 
-  // ---------- analizy (tabele, tryb pojedynczego kraju) ----------
-  function renderAnalyses(rows) {
-    $("hGoals").textContent = "Najbardziej bramkostre mecze";
-    $("hWins").textContent = "Największe różnice bramek";
-    $("anCountries").innerHTML = "";
-    if (!rows.length) {
-      ["anLeagues", "anTeams", "anGoals", "anWins"].forEach(function (id) { $(id).innerHTML = '<div class="empty">Brak danych.</div>'; });
-      return;
-    }
-    var byLeague = groupRows(rows, function (r) { return r.league; });
-    var lg = Object.keys(byLeague).map(function (k) { return { name: k, s: summary(byLeague[k]) }; })
-      .sort(function (a, b) { return b.s.n - a.s.n; });
-    mountTable($("anLeagues"), ["Liga", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"], lg,
-      function (l) {
-        return "<tr>" + td(esc(l.name), false) + td(fmtN(l.s.n), true) + td(num(l.s.gpm, 2), true) + td(pct(l.s.draw), true) +
-          td(pct(l.s.btts), true) + td(pct(l.s.over25), true) + td(pct(l.s.hw), true) + td(pct(l.s.aw), true) + "</tr>";
-      }, 1);
-    mountTable($("anTeams"), ["Drużyna", "M", "Z", "R", "P", "Bramki", "Pkt/mecz", "Dom W%", "Wyjazd W%", "BTTS%"], teamStats(rows),
-      function (t) {
-        return "<tr>" + td(esc(t.team), false) + td(t.p, true) + td(t.w, true) + td(t.d, true) + td(t.l, true) +
-          td(t.gf + ":" + t.ga, true) + td(num(t.ppg, 2), true) + td(pct(t.hp ? t.hw / t.hp : null), true) +
-          td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
-      }, 1);
-    var goals = rows.slice().sort(function (a, b) {
-      return (b.ft_home + b.ft_away) - (a.ft_home + a.ft_away) || (a.date < b.date ? 1 : -1);
-    });
-    mountTable($("anGoals"), ["Data", "Mecz", "Wynik", "Suma"], goals, function (r) {
-      return "<tr>" + td(esc(r.date), false) + td(esc(r.home + " – " + r.away), false) +
-        td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) + td(r.ft_home + r.ft_away, true) + "</tr>";
-    }, 2);
-    var wins = rows.slice().sort(function (a, b) {
-      return Math.abs(b.ft_home - b.ft_away) - Math.abs(a.ft_home - a.ft_away) || (a.date < b.date ? 1 : -1);
-    });
-    mountTable($("anWins"), ["Data", "Mecz", "Wynik", "Różnica"], wins, function (r) {
-      return "<tr>" + td(esc(r.date), false) + td(esc(r.home + " – " + r.away), false) +
-        td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) + td(Math.abs(r.ft_home - r.ft_away), true) + "</tr>";
-    }, 2);
-  }
-
   // ---------- mecze (pełna lista, stronicowana) ----------
   function renderRecent(rows) {
     var list = rows.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
@@ -825,16 +770,38 @@ LIMIT 20;</textarea>
   }
 
   // ---------- forma ----------  // ---------- forma ----------
-  function computeTable(rows, mode) {
+  function computeTable(rows) {
     var map = {};
     function row(t) { return map[t] || (map[t] = { team: t, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 }); }
     function add(t, f, a) { t.p++; t.gf += f; t.ga += a; if (f > a) t.w++; else if (f < a) t.l++; else t.d++; }
+    rows.forEach(function (r) { add(row(r.home), r.ft_home, r.ft_away); add(row(r.away), r.ft_away, r.ft_home); });
+    return Object.keys(map).map(function (k) {
+      var t = map[k]; t.pts = t.w * 3 + t.d; t.gd = t.gf - t.ga; t.ppm = t.p ? t.pts / t.p : 0; return t;
+    }).sort(function (a, b) { return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, "pl"); });
+  }
+  // tabela dla jednej strony (dom lub wyjazd); parametry: 1 gdy wartość drużyny > średnia ligowa, inaczej 0
+  function sideTable(rows, side) {
+    var isHome = side === "home", N = rows.length, L = { w: 0, d: 0, l: 0, gs: 0, gc: 0 }, map = {};
+    if (!N) return [];
     rows.forEach(function (r) {
-      if (mode !== "away") add(row(r.home), r.ft_home, r.ft_away);
-      if (mode !== "home") add(row(r.away), r.ft_away, r.ft_home);
+      var s = isHome ? r.ft_home : r.ft_away, c = isHome ? r.ft_away : r.ft_home;
+      L.gs += s; L.gc += c;
+      if (s > c) L.w++; else if (s < c) L.l++; else L.d++;
+      var t = isHome ? r.home : r.away;
+      var x = map[t] || (map[t] = { team: t, m: 0, w: 0, d: 0, l: 0, gs: 0, gc: 0 });
+      x.m++; x.gs += s; x.gc += c;
+      if (s > c) x.w++; else if (s < c) x.l++; else x.d++;
     });
-    return Object.keys(map).map(function (k) { var t = map[k]; t.pts = t.w * 3 + t.d; t.gd = t.gf - t.ga; return t; })
-      .sort(function (a, b) { return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, "pl"); });
+    var lgW = L.w / N, lgD = L.d / N, lgL = L.l / N, lgS = L.gs / N, lgC = L.gc / N;
+    return Object.keys(map).map(function (k) {
+      var x = map[k], m = x.m;
+      x.pW = x.w / m; x.pD = x.d / m; x.pL = x.l / m;
+      x.parW = x.pW > lgW ? 1 : 0; x.parD = x.pD > lgD ? 1 : 0; x.parL = x.pL > lgL ? 1 : 0;
+      x.avgS = x.gs / m; x.avgC = x.gc / m;
+      x.rS = lgS ? x.avgS / lgS : null; x.rC = lgC ? x.avgC / lgC : null;
+      x.bal = (x.gs - x.gc) / m;
+      return x;
+    }).sort(function (a, b) { return b.bal - a.bal || a.team.localeCompare(b.team, "pl"); });
   }
   function renderTable(base) {
     document.querySelectorAll("#tableModes button").forEach(function (b) {
@@ -842,13 +809,25 @@ LIMIT 20;</textarea>
     });
     if (S.mode === "all") { $("table").innerHTML = ""; return; }
     if (!S.league) { $("table").innerHTML = '<div class="empty">Wybierz ligę w filtrach — tabela liczy się w obrębie jednej ligi.</div>'; return; }
-    var t = computeTable(base, S.tableMode);
-    t.forEach(function (x, i) { x.pos = i + 1; });
-    mountTable($("table"), ["#", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt"], t, function (x) {
-      return "<tr>" + td(x.pos, true) + td(esc(x.team), false) + td(x.p, true) + td(x.w, true) + td(x.d, true) + td(x.l, true) +
-        td(x.gf + ":" + x.ga, true) + td((x.gd > 0 ? "+" : "") + x.gd, false, 'class="num ' + (x.gd >= 0 ? "pos" : "neg") + '"') +
-        td("<b>" + x.pts + "</b>", true) + "</tr>";
-    }, 2);
+    var mode = S.tableMode, f3 = function (v) { return v == null || !isFinite(v) ? "—" : v.toFixed(3); };
+    if (mode === "all") {
+      var t = computeTable(base);
+      t.forEach(function (x, i) { x.pos = i + 1; });
+      mountTable($("table"), ["#", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt", "Śr. pkt"], t, function (x) {
+        return "<tr>" + td(x.pos, true) + td(esc(x.team), false) + td(x.p, true) + td(x.w, true) + td(x.d, true) + td(x.l, true) +
+          td(x.gf + ":" + x.ga, true) + td((x.gd > 0 ? "+" : "") + x.gd, false, 'class="num ' + (x.gd >= 0 ? "pos" : "neg") + '"') +
+          td("<b>" + x.pts + "</b>", true) + td(num(x.ppm, 2), true) + "</tr>";
+      }, 2);
+      return;
+    }
+    mountTable($("table"), ["Drużyna", "Mecze", "Wygrane", "% wygr.", "Param. wygr. (0/1)", "Remisy", "% remisów", "Param. remisów (0/1)",
+      "Przegrane", "% przegr.", "Param. przegr. (0/1)", "Strzelone", "Śr. strzelonych", "% śr. strzel. do ligi", "Stracone", "Śr. straconych",
+      "% śr. strac. do ligi", "Śr. bilans bramkowy"], sideTable(base, mode), function (x) {
+      return "<tr>" + td(esc(x.team), false) + td(x.m, true) + td(x.w, true) + td(pct(x.pW), true) + td(x.parW, true) +
+        td(x.d, true) + td(pct(x.pD), true) + td(x.parD, true) + td(x.l, true) + td(pct(x.pL), true) + td(x.parL, true) +
+        td(x.gs, true) + td(num(x.avgS, 2), true) + td(f3(x.rS), true) + td(x.gc, true) + td(num(x.avgC, 2), true) + td(f3(x.rC), true) +
+        td(num(x.bal, 2), true) + "</tr>";
+    }, 1);
   }
 
   // ---------- Poisson ----------  // ---------- Poisson ----------
@@ -1119,32 +1098,6 @@ LIMIT 20;</textarea>
       values: seasonKeys.map(function (k) { return bySeason[k].goals / bySeason[k].n; }) }], { dec: true }), true));
     $("charts").innerHTML = out.join("");
 
-    // analizy: kraje, ligi, zespoły, wyniki
-    $("hGoals").textContent = "Najczęstsze wyniki";
-    $("anWins").innerHTML = "";
-    mountTable($("anCountries"), ["Kraj", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"],
-      countryKeys.map(function (k) { return { name: k, s: byC[k] }; }),
-      function (c) { return aggRowHtml(c.name, c.s); }, 1);
-    var leagueKeys = Object.keys(byL).sort(function (a, b) { return byL[b].n - byL[a].n; });
-    mountTable($("anLeagues"), ["Liga · kraj", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"],
-      leagueKeys.map(function (k) { return { name: k, s: byL[k] }; }),
-      function (c) { return aggRowHtml(c.name, c.s); }, 1);
-    var teamsSorted = A.team.slice().sort(function (a, b) {
-      var pa = a.w * 3 + a.d, pb = b.w * 3 + b.d;
-      return pb - pa || (b.gf - b.ga) - (a.gf - a.ga);
-    });
-    mountTable($("anTeams"), ["Drużyna", "Liga", "M", "Z", "R", "P", "Bramki", "Pkt/mecz", "Dom W%", "Wyjazd W%", "BTTS%"], teamsSorted,
-      function (t) {
-        var pts = t.w * 3 + t.d;
-        return "<tr>" + td(esc(t.team), false) + td(esc(t.country + " · " + t.league), false) + td(t.p, true) + td(t.w, true) +
-          td(t.d, true) + td(t.l, true) + td(t.gf + ":" + t.ga, true) + td(num(pts / t.p, 2), true) +
-          td(pct(t.hp ? t.hw / t.hp : null), true) + td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
-      }, 2);
-    var scores = A.score.slice().sort(function (a, b) { return b.n - a.n; });
-    mountTable($("anGoals"), ["Wynik", "Mecze", "Udział"], scores, function (s) {
-      return "<tr>" + td('<span class="score">' + s.ft_home + ":" + s.ft_away + "</span>", false) + td(fmtN(s.n), true) +
-        td(pct(s.n / T.n), true) + "</tr>";
-    }, 1);
     $("recent").innerHTML = ""; $("recentInfo").textContent = "";
     $("poissonOut").innerHTML = "";
   }
@@ -1279,7 +1232,6 @@ LIMIT 20;</textarea>
       var base = baseRows(), rows = rowsFiltered();
       renderKpis(rows);
       renderCharts(rows);
-      renderAnalyses(rows);
       renderRecent(rows);
       renderTable(base);
       renderPoisson(base);
