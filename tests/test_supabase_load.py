@@ -164,6 +164,7 @@ def test_rows_from_payload_filters_duplicates_and_limits_latest():
         "records_in_file": 5,
         "duplicates_skipped": 1,
         "skipped_unplayed_or_invalid": 1,
+        "duplicate_match_ids_deduped": 0,
     }
     rows_all, _ = rows_from_payload(payload, "poland", include_duplicates=True)
     assert len(rows_all) == 4
@@ -287,3 +288,66 @@ def test_main_dry_run_ok(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "poland" in out and "DRY-RUN" in out
     assert SERVICE_KEY not in out
+
+
+def test_match_row_rejects_impossible_date_and_sanitizes_text():
+    assert match_row(rec("2026-02-30"), "poland") is None  # 30 lutego nie istnieje
+    row = match_row(rec("2026-01-05", home="Al\x00pha"), "poland")
+    assert row["home"] == "Alpha"
+
+
+def test_odds_inf_becomes_none():
+    row = match_row(
+        rec("2026-01-05", be_odds={"home": float("inf"), "draw": 3.0, "away": float("nan")}),
+        "poland",
+    )
+    assert row["odds_home"] is None and row["odds_draw"] == 3.0 and row["odds_away"] is None
+
+
+def test_rows_dedupe_same_match_id_keeps_last():
+    payload = {
+        "matches": [
+            rec("2026-01-05", ft_home=2),
+            rec("2026-01-05", ft_home=5),
+        ]
+    }
+    rows, stats = rows_from_payload(payload, "poland")
+    assert len(rows) == 1 and rows[0]["ft_home"] == 5
+    assert stats["duplicate_match_ids_deduped"] == 1
+
+
+class BadRowOpener:
+    """Odrzuca (400) każdą paczkę zawierającą wiersz z home == 'Bad'."""
+
+    def __init__(self):
+        self.requests = []
+
+    def __call__(self, request, timeout=None):
+        payload = json.loads(request.data.decode("utf-8"))
+        if any(r["home"] == "Bad" for r in payload):
+            raise urllib.error.HTTPError(
+                request.full_url, 400, "bad row", {}, io.BytesIO(b"bad")
+            )
+        self.requests.append(request)
+        return FakeResponse(201)
+
+
+def test_run_write_bisects_bad_row_instead_of_losing_country():
+    opener = BadRowOpener()
+    client_s3 = FakeS3Client(
+        {
+            "normalized/v1/poland.json": envelope(
+                rec("2026-01-01", home="A"),
+                rec("2026-01-02", home="Bad"),
+                rec("2026-01-03", home="C"),
+                rec("2026-01-04", home="D"),
+            )
+        }
+    )
+    report = run_supabase_load(
+        client_s3, "bucket", ["poland"], make_client(opener), batch_size=4, dry_run=False
+    )
+    assert report["ok"] is True
+    detail = report["details"][0]
+    assert detail["upserted"] == 3
+    assert detail["skipped_bad_rows"] == 1
