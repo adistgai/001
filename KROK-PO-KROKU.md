@@ -170,12 +170,53 @@ https://console.storage.dev → **Buckets** → `mecze-archiwum` → powinny by�
 Ten błąd znaczy: **połączenie działa, ale klucz nie ma praw do tego bucketa.** Trzy możliwe przyczyny:
 
 **1. Klucz nie ma przypisanego bucketa (najczęściej)**
-- https://console.storage.dev → **Access Keys**
-- Znajdź swój klucz (`tid_...`) → **Edit** / **Permissions**
-- **Dodaj rolę na buckecie `mecze-archiwum`**: **Editor** albo **ReadWrite**
-- Zapisz
 
-Klucz utworzony bez wskazania bucketa **nie ma do niego dostępu** — nawet jeśli jest „Editor" w nazwie.
+To znane zachowanie Tigrisa: klucz utworzony **bez wskazania bucketu** wygląda poprawnie (dobre `tid_`, dobry endpoint), ale ma **zero uprawnień** — każda operacja kończy się `AccessDenied`.
+
+**Gdzie to naprawić — dokładne ścieżki w konsoli:**
+
+| Strona | Ścieżka w URL |
+|---|---|
+| Access keys | `https://console.storage.dev/<TWOJA_ORG>/accesskeys` |
+| IAM policies | `https://console.storage.dev/<TWOJA_ORG>/iampolicy` |
+| Buckets | `https://console.storage.dev/<TWOJA_ORG>/buckets` |
+
+`<TWOJA_ORG>` to identyfikator zaczynający się od `to_` — jest w adresie każdej strony konsoli.
+
+**Wariant A — rola na buckecie:**
+- **Access keys** → kliknij swój klucz (`tid_...`) → otworzy się **Key Details**
+- Dodaj rolę: bucket **`mecze-archiwum`** + **Editor** → **Save**
+
+**Wariant B — nowy klucz z bucketem:**
+- **Access keys** → **Create New Access Key +**
+- Name: `mecze-upload`, Permissions: **Editor**, Buckets: **`mecze-archiwum`**
+- Create → skopiuj `tid_...` i `tsec_...`
+
+**Wariant C — IAM policy (gdy A i B nie pomogą):**
+- **IAM policies** → **Create New IAM Policy +** → **JSON Editor** → wklej:
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowListingBucket",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucket"],
+      "Resource": "arn:aws:s3:::mecze-archiwum"
+    },
+    {
+      "Sid": "AllowReadWriteObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::mecze-archiwum/*"
+    }
+  ]
+}
+```
+
+- **Create** → szczegóły polityki → **Manage IAM Policy → Linked Access Keys → + Link** → wskaż swój klucz
+- Nie trzeba restartować — działa od razu
 
 **2. Bucket nie istnieje albo nazwa się różni**
 - **Buckets** → sprawdź dokładną nazwę
