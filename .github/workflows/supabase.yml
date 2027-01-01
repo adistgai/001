@@ -35,6 +35,11 @@ on:
         required: false
         type: boolean
         default: false
+      write_duplicates:
+        description: "Zapisz duplikaty do oddzielnych plików duplicates/v1/<kraj>.json w Tigris (tylko z mode=write)"
+        required: false
+        type: boolean
+        default: false
       batch_size:
         description: "Wierszy na żądanie POST do PostgREST"
         required: false
@@ -92,6 +97,7 @@ jobs:
           ARGS=(--batch-size "${{ inputs.batch_size }}" --limit-per-country "${{ inputs.limit_per_country }}" --report-out reports/supabase-load.json)
           if [ "${{ inputs.mode }}" = "write" ]; then ARGS+=(--write); fi
           if [ "${{ inputs.include_duplicates }}" = "true" ]; then ARGS+=(--include-duplicates); fi
+          if [ "${{ inputs.write_duplicates }}" = "true" ]; then ARGS+=(--write-duplicates); fi
           if [ -n "$INPUT_COUNTRIES" ]; then
             IFS=',' read -ra COUNTRIES <<< "$INPUT_COUNTRIES"
             for c in "${COUNTRIES[@]}"; do ARGS+=(--country "$c"); done
