@@ -355,11 +355,44 @@ def test_probe_v2_goals_odds_duplicates():
     assert duplicates["distinct"] == 2
     assert duplicates["duplicate_ids_count"] == 1
     assert duplicates["duplicate_extra_records"] == 1
+    # Rekordy a1 różnią się datą, drużynami i wynikiem — to nie kopie.
+    assert duplicates["duplicate_groups_by_source_id"] == 1
+    assert duplicates["identical_groups"] == 0
+    assert duplicates["differing_groups"] == 1
+    assert duplicates["same_date_and_teams_groups"] == 0
+    assert duplicates["same_date_teams_and_score_groups"] == 0
+    assert duplicates["differing_key_field_groups"]["match_date"] == 1
+    assert duplicates["differing_key_field_groups"]["ft_home"] == 1
 
     assert records["candidate_distinct_counts"]["league"] == 2
     assert records["candidate_distinct_values"]["league"] == ["Ekstraklasa", "I liga"]
     assert records["date_ranges"]["match_date"]["max"] == "2027-01-05"
     assert records["records_scanned"] == 3
+
+
+def test_duplicate_comparison_identical_and_same_fixture():
+    base = {
+        "source": "betexplorer",
+        "source_match_id": "x1",
+        "match_date": "2026-01-01",
+        "home_team": "A",
+        "away_team": "B",
+        "ht_home": 1,
+        "ht_away": 0,
+        "ft_home": 2,
+        "ft_away": 0,
+        "odds_home": 1.5,
+    }
+    same_fixture = dict(base, odds_home=1.6)
+    other = dict(base, source_match_id="x2")
+    stats = inventory._duplicate_stats([base, dict(base), same_fixture, dict(same_fixture), other])
+    assert stats["duplicate_groups_by_source_id"] == 1
+    # Grupa x1: 4 rekordy, ta sama data/drużyny/wynik, różny tylko kurs.
+    assert stats["group_sizes"] == {"4": 1}
+    assert stats["identical_groups"] == 0
+    assert stats["same_date_and_teams_groups"] == 1
+    assert stats["same_date_teams_and_score_groups"] == 1
+    assert stats["differing_any_field_groups_top"] == {"odds_home": 1}
 
 
 def test_cli_missing_config_returns_2(monkeypatch, capsys):
