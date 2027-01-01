@@ -22,7 +22,8 @@ requirements.txt               # minimalne zależności (Tigris)
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env          # uzupełnij endpoint, klucze i bucket
+cp .env.example .env          # uzupełnij klucze i bucket (endpoint/region z .env.example,
+                              # klucze z panelu Tigris: Access Key ID = tid_..., Secret = tsec_...)
 python -m src.tigris_client --config-check
 python -m src.tigris_client --check
 python -m src.tigris_client --check --sample-key "matches/PL/2025/results.json"
@@ -41,6 +42,9 @@ Kody wyjścia: `0` = OK, `1` = diagnostyka wykazała błąd połączenia,
 ## Start (GitHub Actions)
 
 1. Utwórz nowe repozytorium na nowym koncie i wypchnij ten katalog (bez `.env`).
+   Uwaga: workflow z przyciskiem *Run workflow* pojawia się w Actions dopiero,
+   gdy plik `.github/workflows/test-tigris.yml` jest na gałęzi domyślnej (`main`)
+   — najpierw scal branch roboczy do `main`.
 2. *Settings → Secrets and variables → Actions* → dodaj: `TIGRIS_ENDPOINT`,
    `TIGRIS_REGION`, `TIGRIS_ACCESS_KEY_ID`, `TIGRIS_SECRET_ACCESS_KEY`,
    `TIGRIS_BUCKET`, opcjonalnie `TIGRIS_PREFIX`.
