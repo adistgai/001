@@ -209,7 +209,7 @@ def test_run_write_batches_headers_and_url():
     )
     headers = headers_of(first)
     assert headers["apikey"] == SERVICE_KEY
-    assert headers["authorization"] == f"Bearer {SERVICE_KEY}"
+    assert "authorization" not in headers
     assert "merge-duplicates" in headers["prefer"]
     payload = body_of(first)
     assert len(payload) == 2
