@@ -179,6 +179,107 @@ def parse_json_file(path: Path) -> list[dict]:
         return out
 
 
+def run_raw(args) -> int:
+    """
+    Wysyla pliki 1:1 — bez pakowania, bez gzip, bez zmiany nazw.
+    Kazdy plik trafia do bucketa pod swoja wlasna nazwa.
+    """
+    src = Path(args.src)
+    if not src.is_dir():
+        sys.exit(f"BLAD: katalog '{src}' nie istnieje")
+
+    prefix = (args.prefix or "").strip("/")
+    prefix = f"{prefix}/" if prefix else ""
+
+    files: list[Path] = []
+    for path in sorted(src.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.suffix.lower() not in {".json", ".jsonl", ".ndjson"}:
+            continue
+        files.append(path)
+
+    if not files:
+        sys.exit(f"BLAD: brak plikow .json w '{src}'")
+
+    entries = []
+    skipped = []
+    total_bytes = 0
+
+    for path in files:
+        raw = path.read_text(encoding="utf-8", errors="ignore")
+        if looks_like_secret(path, raw):
+            skipped.append(str(path.relative_to(src)))
+            continue
+        rel = path.relative_to(src).as_posix()
+        key = prefix + rel
+        size = path.stat().st_size
+        total_bytes += size
+        entries.append({"local": str(path), "key": key, "bytes": size})
+
+    print(f"Katalog:  {src}")
+    print(f"Plikow:   {len(entries)}")
+    print(f"Rozmiar:  {total_bytes / 1024 / 1024:.1f} MB")
+    print(f"Prefix:   {prefix or '(brak — pliki w korzeniu bucketa)'}")
+    print()
+    for e in entries:
+        print(f"  {e['key']:<45} {e['bytes'] / 1024 / 1024:>7.2f} MB")
+
+    if skipped:
+        print()
+        print("⚠️  Pominiete (wygladaja na pliki z sekretami):")
+        for name in skipped:
+            print(f"   - {name}")
+
+    print()
+    print(f"Razem do wyslania: {len(entries)} plikow, "
+          f"{total_bytes / 1024 / 1024:.1f} MB")
+
+    if not args.upload:
+        print()
+        print("(dry-run) Nic nie wyslano. Dodaj --upload, zeby wyslac.")
+        return 0
+
+    client, bucket = make_s3_client(args.provider)
+    print()
+    print(f"Wysylam do s3://{bucket} ...")
+
+    failed = 0
+    for e in entries:
+        ctype = ("application/x-ndjson" if e["key"].endswith(".ndjson")
+                 else "application/json")
+        try:
+            client.upload_file(e["local"], bucket, e["key"],
+                               ExtraArgs={"ContentType": ctype})
+            print(f"  ✅ {e['key']}")
+        except Exception as exc:  # noqa: BLE001
+            failed += 1
+            print(f"  ❌ {e['key']}")
+            print(f"     {explain_error(exc)}")
+
+    if failed:
+        print(f"\n⚠️  {failed} plik(ow) nie zostalo wyslanych.")
+        return 1
+
+    print(f"\n✅ Wyslano {len(entries)} plikow "
+          f"({total_bytes / 1024 / 1024:.1f} MB). Pliki sa w bucketcie bez zmian.")
+
+    if args.verify:
+        print("\nWeryfikacja — co lezy w bucketcie:")
+        try:
+            paginator = client.get_paginator("list_objects_v2")
+            count, total = 0, 0
+            for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
+                for obj in page.get("Contents", []):
+                    count += 1
+                    total += obj["Size"]
+            print(f"  {count} obiektow, {total / 1024 / 1024:.1f} MB")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  UWAGA: {explain_error(exc)}")
+
+    return 0
+
+
 def inspect_source(src: Path, limit: int = 5) -> int:
     """Pokazuje strukture plikow: format, liczbe rekordow, pola, wykryta date."""
     files = list(iter_json_files(src))
@@ -588,6 +689,10 @@ def main() -> int:
                     help="utworz plik .env w katalogu glownym projektu")
     ap.add_argument("--set-keys", action="store_true",
                     help="wpisz klucze do .env interaktywnie (bez Notatnika)")
+    ap.add_argument("--raw", action="store_true",
+                    help="wyslij pliki 1:1, bez pakowania i bez zmiany nazw")
+    ap.add_argument("--prefix", default="mecze",
+                    help="folder w bucketcie dla --raw (domyslnie: mecze)")
     ap.add_argument("--inspect", action="store_true",
                     help="pokaz strukture plikow zrodlowych (format, pola, daty)")
     ap.add_argument("--limit", type=int, default=5,
@@ -606,6 +711,10 @@ def main() -> int:
         if not args.src:
             sys.exit("BLAD: --inspect wymaga --src <katalog>")
         return inspect_source(Path(args.src), args.limit)
+    if args.raw:
+        if not args.src:
+            sys.exit("BLAD: --raw wymaga --src <katalog>")
+        return run_raw(args)
 
     # --- tryb --check: diagnoza konfiguracji ---
     if args.check:

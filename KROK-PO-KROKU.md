@@ -108,7 +108,35 @@ Skopiuj tam swoje pliki JSON (przeciągnij w Eksploratorze albo `Copy-Item`). Mo
 
 ---
 
-## KROK 6b — Jeśli masz jeden plik na kraj
+## KROK 6a — Wysyłka 1:1 (bez pakowania) ← najprościej
+
+Jeśli chcesz wgrać pliki **dokładnie tak, jak są** — jeden plik na kraj, bez zmiany nazw i bez gzip — użyj `--raw`:
+
+```powershell
+# podglad: pokaze liste plikow i rozmiar, nic nie wysle
+.\run.cmd --src dane --raw --provider tigris --dry-run
+
+# wysylka
+.\run.cmd --src dane --raw --provider tigris --upload --verify
+```
+
+Co się dzieje:
+- `dane\Anglia.json` → `mecze/Anglia.json` w bucketcie
+- zawartość pliku **bez zmian**, nazwa bez zmian
+- `Content-Type: application/json`
+- podfoldery są zachowane: `dane\2024\Anglia.json` → `mecze/2024/Anglia.json`
+- pliki z sekretami (`.env`, zawierające `tsec_`/`tid_`) są **pomijane**
+
+Folder docelowy zmienisz przez `--prefix` (domyślnie `mecze`):
+```powershell
+.\run.cmd --src dane --raw --prefix archiwum --provider tigris --upload
+```
+
+Rozmiar: 1 GB nieskompresowanego JSON to 20% darmowego limitu Tigris (5 GB).
+
+---
+
+## KROK 6b — Jeśli chcesz pakować po krajach/datach
 
 Wtedy grupowanie po datach **gubi kraj** (nazwa pliku nie trafia do rekordów). Użyj jednego z dwóch trybów:
 
