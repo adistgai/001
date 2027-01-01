@@ -95,7 +95,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V027</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V028</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -106,7 +106,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#wykresy">Wykresy</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#wykresy">Wykresy</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#backtest">Backtest</a><a href="#model">Model</a>
 </nav>
 
 <div class="grid">
@@ -542,6 +542,10 @@ i ze snapshotu ostatnich meczów. Przełącznik zmienia metrykę rankingu krajó
   <div id="chCountries"></div>
   <h3>Mecze wg poziomów ligowych (L1–L8)</h3>
   <div id="chLevels"></div>
+  <h3>Rozkład wyników wg poziomów (1/X/2)</h3>
+  <div id="chLevelDist"></div>
+  <h3>Średnie gole wg poziomów</h3>
+  <div id="chLevelGoals"></div>
   <h3>Największe ligi wg liczby meczów (Top 12)</h3>
   <div id="chLeagues"></div>
   <h3>Rozkład 1X2 — ligi Top-5</h3>
@@ -601,6 +605,32 @@ mają mniej niż 5 meczów na danym terenie.</p>
   <h3>Away (wyjazd)</h3>
   <div class="tablewrap"><table><thead id="tbHeadAway"></thead><tbody id="tbBodyAway"></tbody></table></div>
   <p class="muted" id="tbInfo"></p>
+</div>
+
+
+<h2 id="backtest">Model PRO — backtest walk-forward, devig i EV (Supabase)</h2>
+<p class="muted">Uczciwy backtest liczony w przeglądarce na historycznych meczach ligi z kursami z bazy:
+λ dla każdego meczu wyłącznie z danych sprzed niego (okres rozgrzewki 20 meczów; wymagane min. 5 meczów
+gospodarza u siebie i gościa na wyjeździe), stałe ρ = −0,10. Metryki 1X2: log-loss i Brier modelu wobec
+baseline częstości ligowych oraz kursów po devig; kalibracja (przewidywane vs zaobserwowane).
+Symulacja flat 1u: zakład tylko gdy edge (p<sub>model</sub> − 1/kurs) ≥ wybrany próg.
+CLV niedostępne — baza trzyma jeden zestaw kursów <code>be_odds</code> bez kursów otwarcia/zamknięcia
+(zasada <code>model-discipline</code>).</p>
+<div class="picker">
+  <label class="out-label" for="btCountry">Kraj</label>
+  <select id="btCountry"></select>
+  <label class="out-label" for="btLeague">Liga</label>
+  <select id="btLeague"></select>
+  <label class="out-label" for="btEdge">Próg EV (min. edge)</label>
+  <select id="btEdge"><option value="0.03">0,03</option><option value="0.05" selected>0,05</option><option value="0.10">0,10</option></select>
+  <div class="preset-row">
+    <button type="button" id="btRun">Uruchom backtest</button>
+    <span class="muted" id="btStatus" role="status"></span>
+  </div>
+  <div class="tablewrap"><table><thead id="btHead"></thead><tbody id="btBody"></tbody></table></div>
+  <h3>Kalibracja (przewidywane vs zaobserwowane, wszystkie wyniki 1X2)</h3>
+  <div id="btCalib"></div>
+  <p class="muted" id="btInfo"></p>
 </div>
 
 <h2 id="poisson">Builder Poissona — na żywo z bazy Supabase</h2>
@@ -1780,12 +1810,194 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
       return { label: x.slug, text: D.fmt2(x.avg) + " g/mecz", frac: x.avg / max };
     }));
   }
+  function levelAgg() {
+    const by = {};
+    Object.keys(ANALYSES_CATALOG).forEach(function (slug) {
+      (ANALYSES_CATALOG[slug].lv || []).forEach(function (lv) {
+        const cur = by[lv.n] || (by[lv.n] = { p: 0, f: [0, 0, 0], a: 0 });
+        const p = eff(lv.p);
+        cur.p += p;
+        cur.a += eff(lv.a) * p;
+        for (let i = 0; i < 3; i++) { cur.f[i] += eff(lv.f && lv.f[i]) * p; }
+      });
+    });
+    return Object.keys(by).sort(function (x, y) {
+      return parseInt(x.slice(1), 10) - parseInt(y.slice(1), 10);
+    }).map(function (k) {
+      const b = by[k];
+      return { n: k, p: b.p, f: b.f.map(function (v) { return b.p ? v / b.p : 0; }), a: b.p ? b.a / b.p : 0 };
+    });
+  }
+  function renderLevelDist() {
+    const box = document.getElementById("chLevelDist");
+    box.innerHTML = "";
+    levelAgg().forEach(function (L) {
+      const lab = document.createElement("div");
+      lab.className = "stack-lab";
+      lab.textContent = L.n + " (n=" + L.p + ")";
+      box.appendChild(lab);
+      const stack = document.createElement("div");
+      stack.className = "stack";
+      [["seg1", L.f[0]], ["segx", L.f[1]], ["seg2", L.f[2]]].forEach(function (seg) {
+        const div = document.createElement("div");
+        div.className = seg[0];
+        div.style.width = eff(seg[1]).toFixed(1) + "%";
+        div.textContent = eff(seg[1]) >= 7 ? pctFmt(seg[1]) : "";
+        stack.appendChild(div);
+      });
+      box.appendChild(stack);
+    });
+  }
+  function renderLevelGoals() {
+    const agg = levelAgg();
+    const max = agg.length ? Math.max.apply(null, agg.map(function (l) { return l.a; })) : 1;
+    D.barChart(document.getElementById("chLevelGoals"), agg.map(function (l) {
+      return { label: l.n, text: D.fmt2(l.a) + " g/mecz", frac: l.a / max };
+    }));
+  }
   document.getElementById("chCountryMetric").addEventListener("change", renderCountries);
   renderCountries();
   renderLevels();
+  renderLevelDist();
+  renderLevelGoals();
   renderLeagues();
   renderTop5();
   renderSnapshot();
+})();
+(function () {
+  const D = window.DAWID;
+  const countrySel = document.getElementById("btCountry");
+  const leagueSel = document.getElementById("btLeague");
+  const edgeSel = document.getElementById("btEdge");
+  const statusEl = document.getElementById("btStatus");
+  const infoEl = document.getElementById("btInfo");
+  D.setHead("btHead", ["Metryka", "Wartość"]);
+  D.fillCountryLeague(countrySel, leagueSel, "poland");
+  const FACT = [1];
+  for (let i = 1; i <= 20; i++) { FACT.push(FACT[i - 1] * i); }
+  function pois(k, lam) { return Math.exp(-lam + k * Math.log(lam) - Math.log(FACT[k])); }
+  function tau(x, y, lh, la, rho) {
+    if (x === 0 && y === 0) { return Math.max(0, 1 - lh * la * rho); }
+    if (x === 0 && y === 1) { return Math.max(0, 1 + lh * rho); }
+    if (x === 1 && y === 0) { return Math.max(0, 1 + la * rho); }
+    if (x === 1 && y === 1) { return Math.max(0, 1 - rho); }
+    return 1;
+  }
+  function probs(lh, la, rho) {
+    const cells = [];
+    let tot = 0;
+    for (let x = 0; x <= 8; x++) {
+      for (let y = 0; y <= 8; y++) {
+        const p = pois(x, lh) * pois(y, la) * tau(x, y, lh, la, rho);
+        cells.push([x, y, p]); tot += p;
+      }
+    }
+    let p1 = 0, px = 0, p2 = 0;
+    cells.forEach(function (c) {
+      const p = c[2] / tot;
+      if (c[0] > c[1]) { p1 += p; } else if (c[0] === c[1]) { px += p; } else { p2 += p; }
+    });
+    return [p1, px, p2];
+  }
+  function argmax3(a) { return a[0] >= a[1] && a[0] >= a[2] ? 0 : (a[1] >= a[2] ? 1 : 2); }
+  async function runBacktest() {
+    if (!D.anonKey()) {
+      statusEl.textContent = "Brak klucza anon: wklej DAWID_SUPABASE_ANON_KEY w pliku config.js.";
+      return;
+    }
+    statusEl.textContent = "Pobieram mecze ligi z kursami i liczę backtest…";
+    try {
+      const rows = await D.fetchMatchesPaged({
+        country: countrySel.value, league: leagueSel.value, order: "date.asc",
+        hasOdds: true, cap: 20000,
+        select: "date,home,away,ft_home,ft_away,odds_home,odds_draw,odds_away"
+      });
+      const edgeMin = parseFloat(edgeSel.value);
+      const T = {};
+      function rec(t) { return T[t] || (T[t] = { hn: 0, hg: 0, hgc: 0, an: 0, ag: 0, agc: 0 }); }
+      let hg = 0, ag = 0, played = 0;
+      const cnt = [0, 0, 0];
+      let n = 0, llM = 0, llD = 0, llB = 0, brM = 0, brD = 0, acM = 0, acD = 0;
+      let skipped = 0, bets = 0, profit = 0;
+      const calib = [0, 1, 2, 3, 4].map(function () { return { s: 0, y: 0, c: 0 }; });
+      rows.forEach(function (r) {
+        const H = rec(r.home), A = rec(r.away);
+        const odds = [Number(r.odds_home), Number(r.odds_draw), Number(r.odds_away)];
+        const outcome = r.ft_home > r.ft_away ? 0 : (r.ft_home === r.ft_away ? 1 : 2);
+        let done = false;
+        if (played >= 20 && H.hn >= 5 && A.an >= 5 && odds.every(function (o) { return o > 1; })) {
+          const S = 4;
+          const mh = Math.max(hg / played, 0.05), ma = Math.max(ag / played, 0.05);
+          const attH = ((H.hg + S * mh) / (H.hn + S)) / mh;
+          const defA = ((A.agc + S * mh) / (A.an + S)) / mh;
+          const attA = ((A.ag + S * ma) / (A.an + S)) / ma;
+          const defH = ((H.hgc + S * ma) / (H.hn + S)) / ma;
+          const lh = Math.min(6, Math.max(0.03, mh * attH * defA));
+          const la = Math.min(6, Math.max(0.03, ma * attA * defH));
+          const pr = probs(lh, la, -0.10);
+          const inv = odds.map(function (o) { return 1 / o; });
+          const sInv = inv[0] + inv[1] + inv[2];
+          const dev = inv.map(function (v) { return v / sInv; });
+          const base = [0, 1, 2].map(function (i) { return (cnt[i] + 1) / (played + 3); });
+          llM += -Math.log(Math.max(pr[outcome], 1e-9));
+          llD += -Math.log(Math.max(dev[outcome], 1e-9));
+          llB += -Math.log(Math.max(base[outcome], 1e-9));
+          for (let i = 0; i < 3; i++) {
+            const y = outcome === i ? 1 : 0;
+            brM += (pr[i] - y) * (pr[i] - y);
+            brD += (dev[i] - y) * (dev[i] - y);
+            const b = Math.min(4, Math.floor(pr[i] * 5));
+            calib[b].s += pr[i]; calib[b].y += y; calib[b].c++;
+          }
+          if (argmax3(pr) === outcome) { acM++; }
+          if (argmax3(dev) === outcome) { acD++; }
+          let best = -1, bestEdge = -Infinity;
+          for (let i = 0; i < 3; i++) {
+            const e = pr[i] - 1 / odds[i];
+            if (e > bestEdge) { bestEdge = e; best = i; }
+          }
+          if (bestEdge >= edgeMin) {
+            bets++;
+            profit += best === outcome ? odds[best] - 1 : -1;
+          }
+          n++; done = true;
+        }
+        if (!done && played >= 20) { skipped++; }
+        H.hn++; H.hg += r.ft_home; H.hgc += r.ft_away;
+        A.an++; A.ag += r.ft_away; A.agc += r.ft_home;
+        hg += r.ft_home; ag += r.ft_away; cnt[outcome]++; played++;
+      });
+      const body = document.getElementById("btBody");
+      body.innerHTML = "";
+      const row = function (k, v) { D.addRow(body, [k, v]); };
+      row("Mecze z prognozą", n);
+      row("Pominięte po rozgrzewce (za mało danych o terenie)", skipped);
+      row("Log-loss modelu", n ? D.fmt3(llM / n) : "—");
+      row("Log-loss baseline (częstości ligowe)", n ? D.fmt3(llB / n) : "—");
+      row("Log-loss kursów po devig (referencja rynku)", n ? D.fmt3(llD / n) : "—");
+      row("Brier modelu / devig", n ? D.fmt3(brM / n) + " / " + D.fmt3(brD / n) : "—");
+      row("Accuracy modelu / devig", n ? D.fmtPct(acM / n) + " / " + D.fmtPct(acD / n) : "—");
+      row("Zakłady EV (edge ≥ " + edgeMin.toFixed(2).replace(".", ",") + ", flat 1u)", bets);
+      row("ROI symulacji", bets ? D.fmtPct(profit / bets) : "—");
+      row("Wynik symulacji (j.)", D.fmt2(profit));
+      row("CLV", "niedostępny (brak kursów otwarcia w bazie)");
+      const items = [];
+      const binLabels = ["0–20%", "20–40%", "40–60%", "60–80%", "80–100%"];
+      calib.forEach(function (b, i) {
+        if (!b.c) { return; }
+        const pred = b.s / b.c, obs = b.y / b.c;
+        items.push({ label: binLabels[i], text: "przew. " + D.fmtPct(pred) + " → zaobsz. " + D.fmtPct(obs) + " (n=" + b.c + ")", frac: obs });
+      });
+      D.barChart(document.getElementById("btCalib"), items);
+      statusEl.textContent = "Prognoz: " + n + " · pominięto: " + skipped + " · meczów z kursami: " + rows.length + ".";
+      infoEl.textContent = countrySel.value + " / " + leagueSel.value +
+        (rows.length ? " · zakres dat: " + rows[0].date + " … " + rows[rows.length - 1].date : "") +
+        " · rozgrzewka 20 meczów, min. 5 na terenie, ρ = −0,10, S = 4 (jak builder).";
+    } catch (err) {
+      statusEl.textContent = "Błąd: " + err.message;
+    }
+  }
+  document.getElementById("btRun").addEventListener("click", runBacktest);
 })();
 </script>
 </body>
