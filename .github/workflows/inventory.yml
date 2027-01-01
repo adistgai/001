@@ -32,9 +32,14 @@ on:
         required: false
         type: boolean
         default: false
+      publish_report:
+        description: "Opublikuj raport do brancha reports/inventory-<run_id> (tylko agregaty sondy, bez sekretów)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
@@ -71,6 +76,10 @@ jobs:
 
       - name: Inventory or schema probe
         run: |
+          REPORT_ARGS=()
+          if [ "${{ inputs.publish_report }}" = "true" ]; then
+            REPORT_ARGS+=(--report-out reports/inventory-report.txt)
+          fi
           if [ "${{ inputs.mode }}" = "probe" ]; then
             IFS=',' read -ra KEYS <<< "${{ inputs.probe_keys }}"
             ARGS=()
@@ -79,7 +88,21 @@ jobs:
               if [ -n "$key" ]; then ARGS+=(--probe-key "$key"); fi
             done
             if [ "${{ inputs.full_scan }}" = "true" ]; then ARGS+=(--full-scan); fi
-            python -m src.inventory "${ARGS[@]}" --no-dotenv
+            python -m src.inventory "${ARGS[@]}" "${REPORT_ARGS[@]}" --no-dotenv
           else
-            python -m src.inventory --list --prefix "${{ inputs.prefix }}" --no-dotenv
+            python -m src.inventory --list --prefix "${{ inputs.prefix }}" "${REPORT_ARGS[@]}" --no-dotenv
           fi
+
+      - name: Publish inventory report to a reports branch
+        if: ${{ always() && inputs.publish_report }}
+        run: |
+          if [ ! -s reports/inventory-report.txt ]; then
+            echo "Brak pliku raportu (sonda nie doszła do raportu) — nic do publikacji."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "reports/inventory-${{ github.run_id }}"
+          git add reports/inventory-report.txt
+          git commit -m "Raport sondy (run ${{ github.run_id }})"
+          git push origin "HEAD:reports/inventory-${{ github.run_id }}"

@@ -203,6 +203,18 @@ def test_cli_probe_json(monkeypatch, capsys):
     assert "Lech" not in out
 
 
+def test_cli_probe_report_out_writes_same_report(monkeypatch, capsys, tmp_path):
+    _set_env(monkeypatch)
+    monkeypatch.setattr(inventory, "build_s3_client", lambda settings: make_client())
+    report_file = tmp_path / "reports" / "probe.txt"
+    exit_code = inventory.main(
+        ["--probe-key", "mecze/poland.json", "--no-dotenv", "--report-out", str(report_file)]
+    )
+    out = capsys.readouterr().out
+    assert exit_code == 0
+    assert report_file.read_text(encoding="utf-8") == out
+
+
 def test_cli_probe_missing_key_reports_failure_not_crash(monkeypatch, capsys):
     _set_env(monkeypatch)
     monkeypatch.setattr(inventory, "build_s3_client", lambda settings: make_client())

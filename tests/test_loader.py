@@ -281,6 +281,19 @@ def test_cli_dry_run_with_fake_client(monkeypatch, capsys):
     assert "poland" in out and "written=False" in out
 
 
+def test_cli_report_out_writes_same_report(monkeypatch, capsys, tmp_path):
+    for key, value in GOOD_ENV.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setattr(loader_module, "build_s3_client", lambda settings: make_client())
+    report_file = tmp_path / "reports" / "loader.txt"
+    exit_code = loader_module.main(
+        ["--country", "poland", "--dry-run", "--no-dotenv", "--report-out", str(report_file)]
+    )
+    out = capsys.readouterr().out
+    assert exit_code == 0
+    assert report_file.read_text(encoding="utf-8") == out
+
+
 def test_cli_missing_config_returns_2(monkeypatch, capsys):
     for key in GOOD_ENV:
         monkeypatch.delenv(key, raising=False)

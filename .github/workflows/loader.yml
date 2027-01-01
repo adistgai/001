@@ -22,9 +22,14 @@ on:
         required: false
         type: boolean
         default: false
+      publish_report:
+        description: "Opublikuj raport do brancha reports/loader-<run_id> (tylko agregaty QC, bez sekretów)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
@@ -76,4 +81,21 @@ jobs:
           else
             ARGS+=(--dry-run)
           fi
+          if [ "${{ inputs.publish_report }}" = "true" ]; then
+            ARGS+=(--report-out reports/loader-report.txt)
+          fi
           python -m src.loader "${ARGS[@]}" --no-dotenv
+
+      - name: Publish loader report to a reports branch
+        if: ${{ always() && inputs.publish_report }}
+        run: |
+          if [ ! -s reports/loader-report.txt ]; then
+            echo "Brak pliku raportu (loader nie doszedł do raportu) — nic do publikacji."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "reports/loader-${{ github.run_id }}"
+          git add reports/loader-report.txt
+          git commit -m "Raport loadera (run ${{ github.run_id }})"
+          git push origin "HEAD:reports/loader-${{ github.run_id }}"

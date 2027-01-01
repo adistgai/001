@@ -31,6 +31,7 @@ import re
 import sys
 from collections import Counter
 from collections.abc import Mapping, Sequence
+from pathlib import Path
 from typing import Any
 
 from src.tigris_client import (
@@ -562,6 +563,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--manifest-key", default=DEFAULT_MANIFEST_KEY, help="Klucz manifestu proweniencji.")
     parser.add_argument("--no-dotenv", action="store_true", help="Nie wczytuj pliku .env.")
     parser.add_argument("--json", action="store_true", dest="json_output", help="Wypisz raport jako JSON.")
+    parser.add_argument("--report-out", metavar="FILE", help="Zapisz ten sam raport dodatkowo do pliku (np. do publikacji w repo).")
     args = parser.parse_args(argv)
 
     settings, missing = _try_settings(use_dotenv=not args.no_dotenv)
@@ -596,9 +598,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         report["failures"] = [_redact(f, settings) for f in report["failures"]]
 
     if args.json_output:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        output_text = json.dumps(report, ensure_ascii=False, indent=2)
     else:
-        print(format_loader_text(report))
+        output_text = format_loader_text(report)
+    print(output_text)
+    if args.report_out:
+        try:
+            out_path = Path(args.report_out)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            out_path.write_text(output_text + "\n", encoding="utf-8")
+        except Exception as exc:  # noqa: BLE001 — CLI raportuje błąd zapisu raportu
+            print(f"FAIL — {_redact(f'{type(exc).__name__}: {exc}', settings)}", file=sys.stderr)
+            return 1
     return 0 if report.get("ok") else 1
 
 
