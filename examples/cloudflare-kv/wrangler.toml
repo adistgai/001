@@ -1,0 +1,9 @@
+name = "json-kv-worker"
+main = "worker-kv.js"
+compatibility_date = "2026-01-01"
+
+# KV - bez karty na planie Workers Free
+# Utworz namespace: npx wrangler kv namespace create JSON_STORE
+[[kv_namespaces]]
+binding = "JSON_STORE"
+id = "WKLEJ-TUTAJ-ID-Z-KROKU-CREATE"

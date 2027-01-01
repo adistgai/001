@@ -1,0 +1,15 @@
+{
+  "name": "r2-json-example",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cloudflare R2 jako magazyn plikow JSON - przyklad Node.js",
+  "main": "json-r2.js",
+  "scripts": {
+    "start": "node json-r2.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "@aws-sdk/s3-request-presigner": "^3.600.0",
+    "dotenv": "^16.4.5"
+  }
+}

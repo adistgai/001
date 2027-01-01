@@ -1,0 +1,8 @@
+name = "r2-json-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Binding R2 - Worker dostaje dostep do bucketa BEZ kluczy S3
+[[r2_buckets]]
+binding = "JSON_BUCKET"
+bucket_name = "moje-jsony"
