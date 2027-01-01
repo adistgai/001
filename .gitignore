@@ -4,3 +4,8 @@ __pycache__/
 *.pyc
 .wrangler/
 .dev.vars
+
+# Archiwa — trzymaj poza Gitem (użyj GitHub Releases, patrz ARCHIWUM-500MB.md)
+archiwum/
+*.tar.zst
+*.7z.*
