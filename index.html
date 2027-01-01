@@ -81,7 +81,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
 </nav>
 
 <div class="grid">
@@ -154,8 +154,10 @@ oraz kursy <code>odds_*</code>, <code>be_odds_*</code> i per bukmacher (<code>be
 
 <h2 id="dane-qc">Dane i QC — próbka: Cypr</h2>
 <p class="muted">Sonda v1 dla PL/EN/USA jest zweryfikowana w Actions. Pełne QC (sonda v2 <code>--full-scan</code> i loader
-dry-run) czeka na przebiegi dla PL/EN/USA/CY. Poniżej tylko policone agregaty z załączonego pliku
-<code>mecze/cyprus.json</code> — bez nich nie wolno zakładać semantyki strzelców ani kursów w loaderze.</p>
+dry-run) czeka na przebiegi dla PL/EN/USA/CY. Szczegółową kontrolę z próbki Cypr pokazuję tylko po rozwinięciu —
+do interpretacji analiz wystarczy wynik FT jako autorytatywny oraz flaga kompletności strzelców.</p>
+<details>
+<summary>Pokaż szczegóły kontroli jakości (próbka Cypr — na co dzień niepotrzebne)</summary>
 <div class="tablewrap"><table>
   <tr><th>Kontrola</th><th>Wynik dla <code>cyprus.json</code></th></tr>
   <tr><td>Plik</td><td><code>generated_at=2026-12-30T19:11:23Z</code>, <code>demo=False</code>, <code>count=4410</code> zgodny z liczbą meczów; Cyprus League, 2007-09-01–2026-12-21</td></tr>
@@ -167,6 +169,7 @@ dry-run) czeka na przebiegi dla PL/EN/USA/CY. Poniżej tylko policone agregaty z
 <p class="muted">Loader v1 na tej podstawie oznacza każdy rekord flagą kompletności strzelców, a wynik FT zostawia
 autorytatywny. QC odrzuca m.in. brak drużyn/dat/<code>source_match_id</code>, niepełne/ujemne wyniki i HT&gt;FT
 oraz duplikaty <code>match_id</code>; zapis <code>normalized/v1</code> tylko przy zerowych odrzuceniach.</p>
+</details>
 
 <h2 id="analizy">Analizy wstępne — rozkłady</h2>
 <p class="muted">Poziome słupki poniżej liczymy wyłącznie z załączonego pliku <code>mecze/cyprus.json</code>
@@ -240,6 +243,19 @@ dry-run w GitHub Actions. Przy każdym wykresie podajemy mianownik, liczebność
   <div class="bar-row"><span class="bar-label">Neobet</span><span class="bar-track"><span class="bar-fill" style="display:block;width:9.3%"></span></span><span class="bar-val">585 · 9,3%</span></div>
   <p class="muted" style="margin-bottom:2px">Uwaga: <code>penalty=true</code> i <code>own_goal=true</code> nie występują na Cyprze (0/8315) — tych flag nie traktujemy jako prawdziwych dla CY.</p>
 </div>
+
+<h2 id="analizy-pelne">Analizy pełne per kraj</h2>
+<p class="muted"><span class="next">Po runach Actions.</span> Tylko statusy i liczby meczów zweryfikowane sondą v1 —
+żadnych rozkładów per kraj, dopóki sonda v2 w pełnym skanie i loader dry-run nie przeanalizują całych plików
+PL/EN/USA/CY. Po akceptacji raportów dodamy tu te same poziome wykresy co wyżej, osobno dla każdego kraju:
+wyniki FT/HT, suma i różnica goli, BTTS, over/under, macierz HT→FT, strzelcy oraz kursy z devig.</p>
+<div class="tablewrap"><table>
+  <tr><th>Kraj</th><th>Mecze (sonda v1)</th><th>Sonda v1</th><th>Pełne rozkłady</th></tr>
+  <tr><td>Polska</td><td>23 517</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
+  <tr><td>Anglia</td><td>70 308</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
+  <tr><td>USA</td><td>14 248</td><td><span class="done">zweryfikowana</span></td><td><span class="next">czeka na <code>--full-scan</code> + loader dry-run</span></td></tr>
+  <tr><td>Cypr</td><td>4410</td><td><span class="done">próbka policzona powyżej</span></td><td><span class="next">potwierdzenie sondą v2 w pełnym skanie</span></td></tr>
+</table></div>
 
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
@@ -349,7 +365,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, katalog <code>docs/</code>) — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo) — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera danych meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>. Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
 </footer>
