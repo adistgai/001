@@ -108,6 +108,21 @@ def level_for_league(country_slug: str, league: str | None) -> int | None:
     match = re.search(r"\bleague\s+(iv|iii|ii|i|v)\b", norm)
     if match:
         return _ROMAN[match.group(1)]
+    match = re.search(r"\bserie\s+([a-d])\b", norm)
+    if match:
+        return {"a": 1, "b": 2, "c": 3, "d": 4}[match.group(1)]
+    match = re.match(r"(\d+)\s+(liga|lig|bundesliga|division|league|divisie)\b", norm)
+    if match:
+        return int(match.group(1))
+    if "segunda rfef" in norm:
+        return 4
+    if norm in {"segunda liga", "segunda division", "segunda"}:
+        return 2
+    match = re.search(r"\bleague\s+(\d+)$", norm)
+    if match:
+        return int(match.group(1))
+    if norm in {"super league", "super lig", "premiership", "j league", "allsvenskan", "eliteserien"}:
+        return 1
 
     if norm in _TOP_LEAGUE_NAMES:
         return 1
