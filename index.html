@@ -45,6 +45,20 @@
   .next { color: var(--amber); font-weight: 700; }
   details { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 6px 16px; margin: 12px 0; }
   summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+  .nav { position: sticky; top: 0; z-index: 5; background: rgba(11,18,32,.94); border-bottom: 1px solid var(--border); padding: 10px 2px; margin-top: 14px; }
+  .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; font-size: .92rem; white-space: nowrap; }
+  .nav a:hover { color: var(--text); text-decoration: underline; }
+  .bars { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin: 12px 0 20px; }
+  .bars h3 { margin: 2px 0 4px; }
+  .bars .denom { color: var(--muted); font-size: .86rem; margin: 0 0 12px; }
+  .bar-row { display: grid; grid-template-columns: 210px 1fr 150px; gap: 10px; align-items: center; margin: 7px 0; font-size: .9rem; }
+  .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { background: var(--code); border: 1px solid var(--border); border-radius: 999px; height: 16px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .bar-fill.g { background: var(--green); }
+  .bar-fill.a { background: var(--amber); }
+  .bar-val { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  @media (max-width: 640px) { .bar-row { grid-template-columns: 118px 1fr 104px; font-size: .82rem; } .nav a { margin-right: 11px; } }
   footer { margin-top: 48px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); padding-top: 16px; }
 </style>
 </head>
@@ -61,9 +75,14 @@
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
     <span>Loader: kod gotowy (dry-run)</span>
-    <span>Dashboard: w planie</span>
+    <span>Analizy wstępne: Cypr (próbka)</span>
+    <span>Model: etap 4</span>
   </div>
 </header>
+
+<nav class="nav" aria-label="Spis treści strony">
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+</nav>
 
 <div class="grid">
   <div class="card"><div class="num">123</div><div class="lab">obiektów w buckecie <code>mecze-archiwum</code><br>wszystkie pod prefiksem <code>mecze/</code></div></div>
@@ -88,7 +107,7 @@
 i końcowy (FT), listę strzelców (<code>goals[]</code>: nazwisko, minuta, strona, karny/gol samobójczy)
 oraz kursy <code>odds_*</code>, <code>be_odds_*</code> i per bukmacher (<code>be_odds_by_book[]</code>).</p>
 
-<h2>Co zostało zbudowane</h2>
+<h2 id="budowa">Co zostało zbudowane</h2>
 <div class="tablewrap"><table>
   <tr><th>Etap</th><th>Zakres</th><th>Status</th><th>Kod / dowód</th></tr>
   <tr>
@@ -133,6 +152,95 @@ oraz kursy <code>odds_*</code>, <code>be_odds_*</code> i per bukmacher (<code>be
       <td><a href="https://github.com/adistgai/001/actions/runs/53166680386">53166680386</a></td></tr>
 </table></div>
 
+<h2 id="dane-qc">Dane i QC — próbka: Cypr</h2>
+<p class="muted">Sonda v1 dla PL/EN/USA jest zweryfikowana w Actions. Pełne QC (sonda v2 <code>--full-scan</code> i loader
+dry-run) czeka na przebiegi dla PL/EN/USA/CY. Poniżej tylko policone agregaty z załączonego pliku
+<code>mecze/cyprus.json</code> — bez nich nie wolno zakładać semantyki strzelców ani kursów w loaderze.</p>
+<div class="tablewrap"><table>
+  <tr><th>Kontrola</th><th>Wynik dla <code>cyprus.json</code></th></tr>
+  <tr><td>Plik</td><td><code>generated_at=2026-12-30T19:11:23Z</code>, <code>demo=False</code>, <code>count=4410</code> zgodny z liczbą meczów; Cyprus League, 2007-09-01–2026-12-21</td></tr>
+  <tr><td>Strzelcy <code>goals[]</code></td><td>3014 meczów z niepustą listą · 8315 wpisów (gospodarze 4255, goście 4060)</td></tr>
+  <tr><td>Kompletność vs FT</td><td>zgodna 2479 · częściowa 535 · rozegrane bez listy 1352 · nierozegrane 44 — szczegóły na wykresach poniżej</td></tr>
+  <tr><td>Minuty i flagi</td><td>minuta zawsze string; 714 wpisów z czasem doliczonym (8,6%). <code>penalty</code> i <code>own_goal</code> zawsze <code>false</code> (0/8315) — dla CY nie traktujemy ich jako prawdziwych</td></tr>
+  <tr><td>Kursy per bukmacher</td><td>6293 wpisy w <code>be_odds_by_book</code> u 4 bukmacherów — szczegóły poniżej; semantykę <code>odds_/be_/op_</code> rozstrzyga sonda v2 w pełnym skanie</td></tr>
+</table></div>
+<p class="muted">Loader v1 na tej podstawie oznacza każdy rekord flagą kompletności strzelców, a wynik FT zostawia
+autorytatywny. QC odrzuca m.in. brak drużyn/dat/<code>source_match_id</code>, niepełne/ujemne wyniki i HT&gt;FT
+oraz duplikaty <code>match_id</code>; zapis <code>normalized/v1</code> tylko przy zerowych odrzuceniach.</p>
+
+<h2 id="analizy">Analizy wstępne — rozkłady</h2>
+<p class="muted">Poziome słupki poniżej liczymy wyłącznie z załączonego pliku <code>mecze/cyprus.json</code>
+(<code>generated_at=2026-12-30T19:11:23Z</code>, <code>count=4410</code>, Cyprus League, mecze 2007-09-01–2026-12-21).
+To próbka jednego kraju, nie całe archiwum: pełne rozkłady PL/EN/USA/CY dodamy po sondzie v2 i loaderze
+dry-run w GitHub Actions. Przy każdym wykresie podajemy mianownik, liczebność i procenty.</p>
+
+<div class="bars">
+  <h3>Kompletność listy strzelców względem wyniku FT</h3>
+  <p class="denom">Wszystkie mecze w pliku · n = 4410</p>
+  <div class="bar-row"><span class="bar-label">Zgodna z FT</span><span class="bar-track"><span class="bar-fill g" style="display:block;width:56.2%"></span></span><span class="bar-val">2479 · 56,2%</span></div>
+  <div class="bar-row"><span class="bar-label">Krótsza niż FT (częściowa)</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:12.1%"></span></span><span class="bar-val">535 · 12,1%</span></div>
+  <div class="bar-row"><span class="bar-label">Rozegrany mecz bez listy goli</span><span class="bar-track"><span class="bar-fill" style="display:block;width:30.7%"></span></span><span class="bar-val">1352 · 30,7%</span></div>
+  <div class="bar-row"><span class="bar-label">Nierozegrany (brak FT)</span><span class="bar-track"><span class="bar-fill" style="display:block;width:1.0%"></span></span><span class="bar-val">44 · 1,0%</span></div>
+  <p class="muted" style="margin-bottom:2px">Wynik FT zostaje autorytatywny; lista strzelców wymaga flagi kompletności.</p>
+</div>
+
+<div class="bars">
+  <h3>Wyniki końcowe FT</h3>
+  <p class="denom">Rozegrane mecze · n = 4366</p>
+  <div class="bar-row"><span class="bar-label">1 — zwycięstwo gospodarzy</span><span class="bar-track"><span class="bar-fill" style="display:block;width:44.1%"></span></span><span class="bar-val">1924 · 44,1%</span></div>
+  <div class="bar-row"><span class="bar-label">X — remis</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:23.6%"></span></span><span class="bar-val">1029 · 23,6%</span></div>
+  <div class="bar-row"><span class="bar-label">2 — zwycięstwo gości</span><span class="bar-track"><span class="bar-fill" style="display:block;width:32.4%"></span></span><span class="bar-val">1413 · 32,4%</span></div>
+</div>
+
+<div class="bars">
+  <h3>Suma goli FT w meczu</h3>
+  <p class="denom">Rozegrane mecze · n = 4366 · słupek = udział procentowy</p>
+  <div class="bar-row"><span class="bar-label">0 goli</span><span class="bar-track"><span class="bar-fill" style="display:block;width:7.6%"></span></span><span class="bar-val">330 · 7,6%</span></div>
+  <div class="bar-row"><span class="bar-label">1 gol</span><span class="bar-track"><span class="bar-fill" style="display:block;width:18.5%"></span></span><span class="bar-val">807 · 18,5%</span></div>
+  <div class="bar-row"><span class="bar-label">2 gole</span><span class="bar-track"><span class="bar-fill" style="display:block;width:23.2%"></span></span><span class="bar-val">1014 · 23,2%</span></div>
+  <div class="bar-row"><span class="bar-label">3 gole</span><span class="bar-track"><span class="bar-fill" style="display:block;width:23.0%"></span></span><span class="bar-val">1005 · 23,0%</span></div>
+  <div class="bar-row"><span class="bar-label">4 gole</span><span class="bar-track"><span class="bar-fill" style="display:block;width:14.5%"></span></span><span class="bar-val">631 · 14,5%</span></div>
+  <div class="bar-row"><span class="bar-label">5 goli</span><span class="bar-track"><span class="bar-fill" style="display:block;width:7.3%"></span></span><span class="bar-val">317 · 7,3%</span></div>
+  <div class="bar-row"><span class="bar-label">6+ goli</span><span class="bar-track"><span class="bar-fill" style="display:block;width:6.0%"></span></span><span class="bar-val">262 · 6,0%</span></div>
+</div>
+
+<div class="bars">
+  <h3>Pokrycie listą strzelców według lat</h3>
+  <p class="denom">Rozegrane mecze z niepustą listą <code>goals[]</code> · słupek = procent rozegranych meczów w erze</p>
+  <div class="bar-row"><span class="bar-label">2007–2010</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:0%"></span></span><span class="bar-val">0/753 · 0,0%</span></div>
+  <div class="bar-row"><span class="bar-label">2011</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:13.3%"></span></span><span class="bar-val">28/210 · 13,3%</span></div>
+  <div class="bar-row"><span class="bar-label">2012</span><span class="bar-track"><span class="bar-fill a" style="display:block;width:42.2%"></span></span><span class="bar-val">95/225 · 42,2%</span></div>
+  <div class="bar-row"><span class="bar-label">2013</span><span class="bar-track"><span class="bar-fill g" style="display:block;width:92.5%"></span></span><span class="bar-val">196/212 · 92,5%</span></div>
+  <div class="bar-row"><span class="bar-label">2014–2019</span><span class="bar-track"><span class="bar-fill g" style="display:block;width:91.1%"></span></span><span class="bar-val">1213/1331 · 91,1%</span></div>
+  <div class="bar-row"><span class="bar-label">2020–2026</span><span class="bar-track"><span class="bar-fill g" style="display:block;width:90.6%"></span></span><span class="bar-val">1482/1635 · 90,6%</span></div>
+</div>
+
+<div class="bars">
+  <h3>Najczęstsi strzelcy (Top 10)</h3>
+  <p class="denom">Wpisy <code>goals[]</code> · n = 8315 · słupek względem lidera (105) · dolne oszacowanie przez niekompletne listy</p>
+  <div class="bar-row"><span class="bar-label">Trickovski Ivan</span><span class="bar-track"><span class="bar-fill" style="display:block;width:100%"></span></span><span class="bar-val">105 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Papoulis Fotis</span><span class="bar-track"><span class="bar-fill" style="display:block;width:83.8%"></span></span><span class="bar-val">88 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Derbyshire Matt</span><span class="bar-track"><span class="bar-fill" style="display:block;width:61.9%"></span></span><span class="bar-val">65 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Sadik Berat</span><span class="bar-track"><span class="bar-fill" style="display:block;width:58.1%"></span></span><span class="bar-val">61 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Makris Andreas</span><span class="bar-track"><span class="bar-fill" style="display:block;width:51.4%"></span></span><span class="bar-val">54 gole</span></div>
+  <div class="bar-row"><span class="bar-label">Jairo</span><span class="bar-track"><span class="bar-fill" style="display:block;width:50.5%"></span></span><span class="bar-val">53 gole</span></div>
+  <div class="bar-row"><span class="bar-label">Schembri Andre</span><span class="bar-track"><span class="bar-fill" style="display:block;width:50.5%"></span></span><span class="bar-val">53 gole</span></div>
+  <div class="bar-row"><span class="bar-label">Pittas Ioannis</span><span class="bar-track"><span class="bar-fill" style="display:block;width:48.6%"></span></span><span class="bar-val">51 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Sotiriou Pieros</span><span class="bar-track"><span class="bar-fill" style="display:block;width:46.7%"></span></span><span class="bar-val">49 goli</span></div>
+  <div class="bar-row"><span class="bar-label">Zelaya Emilio</span><span class="bar-track"><span class="bar-fill" style="display:block;width:44.8%"></span></span><span class="bar-val">47 goli</span></div>
+  <p class="muted" style="margin-bottom:2px">Gospodarze: 4255 wpisów (51,2%) · goście: 4060 (48,8%) · minuty z doliczonym czasem: 714 (8,6%).</p>
+</div>
+
+<div class="bars">
+  <h3>Kursy per bukmacher w <code>be_odds_by_book</code></h3>
+  <p class="denom">Wpisy bukmacherów · n = 6293</p>
+  <div class="bar-row"><span class="bar-label">Interwetten</span><span class="bar-track"><span class="bar-fill" style="display:block;width:65.9%"></span></span><span class="bar-val">4147 · 65,9%</span></div>
+  <div class="bar-row"><span class="bar-label">Betano.de</span><span class="bar-track"><span class="bar-fill" style="display:block;width:13.4%"></span></span><span class="bar-val">845 · 13,4%</span></div>
+  <div class="bar-row"><span class="bar-label">bet-at-home.de</span><span class="bar-track"><span class="bar-fill" style="display:block;width:11.4%"></span></span><span class="bar-val">716 · 11,4%</span></div>
+  <div class="bar-row"><span class="bar-label">Neobet</span><span class="bar-track"><span class="bar-fill" style="display:block;width:9.3%"></span></span><span class="bar-val">585 · 9,3%</span></div>
+  <p class="muted" style="margin-bottom:2px">Uwaga: <code>penalty=true</code> i <code>own_goal=true</code> nie występują na Cyprze (0/8315) — tych flag nie traktujemy jako prawdziwych dla CY.</p>
+</div>
+
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
 pełny wpis źródłowy. W sondzie v2 dla pozostałych krajów sprawdzamy ten sam układ pól w pełnym skanie.</p>
@@ -167,7 +275,31 @@ niekompletne względem wyniku FT (w Cyprze: 2479 meczów kompletnych, 535 częś
 a flagi <code>penalty/own_goal</code> są tam zawsze <code>false</code>. Dlatego loader oznacza każdy rekord flagą
 kompletności strzelców, a wynikiem autorytatywnym zostaje FT.</p>
 
-<h2>Skille użyte przy pracy</h2>
+<h2 id="model">Model i backtest</h2>
+<p><span class="next">Etap 4 — jeszcze nie rozpoczęty.</span> Ta sekcja celowo nie pokazuje żadnych liczb:
+wyniki modelu opublikujemy dopiero po prawdziwym backteście.</p>
+<ul>
+  <li><b>Pilotaż jednej ligi:</b> Poisson / Dixon-Coles na rekordach znormalizowanych — wyłącznie pola pojedynczego meczu (HT/FT, strzelcy, kursy), bez xG, składów i źródeł zewnętrznych.</li>
+  <li><b>Walk-forward:</b> każda predykcja tylko na danych wcześniejszych niż mecz; bez wycieku z przyszłości.</li>
+  <li><b>Metryki:</b> log-loss, kalibracja, EV/CLV i ROI — zawsze razem z liczbą prób <code>n</code>. Dopóki backtest nie powstanie, tu nie ma wyników do pokazania.</li>
+</ul>
+
+<h2 id="automatyzacja">Automatyzacja</h2>
+<div class="tablewrap"><table>
+  <tr><th>Workflow</th><th>Rola</th><th>Bezpieczeństwo</th></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/test-tigris.yml">Test Tigris connection</a></td>
+      <td>Testy, <code>--config-check</code>, diagnostyka <code>list_buckets → head_bucket → list_objects_v2</code></td>
+      <td>Sekrety tylko w env GitHub Actions, w logach jedynie „set”, nigdy wartości</td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/inventory.yml">Inventory / probe</a></td>
+      <td>Inwentaryzacja bucketa, sonda v1 oraz sonda v2 z <code>--full-scan</code></td>
+      <td>Read-only; pełny skan tylko po świadomym włączeniu <code>full_scan</code></td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/loader.yml">Loader</a></td>
+      <td>Normalizacja <code>mecze/&lt;kraj&gt;.json → normalized/v1/</code> z QC i proweniencją</td>
+      <td>Domyślnie dry-run; zapis tylko przy <code>write=true</code> i zerowej liczbie odrzuceń; źródła read-only</td></tr>
+</table></div>
+<p class="muted">Docelowy łańcuch: sonda → loader dry-run → potwierdzony zapis → analizy → model/backtest → raporty na tej stronie.</p>
+
+<h2 id="skille">Skille użyte przy pracy</h2>
 <h3>Aktywnie używane (skille projektowe w repo)</h3>
 <div class="tablewrap"><table>
   <tr><th>Skill</th><th>Zakres</th></tr>
@@ -202,7 +334,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
   <li>Po akceptacji raportów: zapis <code>normalized/v1/</code>, analizy rozkładów poziomów, potem model i dashboard na tej stronie.</li>
 </ol>
 
-<h2>Linki</h2>
+<h2 id="linki">Linki</h2>
 <ul>
   <li>Repozytorium: <a href="https://github.com/adistgai/001">github.com/adistgai/001</a></li>
   <li>Pull requesty: <a href="https://github.com/adistgai/001/pull/1">#1</a> ·
