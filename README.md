@@ -10,9 +10,12 @@ Czyste repozytorium startowe: **kod w gitcie, dane JSON wyłącznie w Tigris Sto
   model-discipline/            # walk-forward, devig, CLV, raportowanie
 .github/workflows/
   test-tigris.yml              # ręczny test połączenia z CI
+  inventory.yml                # ręczna inwentaryzacja bucketa + sonda schematu
 skills/README.md               # lista zewnętrznych skilli do doinstalowania
 src/tigris_client.py           # klient S3 + diagnostyka połączenia
+src/inventory.py               # inwentaryzacja (list) i sonda schematu (probe)
 tests/test_tigris_client.py    # testy konfiguracji bez sieci
+tests/test_inventory.py        # testy inwentaryzacji/sondy bez sieci
 .env.example                   # wzór zmiennych środowiskowych
 requirements.txt               # minimalne zależności (Tigris)
 ```
@@ -55,6 +58,30 @@ Kody wyjścia: `0` = OK, `1` = diagnostyka wykazała błąd połączenia,
 
 Workflow najpierw uruchamia testy jednostkowe (`pytest -q`, bez sieci),
 potem `--config-check` i `--check`.
+
+## Inwentaryzacja i sonda schematu (stan faktyczny bucketa)
+
+Połączenie z bucketem `mecze-archiwum` jest potwierdzone w CI. Faktyczny
+układ danych źródłowych (odczytujemy go, nie nadpisujemy):
+
+- obiekty per kraj: `mecze/<kraj>.json` (np. `mecze/poland.json`, ~30 MB),
+- plik per kraj to obiekt JSON: `generated_at`, `demo`, `count`, `matches[]`,
+- manifest/indeks per kraj z proweniencją: `date`, `note`
+  („FAZA 2 lokalnie (DE), pelne kursy --all-odds”), `origin: local-de`.
+
+Narzędzia (`src/inventory.py`, tylko odczyt):
+
+```bash
+python -m src.inventory --list --prefix mecze/          # lista metadanych, bez pobierania treści
+python -m src.inventory --probe-key mecze/poland.json   # sonda schematu jednego pliku
+python -m src.inventory --probe-key mecze/poland.json --probe-key mecze/england.json --json
+```
+
+Sonda wypisuje pola/typy rekordów `matches`, podklucze pól zagnieżdżonych,
+zakresy dat i niskokardynalne wartości kategoryczne — nie wypisuje rekordów.
+
+W Actions: *Actions → Tigris inventory and schema probe → Run workflow*
+(`mode=list` albo `mode=probe` + `probe_keys`) — wymaga scalenia do `main`.
 
 ## Dalej
 

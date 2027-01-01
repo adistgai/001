@@ -331,6 +331,60 @@ def list_keys(client: Any, bucket: str, prefix: str = "", *, max_keys: int = 100
     return keys
 
 
+def list_object_infos(client: Any, bucket: str, prefix: str = "") -> list[dict[str, Any]]:
+    """Listuj obiekty z metadanymi (klucz, rozmiar, data modyfikacji) — bez pobierania treści.
+
+    Normalizacja do dictów ``{"key", "size", "last_modified", "type"}``;
+    ``last_modified`` zawsze jako string ISO 8601 (lub ``None``).
+    """
+    raw_objects: list[Mapping[str, Any]] = []
+    paginator = client.get_paginator("list_objects_v2") if hasattr(client, "get_paginator") else None
+    if paginator is not None:
+        for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
+            raw_objects.extend(page.get("Contents", []) or [])
+    else:  # prosty klient/stub bez paginatora
+        response = client.list_objects_v2(Bucket=bucket, Prefix=prefix)
+        raw_objects.extend(response.get("Contents", []) or [])
+
+    infos: list[dict[str, Any]] = []
+    for obj in raw_objects:
+        modified = obj.get("LastModified")
+        if hasattr(modified, "isoformat"):
+            modified_text: str | None = modified.isoformat().replace("+00:00", "Z")
+        elif modified is None:
+            modified_text = None
+        else:
+            modified_text = str(modified)
+        infos.append(
+            {
+                "key": str(obj.get("Key", "")),
+                "size": int(obj.get("Size", 0) or 0),
+                "last_modified": modified_text,
+                "type": obj.get("Type"),
+            }
+        )
+    return infos
+
+
+def head_object_info(client: Any, bucket: str, key: str) -> dict[str, Any]:
+    """Powierzchniowe metadane jednego obiektu (bez pobierania treści)."""
+    response = client.head_object(Bucket=bucket, Key=key)
+    modified = response.get("LastModified")
+    if hasattr(modified, "isoformat"):
+        modified_text: str | None = modified.isoformat().replace("+00:00", "Z")
+    elif modified is None:
+        modified_text = None
+    else:
+        modified_text = str(modified)
+    return {
+        "key": key,
+        "size": int(response.get("ContentLength", 0) or 0),
+        "last_modified": modified_text,
+        "content_type": response.get("ContentType"),
+        "type": response.get("StorageClass") or response.get("Type"),
+    }
+
+
 def get_json(client: Any, bucket: str, key: str) -> Any:
     response = client.get_object(Bucket=bucket, Key=key)
     body = response["Body"]
