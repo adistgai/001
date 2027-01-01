@@ -207,17 +207,6 @@
     <div class="charts" id="charts"></div>
   </section>
 
-  <section class="card" id="sezon">
-    <header><h2>Tabela końcowa sezonu</h2><span class="muted">pozycje 1–4 wyróżnione</span></header>
-    <div class="filters-bar" style="padding:0"><div class="wrap" style="padding:0">
-      <label class="f"><span>Liga</span><select id="sLeague"></select></label>
-      <label class="f"><span>Sezon</span><select id="sSeason"></select></label>
-    </div></div>
-    <div id="seasonTable"></div>
-    <h4>Mistrzowie sezonów</h4>
-    <div id="champs"></div>
-  </section>
-
   <section class="card row-only" id="mecze">
     <header><h2>Ostatnie mecze</h2><span class="muted" id="recentInfo"></span></header>
     <div id="recent"></div>
@@ -235,7 +224,7 @@
   </section>
 
   <section class="card row-only" id="poisson">
-    <header><h2>Builder Poissona</h2><span class="muted">siły ataku i obrony w obrębie ligi</span></header>
+    <header><h2>Kalkulator Poissona</h2><span class="muted">siły ataku i obrony w obrębie ligi</span></header>
     <div class="poisson-wrap">
       <div class="filters-bar" style="padding:0;overflow:visible"><div class="wrap" style="padding:0;flex-direction:column;align-items:stretch">
         <label class="f"><span>Gospodarz</span><select id="pHome"></select></label>
@@ -463,10 +452,11 @@ LIMIT 20;</textarea>
     return list;
   }
   function populateLeagues() {
-    var leagues = CATALOG.filter(function (x) { return x.country === S.country; })
-;
+    var leagues = CATALOG.filter(function (x) { return x.country === S.country; });
     var present = {};
     S.rows.forEach(function (r) { present[r.league] = 1; });
+    leagues = leagues.map(function (l, i) { return { league: l.league, lv: parseInt(String(l.level || "").replace(/\D/g, ""), 10) || 99, i: i }; })
+      .sort(function (a, b) { return a.lv - b.lv || a.i - b.i; });
     var names = leagues.map(function (l) { return l.league; }).filter(function (n) { return present[n]; });
     if (!names.length) names = Object.keys(present).sort();
     $("fLeague").innerHTML = '<option value="">Wszystkie ligi</option>' + names.map(function (n) {
@@ -509,7 +499,9 @@ LIMIT 20;</textarea>
       populateLeagues();
       populateSeasons();
       setDateRange();
-      $("fLeague").value = ""; $("fSeason").value = ""; $("fVenue").value = "all";
+      $("fLeague").value = "";
+      var curSeason = seasonOf(new Date().toISOString().slice(0, 10)), sOpts = [].map.call($("fSeason").options, function (o) { return o.value; });
+      $("fSeason").value = sOpts.indexOf(curSeason) >= 0 ? curSeason : (sOpts[1] || ""); $("fVenue").value = "all";
       $("fResult").value = "all"; $("fGoals").value = "0"; $("fOdds").value = "all";
       applyFilters();
       setStatus("ok", "na żywo · " + fmtN(rows.length) + " rozegranych meczów");
@@ -874,12 +866,10 @@ LIMIT 20;</textarea>
     var cells = [];
     for (var x = 0; x < MAX; x++) for (var y = 0; y < MAX; y++) cells.push({ h: x, a: y, p: grid[x][y] / total });
     cells.sort(function (u, v) { return v.p - u.p; });
-    var fair = function (p) { return p ? num(1 / p, 2) : "—"; };
     var probBar = '<div class="prob"><i style="width:' + (p1 * 100) + '%;background:var(--accent-2)"></i><i style="width:' + (px * 100) + '%;background:var(--warn)"></i><i style="width:' + (p2 * 100) + '%;background:var(--accent)"></i></div>';
     $("poissonOut").innerHTML =
       card("Prawdopodobieństwa 1X2", h + " · remis · " + a, probBar + '<div class="kpis">' + kpi("1", pct(p1)) + kpi("X", pct(px)) + kpi("2", pct(p2)) + "</div>", true) +
       card("Over 2,5 i BTTS", "model Poissona", '<div class="kpis">' + kpi("Over 2,5", pct(over25)) + kpi("BTTS", pct(btts)) + "</div>") +
-      card("Kursy uczciwe 1X2", "1 / X / 2", '<div class="kpis">' + kpi("1", fair(p1)) + kpi("X", fair(px)) + kpi("2", fair(p2)) + "</div>") +
       card("Najbardziej prawdopodobne wyniki", "top 6 · model Poissona",
         '<div class="scores">' + cells.slice(0, 6).map(function (c) { return "<span>" + c.h + ":" + c.a + " · " + pct(c.p) + "</span>"; }).join("") + "</div>", true);
   }
@@ -1011,11 +1001,10 @@ LIMIT 20;</textarea>
       q("agg_ht", "ht_res.asc,ft_res.asc"),
       q("agg_time", "wd.asc,hour.asc"),
       q("agg_calib", "bucket.asc"),
-      q("agg_team", "country.asc,league.asc,team.asc"),
-      q("agg_team_season", "country.asc,league.asc,season.asc,team.asc")
+      q("agg_team", "country.asc,league.asc,team.asc")
     ]).then(function (res) {
       if (seq !== loadSeq) return;
-      AGG = { month: res[0], ls: res[1], score: res[2], ht: res[3], time: res[4], calib: res[5], team: res[6], ts: res[7] };
+      AGG = { month: res[0], ls: res[1], score: res[2], ht: res[3], time: res[4], calib: res[5], team: res[6] };
       render();
       var total = AGG.month.reduce(function (s, m) { return s + m.n; }, 0);
       setStatus("ok", "agregaty · " + fmtN(total) + " meczów z wszystkich krajów");
@@ -1150,80 +1139,6 @@ LIMIT 20;</textarea>
     $("fLayout").addEventListener("change", function () { applyLayout(this.value); });
   }
 
-  // ---------- tabela końcowa sezonu ----------
-  function standingSort(a, b) {
-    return b.pts - a.pts || b.gd - a.gd || b.gf - a.gf || a.team.localeCompare(b.team, "pl");
-  }
-  function finalizeTeam(t) { t.pts = t.w * 3 + t.d; t.gd = t.gf - t.ga; t.ppg = t.p ? t.pts / t.p : 0; return t; }
-  function keyLabel(k) {
-    var p = k.split("|");
-    return S.mode === "all" ? p[0] + " · " + p[1] : p[1];
-  }
-  function seasonKeyList() {
-    var keys = {};
-    if (S.mode === "all") {
-      if (AGG && AGG.ts) AGG.ts.forEach(function (t) { keys[t.country + "|" + t.league] = true; });
-    } else {
-      S.rows.forEach(function (r) { keys[S.country + "|" + r.league] = true; });
-    }
-    return Object.keys(keys).sort(function (a, b) { return a.localeCompare(b, "pl"); });
-  }
-  function refreshSeasonSelect() {
-    var sel = $("sLeague"), keys = seasonKeyList(), prev = sel.value;
-    sel.innerHTML = keys.map(function (k) { return '<option value="' + esc(k) + '">' + esc(keyLabel(k)) + "</option>"; }).join("");
-    var preferred = S.mode === "country" && S.league ? S.country + "|" + S.league : "";
-    if (keys.indexOf(prev) >= 0) sel.value = prev;
-    else if (keys.indexOf(preferred) >= 0) sel.value = preferred;
-    else if (keys.length) sel.value = keys[0];
-  }
-  function seasonRowsFor(key) {
-    var p = key.split("|"), c = p[0], l = p[1];
-    if (S.mode === "all") {
-      return (AGG.ts || []).filter(function (t) { return t.country === c && t.league === l; }).map(finalizeTeam);
-    }
-    var bySeason = groupRows(S.rows.filter(function (r) { return r.league === l; }), function (r) { return seasonOf(r.date); });
-    var out = [];
-    Object.keys(bySeason).forEach(function (s) {
-      teamStats(bySeason[s]).forEach(function (t) { t.season = s; out.push(t); });
-    });
-    return out;
-  }
-  function renderSeason() {
-    var key = $("sLeague").value;
-    if (!key) {
-      $("seasonTable").innerHTML = '<div class="empty">Brak lig w danych.</div>';
-      $("champs").innerHTML = "";
-      return;
-    }
-    if (S.mode === "all" && !AGG) { $("seasonTable").innerHTML = '<div class="empty">Ładowanie…</div>'; return; }
-    var rows = seasonRowsFor(key);
-    var bySeason = groupRows(rows, function (r) { return r.season; });
-    var seasons = Object.keys(bySeason).sort().reverse();
-    var ss = $("sSeason"), prev = ss.value;
-    ss.innerHTML = seasons.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + "</option>"; }).join("");
-    ss.value = seasons.indexOf(prev) >= 0 ? prev : (seasons[0] || "");
-    var season = ss.value;
-    var st = (bySeason[season] || []).slice().sort(standingSort);
-    st.forEach(function (t, i) { t.pos = i + 1; });
-    mountTable($("seasonTable"), ["Poz.", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt", "Pkt/mecz", "Dom W%", "Wyj W%", "BTTS%"], st,
-      function (t) {
-        return '<tr class="' + (t.pos <= 4 ? "top4" : "") + '">' + td(t.pos, true) + td(esc(t.team), false) + td(t.p, true) +
-          td(t.w, true) + td(t.d, true) + td(t.l, true) + td(t.gf + ":" + t.ga, true) + td((t.gd > 0 ? "+" : "") + t.gd, true) +
-          td("<b>" + t.pts + "</b>", true) + td(num(t.ppg, 2), true) + td(pct(t.hp ? t.hw / t.hp : null), true) +
-          td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
-      }, 2);
-    var champs = seasons.map(function (s) {
-      var list = bySeason[s].slice().sort(standingSort);
-      var matches = list.reduce(function (a, t) { return a + t.p; }, 0) / 2;
-      return { season: s, c: list[0], r: list[1], teams: list.length, matches: matches };
-    });
-    mountTable($("champs"), ["Sezon", "Mistrz", "Pkt", "Wicemistrz", "Pkt", "Drużyn", "Mecze"], champs,
-      function (x) {
-        return "<tr>" + td(esc(x.season), false) + td("<b>" + esc(x.c.team) + "</b>", false) + td(x.c.pts, true) +
-          td(x.r ? esc(x.r.team) : "—", false) + td(x.r ? x.r.pts : "—", true) + td(x.teams, true) + td(fmtN(x.matches), true) + "</tr>";
-      }, 2);
-  }
-
   // ---------- render ----------
   function render() {
     if (S.mode === "all") {
@@ -1236,8 +1151,6 @@ LIMIT 20;</textarea>
       renderTable(base);
       renderPoisson(base);
     }
-    refreshSeasonSelect();
-    renderSeason();
     animateIn(document.querySelector("main"));
   }
 
@@ -1310,8 +1223,6 @@ LIMIT 20;</textarea>
     $("pHome").addEventListener("change", function () { renderPoisson(baseRows()); });
     $("pAway").addEventListener("change", function () { renderPoisson(baseRows()); });
     $("fReset").addEventListener("click", resetFilters);
-    $("sLeague").addEventListener("change", renderSeason);
-    $("sSeason").addEventListener("change", renderSeason);
     document.querySelectorAll("#tableModes button").forEach(function (b) {
       b.addEventListener("click", function () { S.tableMode = b.dataset.mode; renderTable(baseRows()); });
     });
