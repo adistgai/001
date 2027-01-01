@@ -86,7 +86,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V022</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V023</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -97,7 +97,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
 </nav>
 
 <div class="grid">
@@ -514,6 +514,37 @@ w GitHub Secrets i na stronie nigdy się nie pojawia.</p>
 </div>
 
 
+
+<h2 id="tabela">Tabela ligowa Home/Away — na żywo z Supabase</h2>
+<p class="muted">Rozbudowana tabela drużyny dla wybranej ligi. Klasyfikacja ogólna zawiera średnie punkty
+na mecz (suma punktów / liczba meczów); obok niej tabele Home i Away: liczba meczów i wygranychRemisów/
+porażek na danym terenie, ich procent oraz parametr 0/1 (1 tylko, gdy drużyna jest lepsza od średniej
+ligowej na danym terenie), strzelone/stracone bramki, średnie na mecz, stosunek średniej drużyny do
+średniej ligowej (3 miejsca po przecinku) i średni bilans bramkowy na mecz. Zakres dat (od–do) robi tabele
+„kolejka po kolejce" / na dowolny przedział — baza trzyma daty meczów, nie numery kolejek. Drużyny z <i>*</i>
+mają mniej niż 5 meczów na danym terenie.</p>
+<div class="picker">
+  <label class="out-label" for="tbCountry">Kraj</label>
+  <select id="tbCountry"></select>
+  <label class="out-label" for="tbLeague">Liga</label>
+  <select id="tbLeague"></select>
+  <label class="out-label" for="tbFrom">Odtąd (data, opcjonalnie)</label>
+  <input id="tbFrom" type="date">
+  <label class="out-label" for="tbTo">Dotąd (data, opcjonalnie)</label>
+  <input id="tbTo" type="date">
+  <div class="preset-row">
+    <button type="button" id="tbFetch">Pobierz tabelę z Supabase</button>
+    <span class="muted" id="tbStatus" role="status"></span>
+  </div>
+  <h3>Klasyfikacja ogólna</h3>
+  <div class="tablewrap"><table><thead id="tbHeadAll"></thead><tbody id="tbBodyAll"></tbody></table></div>
+  <h3>Home (dom)</h3>
+  <div class="tablewrap"><table><thead id="tbHeadHome"></thead><tbody id="tbBodyHome"></tbody></table></div>
+  <h3>Away (wyjazd)</h3>
+  <div class="tablewrap"><table><thead id="tbHeadAway"></thead><tbody id="tbBodyAway"></tbody></table></div>
+  <p class="muted" id="tbInfo"></p>
+</div>
+
 <h2 id="poisson">Builder Poissona — na żywo z bazy Supabase</h2>
 <p class="muted">Interaktywny model Poissona z korektą Dixona-Colesa liczony w przeglądarce na prawdziwych
 meczach z Supabase (tabela <code>matches</code>): wybierz kraj i ligę, pobierz mecze ligi, wskaż
@@ -759,7 +790,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V022 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V023 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
   analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
@@ -1322,14 +1353,23 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
       const clamp = function (v) { return Math.min(6, Math.max(0.03, v)); };
       return [clamp(mh * attH * defA), clamp(ma * attA * defH)];
     }
-    return { n: n, mh: mh, ma: ma, teams: Object.keys(T).sort(), lambdas: lambdas };
+    return { n: n, mh: mh, ma: ma, teams: Object.keys(T).sort(), counts: T, lambdas: lambdas };
   }
   function applyTeamLambdas() {
-    if (!stats || !homeSel.value || !awaySel.value) { return; }
+    if (!stats || !homeSel.value || !awaySel.value) { return false; }
+    const hc = stats.counts[homeSel.value], ac = stats.counts[awaySel.value];
+    const hn = hc ? hc.hn : 0, an = ac ? ac.an : 0;
+    if (hn < 5 || an < 5) {
+      statusEl.textContent = "Za mało danych: " + homeSel.value + " ma tylko " + hn +
+        " mecz(ów) u siebie, " + awaySel.value + " tylko " + an +
+        " na wyjeździe (minimum 5 na danym terenie). λ bez zmian — możesz ustawić ręcznie suwakami.";
+      return false;
+    }
     const pair = stats.lambdas(homeSel.value, awaySel.value);
     lhInput.value = String(Math.min(5, Math.max(0.05, pair[0])));
     laInput.value = String(Math.min(5, Math.max(0.05, pair[1])));
     render();
+    return true;
   }
   async function fetchLeague() {
     if (!SUPABASE_ANON_KEY) {
@@ -1355,8 +1395,9 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
       }
       stats = computeStats(rows);
       fillTeams(stats.teams);
-      applyTeamLambdas();
-      statusEl.textContent = "Pobrano " + rows.length + " meczów (" + rows[rows.length - 1].date + " … " + rows[0].date + "). λ oszacowane z siły drużyn.";
+      if (applyTeamLambdas()) {
+        statusEl.textContent = "Pobrano " + rows.length + " meczów (" + rows[rows.length - 1].date + " … " + rows[0].date + "). λ oszacowane z siły drużyn.";
+      }
     } catch (err) {
       statusEl.textContent = "Błąd pobierania: " + err.message;
     }
@@ -1455,6 +1496,186 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
   fillCountries();
   fillLeagues();
   render();
+})();
+(function () {
+  const SUPABASE_URL = window.DAWID_SUPABASE_URL;
+  const SUPABASE_ANON_KEY = window.DAWID_SUPABASE_ANON_KEY || "";
+  const countrySel = document.getElementById("tbCountry");
+  const leagueSel = document.getElementById("tbLeague");
+  const fromInput = document.getElementById("tbFrom");
+  const toInput = document.getElementById("tbTo");
+  const statusEl = document.getElementById("tbStatus");
+  const infoEl = document.getElementById("tbInfo");
+  function fmt2(x) { return x.toFixed(2).replace(".", ","); }
+  function fmt3(x) { return x.toFixed(3).replace(".", ","); }
+  function fmtPct(x) { return (x * 100).toFixed(1).replace(".", ",") + "%"; }
+  function points(s) { return s.w * 3 + s.d; }
+  function fillCountries() {
+    const countries = [];
+    LEAGUE_CATALOG.forEach(function (e) {
+      if (!countries.includes(e.country)) { countries.push(e.country); }
+    });
+    countries.sort().forEach(function (c) {
+      const opt = document.createElement("option");
+      opt.value = c; opt.textContent = c;
+      countrySel.appendChild(opt);
+    });
+    countrySel.value = "poland";
+  }
+  function fillLeagues() {
+    leagueSel.innerHTML = "";
+    LEAGUE_CATALOG.filter(function (e) { return e.country === countrySel.value; }).forEach(function (e) {
+      const opt = document.createElement("option");
+      opt.value = e.league; opt.textContent = e.league;
+      leagueSel.appendChild(opt);
+    });
+  }
+  async function fetchAll(country, league, from, to) {
+    const rows = [];
+    let offset = 0;
+    for (;;) {
+      let qs = "select=date,home,away,ft_home,ft_away&country=eq." + encodeURIComponent(country)
+        + "&league=eq." + encodeURIComponent(league)
+        + "&ft_home=not.is.null&order=date.asc&limit=1000&offset=" + offset;
+      if (from) { qs += "&date=gte." + from; }
+      if (to) { qs += "&date=lte." + to; }
+      const res = await fetch(SUPABASE_URL + "/rest/v1/matches?" + qs, {
+        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
+      });
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      const page = await res.json();
+      rows.push.apply(rows, page);
+      if (page.length < 1000) { break; }
+      offset += page.length;
+    }
+    return rows;
+  }
+  function blank() { return { m: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 }; }
+  function compute(rows) {
+    const teams = {};
+    function rec(t) { return teams[t] || (teams[t] = { all: blank(), home: blank(), away: blank() }); }
+    let hw = 0, hd = 0, hg = 0, ag = 0;
+    rows.forEach(function (r) {
+      const H = rec(r.home), A = rec(r.away);
+      const hr = r.ft_home > r.ft_away ? "w" : (r.ft_home === r.ft_away ? "d" : "l");
+      const ar = hr === "w" ? "l" : (hr === "d" ? "d" : "w");
+      [H.all, H.home].forEach(function (s) { s.m++; s.gf += r.ft_home; s.ga += r.ft_away; s[hr]++; });
+      [A.all, A.away].forEach(function (s) { s.m++; s.gf += r.ft_away; s.ga += r.ft_home; s[ar]++; });
+      if (hr === "w") { hw++; } else if (hr === "d") { hd++; }
+      hg += r.ft_home; ag += r.ft_away;
+    });
+    const n = Math.max(rows.length, 1);
+    return {
+      teams: teams,
+      n: rows.length,
+      league: {
+        homeW: hw / n, homeD: hd / n, homeL: 1 - hw / n - hd / n,
+        awayW: 1 - hw / n - hd / n, awayD: hd / n, awayL: hw / n,
+        homeGF: Math.max(hg / n, 0.0001), homeGA: Math.max(ag / n, 0.0001),
+        awayGF: Math.max(ag / n, 0.0001), awayGA: Math.max(hg / n, 0.0001)
+      }
+    };
+  }
+  function setHead(id, labels) {
+    const el = document.getElementById(id);
+    el.innerHTML = "";
+    const tr = document.createElement("tr");
+    labels.forEach(function (label) {
+      const th = document.createElement("th");
+      th.textContent = label;
+      tr.appendChild(th);
+    });
+    el.appendChild(tr);
+  }
+  function addRow(tbody, cells) {
+    const tr = document.createElement("tr");
+    cells.forEach(function (v) {
+      const td = document.createElement("td");
+      td.textContent = String(v);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+  function sortNames(data, side) {
+    return Object.keys(data.teams).filter(function (t) {
+      return side === "all" || data.teams[t][side].m > 0;
+    }).sort(function (a, b) {
+      const A = data.teams[a][side], B = data.teams[b][side];
+      return (points(B) - points(A)) || ((B.gf - B.ga) - (A.gf - A.ga)) || (B.gf - A.gf) || a.localeCompare(b);
+    });
+  }
+  function renderAll(data) {
+    const body = document.getElementById("tbBodyAll");
+    body.innerHTML = "";
+    sortNames(data, "all").forEach(function (t, i) {
+      const s = data.teams[t].all;
+      addRow(body, [i + 1, t, s.m, s.w, s.d, s.l, s.gf, s.ga, s.gf - s.ga, points(s),
+        s.m ? fmt2(points(s) / s.m) : "—"]);
+    });
+  }
+  function renderVenue(data, side) {
+    const isHome = side === "home";
+    const lg = data.league;
+    const pW = isHome ? lg.homeW : lg.awayW;
+    const pD = isHome ? lg.homeD : lg.awayD;
+    const pL = isHome ? lg.homeL : lg.awayL;
+    const gfAvgL = isHome ? lg.homeGF : lg.awayGF;
+    const gaAvgL = isHome ? lg.homeGA : lg.awayGA;
+    const body = document.getElementById(isHome ? "tbBodyHome" : "tbBodyAway");
+    body.innerHTML = "";
+    sortNames(data, side).forEach(function (t) {
+      const s = data.teams[t][side];
+      const pw = s.m ? s.w / s.m : 0, pd = s.m ? s.d / s.m : 0, pl = s.m ? s.l / s.m : 0;
+      const gfAvg = s.m ? s.gf / s.m : 0, gaAvg = s.m ? s.ga / s.m : 0;
+      addRow(body, [t + (s.m < 5 ? " *" : ""), s.m,
+        s.w, fmtPct(pw), pw > pW ? "1" : "0",
+        s.d, fmtPct(pd), pd > pD ? "1" : "0",
+        s.l, fmtPct(pl), pl > pL ? "1" : "0",
+        s.gf, fmt2(gfAvg), fmt3(gfAvg / gfAvgL),
+        s.ga, fmt2(gaAvg), fmt3(gaAvg / gaAvgL),
+        s.m ? fmt2((s.gf - s.ga) / s.m) : "—"]);
+    });
+  }
+  async function loadTable() {
+    if (!SUPABASE_ANON_KEY) {
+      statusEl.textContent = "Brak klucza anon: wklej DAWID_SUPABASE_ANON_KEY w pliku config.js.";
+      return;
+    }
+    const country = countrySel.value, league = leagueSel.value;
+    const from = fromInput.value, to = toInput.value;
+    statusEl.textContent = "Pobieram mecze: " + country + " / " + league + "…";
+    try {
+      const rows = await fetchAll(country, league, from, to);
+      ["tbBodyAll", "tbBodyHome", "tbBodyAway"].forEach(function (id) {
+        document.getElementById(id).innerHTML = "";
+      });
+      if (!rows.length) {
+        infoEl.textContent = "Brak meczów dla wybranej ligi/zakresu dat w bazie.";
+        statusEl.textContent = "Zwrócono 0 meczów.";
+        return;
+      }
+      const data = compute(rows);
+      renderAll(data);
+      renderVenue(data, "home");
+      renderVenue(data, "away");
+      statusEl.textContent = "Pobrano " + rows.length + " meczów (" + rows[0].date + " … " + rows[rows.length - 1].date + ").";
+      infoEl.textContent = "Średnie ligowe (Home): wygrane " + fmtPct(data.league.homeW) +
+        ", remisy " + fmtPct(data.league.homeD) + ", porażki " + fmtPct(data.league.homeL) +
+        " · średnie gole strzelone/stacone " + fmt2(data.league.homeGF) + "/" + fmt2(data.league.homeGA) +
+        ". Drużyny z * mają <5 meczów na danym terenie (poniżej minimum dla kalkulatora Poissona).";
+    } catch (err) {
+      statusEl.textContent = "Błąd pobierania: " + err.message;
+    }
+  }
+  countrySel.addEventListener("change", fillLeagues);
+  document.getElementById("tbFetch").addEventListener("click", loadTable);
+  setHead("tbHeadAll", ["#", "Drużyna", "M", "W", "R", "P", "GF", "GA", "+/-", "Pkt", "Śr pkt/mecz"]);
+  const VENUE_HEAD = ["Drużyna", "M", "W", "%W", "ParamW", "R", "%R", "ParamR", "P", "%P", "ParamP",
+    "GF", "Śr GF", "GF/liga", "GA", "Śr GA", "GA/liga", "Śr bilans"];
+  setHead("tbHeadHome", VENUE_HEAD);
+  setHead("tbHeadAway", VENUE_HEAD);
+  fillCountries();
+  fillLeagues();
 })();
 </script>
 </body>
