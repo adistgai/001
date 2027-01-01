@@ -204,6 +204,36 @@ python -m src.recent_matches --country cyprus --per-country 5
 
 W Actions: *Actions → Recent matches snapshot → Run workflow*.
 
+## Baza Supabase — mecze na żywo (`src/supabase_load.py`)
+
+Tabela `public.matches` w Supabase (Postgres) trzyma chude wiersze meczów
+z `normalized/v1` (kraj, data, liga, drużyny, HT/FT, godzina, kursy be_odds)
+i zasila zapytania **na żywo** na stronie (GitHub Pages → PostgREST, klucz
+`anon` + RLS tylko-odczyt). Pełne archiwum JSON zostaje w Tigris.
+
+Pierwsze uruchomienie (jednorazowo):
+
+1. Supabase Dashboard → *SQL Editor* → wklej treść `sql/supabase_schema.sql`
+   → *Run* (tworzy tabelę, indeksy i politykę RLS select dla `anon`).
+2. Repozytorium → *Settings → Secrets and variables → Actions* → dodaj:
+   `SUPABASE_URL=https://<projekt>.supabase.co` oraz `SUPABASE_SERVICE_KEY`
+   = klucz **service_role** (*Settings → API*). Klucz trafia tylko do CI —
+   nigdy na stronę, do gita ani do logów.
+3. *Actions → Supabase load → Run workflow*: najpierw test
+   (`mode=dry_run`, jeden kraj, `limit_per_country=100`), potem `mode=write`
+   na wszystkie kraje (~915 tys. wierszy; na darmowym planie nano chuda
+   tabela + indeksy mieszczą się w limicie 500 MB — monitoruj w dashboardzie).
+
+```bash
+python -m src.supabase_load --country poland                    # dry-run
+python -m src.supabase_load --country poland --write            # zapis/backfill
+python -m src.supabase_load --all-countries --write             # pełny ładunek
+```
+
+Loader upsertuje po `(country, match_id)`, więc ponowne uruchomienie jest
+bezpieczne (dogrywa zmiany, nie duplikuje). Domyślnie pomija
+`duplicate=true`; mecze bez wyniku FT nie trafiają do tabeli.
+
 ## Dalej
 
 Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
