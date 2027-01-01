@@ -12,12 +12,14 @@ Wymagania:
     pip install boto3 python-dotenv
     (opcjonalnie, dla --to-parquet: pip install pyarrow)
 
-Zmienne srodowiskowe (.env):
-    B2_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
-    B2_KEY_ID=...
-    B2_APP_KEY=...
-    B2_BUCKET=mecze-archiwum
-    B2_REGION=eu-central-003
+Dziala z KAZDYM magazynem S3-compatible (B2, Tigris, R2, MinIO, Wasabi).
+
+Zmienne srodowiskowe (.env) - uzyj S3_* albo B2_* (zgodnosc wsteczna):
+    S3_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
+    S3_KEY_ID=...
+    S3_APP_KEY=...
+    S3_BUCKET=mecze-archiwum
+    S3_REGION=eu-central-003        # dla R2/Tigris uzyj: auto
 """
 from __future__ import annotations
 
@@ -148,11 +150,39 @@ def sha256_of(path: Path) -> str:
 
 # ---------------------------------------------------------------- upload
 
+def env_first(*names: str, default=None):
+    """Zwraca pierwsza ustawiona zmienna sposrod podanych nazw."""
+    for name in names:
+        val = os.getenv(name)
+        if val:
+            return val
+    return default
+
+
 def make_s3_client():
-    required = ["B2_ENDPOINT", "B2_KEY_ID", "B2_APP_KEY", "B2_BUCKET"]
-    missing = [k for k in required if not os.getenv(k)]
+    """
+    Dziala z dowolnym magazynem S3-compatible:
+    Backblaze B2, Tigris, Cloudflare R2, MinIO, Wasabi, AWS S3.
+
+    Zmienne: S3_* albo B2_* (zgodnosc wsteczna).
+    Zwraca krotke (client, bucket).
+    """
+    endpoint = env_first("S3_ENDPOINT", "B2_ENDPOINT")
+    key_id = env_first("S3_KEY_ID", "B2_KEY_ID")
+    app_key = env_first("S3_APP_KEY", "B2_APP_KEY")
+    bucket = env_first("S3_BUCKET", "B2_BUCKET")
+    region = env_first("S3_REGION", "B2_REGION", default="auto")
+
+    missing = [
+        label for label, val in (
+            ("S3_ENDPOINT / B2_ENDPOINT", endpoint),
+            ("S3_KEY_ID / B2_KEY_ID", key_id),
+            ("S3_APP_KEY / B2_APP_KEY", app_key),
+            ("S3_BUCKET / B2_BUCKET", bucket),
+        ) if not val
+    ]
     if missing:
-        sys.exit(f"BLAD: brakuje zmiennych srodowiskowych: {', '.join(missing)}")
+        sys.exit("BLAD: brakuje zmiennych srodowiskowych: " + ", ".join(missing))
 
     try:
         import boto3
@@ -160,14 +190,15 @@ def make_s3_client():
     except ImportError:
         sys.exit("BLAD: brak boto3. Zainstaluj: pip install boto3")
 
-    return boto3.client(
+    client = boto3.client(
         "s3",
-        endpoint_url=os.environ["B2_ENDPOINT"],
-        aws_access_key_id=os.environ["B2_KEY_ID"],
-        aws_secret_access_key=os.environ["B2_APP_KEY"],
-        region_name=os.getenv("B2_REGION", "us-west-004"),
+        endpoint_url=endpoint,
+        aws_access_key_id=key_id,
+        aws_secret_access_key=app_key,
+        region_name=region,
         config=Config(retries={"max_attempts": 5, "mode": "standard"}),
     )
+    return client, bucket
 
 
 def upload_file(client, bucket: str, local: Path, key: str) -> None:
@@ -253,9 +284,8 @@ def main() -> int:
         print("\n(dry-run) Nic nie wyslano. Dodaj --upload, zeby wyslac do B2.")
         return 0
 
-    client = make_s3_client()
-    bucket = os.environ["B2_BUCKET"]
-    print(f"\nWysylam do b2://{bucket} ...")
+    client, bucket = make_s3_client()
+    print(f"\nWysylam do s3://{bucket} ...")
 
     for entry in entries:
         upload_file(client, bucket, Path(entry["local"]), entry["key"])

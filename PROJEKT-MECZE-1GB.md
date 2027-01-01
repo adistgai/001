@@ -70,14 +70,15 @@ mecze/
 
 Do `.env` (NIE do czatu, NIE do Gita):
 ```env
-B2_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
-B2_KEY_ID=...
-B2_APP_KEY=...
-B2_BUCKET=mecze-archiwum
-B2_REGION=eu-central-003
+S3_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
+S3_KEY_ID=...
+S3_APP_KEY=...
+S3_BUCKET=mecze-archiwum
+S3_REGION=eu-central-003
 ```
 
 > `region` musi odpowiadać temu z endpointu (np. `eu-central-003`), inaczej S3 zwróci błąd `AuthorizationHeaderMalformed`.
+> Skrypt akceptuje też stare nazwy `B2_*` — i **dowolny** magazyn S3-compatible (Tigris, R2, MinIO, Wasabi). Wystarczy podmienić `S3_ENDPOINT`.
 
 ---
 
@@ -120,6 +121,35 @@ ORDER BY mecze DESC;
 Dla prywatnego bucketa: wygeneruj **presigned URL** (ważny np. 1 h) i podaj go do `read_parquet`.
 
 ---
+
+## „B2 ma tylko 14 dni trial" — sprawdź, co dokładnie widziałeś
+
+To najczęstsze nieporozumienie: **Backblaze ma dwa różne produkty** i tylko jeden jest trialem.
+
+| Produkt | Warunki | Czy jest trial? |
+|---|---|---|
+| **B2 Cloud Storage** (to, o czym mówimy) | **pierwsze 10 GB zawsze darmowe**, bez karty, bez daty końca | ❌ **nie** — stały darmowy limit |
+| **Backblaze Computer Backup** (backup laptopa) | 15 dni testu, potem płatność albo **usunięcie danych** | ✅ tak |
+| **Wasabi Hot Cloud Storage** | 10 GB / **14 dni** (freemail) lub 100 GB / 30 dni | ✅ tak — to najpewniej to widziałeś |
+| **Bunny Storage** | **14 dni** trial, bez karty | ✅ tak |
+
+Oficjalna strona B2 (stan na 30–31.12.2026 i 1.01.2027) nadal podaje: *„First 10 GB storage is always free"* — to **stały limit konta, nie trial** [1](https://www.backblaze.com/cloud-storage/pricing). Serwisy porównawcze z 1 stycznia 2027 również klasyfikują B2 jako „10 GB ongoing" [2](https://www.cloudspress.com/free-object-storage/).
+
+> Jeśli w panelu widzisz licznik „14 dni" — prawie na pewno jesteś w **Wasabi** albo w **Backblaze Computer Backup**, nie w B2 Cloud Storage. W Backblaze wybierz produkt **B2 Cloud Storage**, nie „Computer Backup".
+
+### Jeśli i tak nie chcesz ryzykować: Tigris
+
+**Tigris** to alternatywa o niemal identycznym profilu: **5 GB za darmo, bez karty, egress $0**, API S3. Twoje 1 GB mieści się z zapasem.
+
+```env
+S3_ENDPOINT=https://fly.storage.tigris.dev
+S3_KEY_ID=...
+S3_APP_KEY=...
+S3_BUCKET=mecze-archiwum
+S3_REGION=auto
+```
+
+Rejestracja: https://www.tigrisdata.com/ — bez karty. **Ten sam skrypt działa bez zmian** — zmieniasz tylko endpoint w `.env`.
 
 ## Ile to realnie kosztuje
 
