@@ -375,10 +375,27 @@ def _odds_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
     }
 
 
+_DUPLICATE_KEY_FIELDS = (
+    "country",
+    "league",
+    "stage",
+    "match_date",
+    "kickoff_time",
+    "home_team",
+    "away_team",
+    "ht_home",
+    "ht_away",
+    "ft_home",
+    "ft_away",
+    "source",
+)
+
+
 def _duplicate_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
     if not any(isinstance(r, Mapping) and "source_match_id" in r for r in scanned):
         return None
     ids: Counter[str] = Counter()
+    groups: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
     missing = 0
     for record in scanned:
         if not isinstance(record, Mapping):
@@ -386,9 +403,51 @@ def _duplicate_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
         value = record.get("source_match_id")
         if isinstance(value, str) and value.strip():
             ids[value.strip()] += 1
+            source_value = record.get("source")
+            source_name = source_value.strip() if isinstance(source_value, str) else ""
+            groups.setdefault((source_name, value.strip()), []).append(record)
         else:
             missing += 1
     duplicate_ids = {name: count for name, count in ids.most_common() if count > 1}
+
+    # Porównanie grup duplikatów wg klucza loadera (source, source_match_id):
+    # czy zdublowane rekordy to dokładne kopie, czy różnią się datą/drużynami/wynikiem?
+    duplicate_groups = {key: recs for key, recs in groups.items() if len(recs) > 1}
+    identical_groups = 0
+    identical_extra = 0
+    same_key_fields: Counter[str] = Counter()
+    differing_key_fields: Counter[str] = Counter()
+    differing_any_fields: Counter[str] = Counter()
+    same_date_teams = 0
+    same_date_teams_score = 0
+    group_sizes: Counter[int] = Counter()
+    missing_sentinel = object()
+    for recs in duplicate_groups.values():
+        group_sizes[len(recs)] += 1
+        first = recs[0]
+        if all(rec == first for rec in recs[1:]):
+            identical_groups += 1
+            identical_extra += len(recs) - 1
+        same_fields: set[str] = set()
+        for field in _DUPLICATE_KEY_FIELDS:
+            values = [rec.get(field, missing_sentinel) for rec in recs]
+            if all(v == values[0] for v in values[1:]):
+                same_key_fields[field] += 1
+                same_fields.add(field)
+            else:
+                differing_key_fields[field] += 1
+        if {"match_date", "home_team", "away_team"} <= same_fields:
+            same_date_teams += 1
+        if {"match_date", "home_team", "away_team", "ht_home", "ht_away", "ft_home", "ft_away"} <= same_fields:
+            same_date_teams_score += 1
+        all_keys: set[str] = set()
+        for rec in recs:
+            all_keys.update(str(k) for k in rec)
+        for field in all_keys:
+            values = [rec.get(field, missing_sentinel) for rec in recs]
+            if not all(v == values[0] for v in values[1:]):
+                differing_any_fields[field] += 1
+
     return {
         "nonnull": sum(ids.values()),
         "missing_or_empty": missing,
@@ -396,6 +455,17 @@ def _duplicate_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
         "duplicate_ids_count": len(duplicate_ids),
         "duplicate_extra_records": sum(count - 1 for count in duplicate_ids.values()),
         "duplicate_ids_sample": dict(list(duplicate_ids.items())[:20]),
+        "duplicate_groups_by_source_id": len(duplicate_groups),
+        "identical_groups": identical_groups,
+        "differing_groups": len(duplicate_groups) - identical_groups,
+        "identical_extra_records": identical_extra,
+        "group_sizes": {str(size): group_sizes[size] for size in sorted(group_sizes)},
+        "max_group_size": max((len(r) for r in duplicate_groups.values()), default=0),
+        "same_date_and_teams_groups": same_date_teams,
+        "same_date_teams_and_score_groups": same_date_teams_score,
+        "same_key_field_groups": dict(sorted(same_key_fields.items())),
+        "differing_key_field_groups": dict(sorted(differing_key_fields.items())),
+        "differing_any_field_groups_top": dict(differing_any_fields.most_common(15)),
     }
 
 
@@ -626,6 +696,20 @@ def format_probe_text(report: Mapping[str, Any]) -> str:
                 f"duplicate_ids={duplicates['duplicate_ids_count']}, extra={duplicates['duplicate_extra_records']}, "
                 f"missing={duplicates['missing_or_empty']}"
             )
+            if duplicates.get("duplicate_groups_by_source_id"):
+                lines.append(
+                    f"    duplikaty-check: groups_by_source_id={duplicates['duplicate_groups_by_source_id']}, "
+                    f"identical_groups={duplicates['identical_groups']}, differing_groups={duplicates['differing_groups']}, "
+                    f"identical_extra={duplicates['identical_extra_records']}, max_group={duplicates['max_group_size']}, "
+                    f"group_sizes={duplicates['group_sizes']}"
+                )
+                lines.append(
+                    f"    duplikaty-check same: date_and_teams={duplicates['same_date_and_teams_groups']}, "
+                    f"date_teams_score={duplicates['same_date_teams_and_score_groups']}"
+                )
+                lines.append(
+                    f"    duplikaty-check differing_top: {duplicates['differing_any_field_groups_top']}"
+                )
     if schema.get("other_list_fields"):
         lines.append("  inne pola-listy:")
         for field, info in schema["other_list_fields"].items():
