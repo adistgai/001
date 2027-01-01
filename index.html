@@ -122,6 +122,10 @@
   body[data-layout="szeroki"] .charts { grid-template-columns: 1fr; }
   body[data-layout="szeroki"] section.card { padding: 30px; }
   body[data-layout="szeroki"] .card2 { padding: 22px; }
+  .poisson-wrap { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 22px; align-items: start; }
+  .poisson-wrap .pr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .poisson-wrap .pr .wide { grid-column: 1 / -1; }
+  @media (max-width: 900px) { .poisson-wrap { grid-template-columns: 1fr; } .poisson-wrap .pr { grid-template-columns: 1fr; } }
   footer { color: var(--muted); font-size: 12px; padding: 30px 0 50px; text-align: center; }
   @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 110px 1fr 56px; } }
 </style>
@@ -235,11 +239,6 @@
     <div id="recent"></div>
   </section>
 
-  <section class="card row-only" id="forma">
-    <header><h2>Forma drużyny</h2><span class="muted">ostatnie 10 meczów · wybierz zespół w filtrach</span></header>
-    <div id="form"></div>
-  </section>
-
   <section class="card row-only" id="tabela">
     <header><h2>Tabela Home / Away</h2>
       <div class="chips" id="tableModes">
@@ -253,12 +252,13 @@
 
   <section class="card row-only" id="poisson">
     <header><h2>Builder Poissona</h2><span class="muted">siły ataku i obrony w obrębie ligi</span></header>
-    <div class="filters-bar" style="padding:0;overflow:visible"><div class="wrap" style="padding:0">
-      <label class="f"><span>Gospodarz</span><select id="pHome"></select></label>
-      <label class="f"><span>Gość</span><select id="pAway"></select></label>
-    </div></div>
-    <div id="poissonOut"></div>
-    <div class="charts" id="poissonCharts" style="margin-top:14px"></div>
+    <div class="poisson-wrap">
+      <div class="filters-bar" style="padding:0;overflow:visible"><div class="wrap" style="padding:0;flex-direction:column;align-items:stretch">
+        <label class="f"><span>Gospodarz</span><select id="pHome"></select></label>
+        <label class="f"><span>Gość</span><select id="pAway"></select></label>
+      </div></div>
+      <div id="poissonOut" class="pr"></div>
+    </div>
   </section>
 
   <section class="card" id="backtest">
@@ -471,7 +471,8 @@ LIMIT 20;</textarea>
   function populateCountries() {
     var totals = {};
     CATALOG.forEach(function (c) { totals[c.country] = (totals[c.country] || 0) + (c.played || 0); });
-    var list = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
+    var list = [];
+    CATALOG.forEach(function (c) { if (list.indexOf(c.country) < 0) list.push(c.country); });
     $("fCountry").innerHTML = '<option value="__all__">Wszystkie kraje (agregaty)</option>' + list.map(function (c) {
       return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
     }).join("");
@@ -479,7 +480,7 @@ LIMIT 20;</textarea>
   }
   function populateLeagues() {
     var leagues = CATALOG.filter(function (x) { return x.country === S.country; })
-      .sort(function (a, b) { return (b.played || 0) - (a.played || 0); });
+;
     var present = {};
     S.rows.forEach(function (r) { present[r.league] = 1; });
     var names = leagues.map(function (l) { return l.league; }).filter(function (n) { return present[n]; });
@@ -748,13 +749,6 @@ LIMIT 20;</textarea>
     if (!rows.length) { el.innerHTML = '<div class="empty" style="grid-column:1/-1">Brak meczów dla wybranych filtrów.</div>'; return; }
     var out = [];
 
-    // 1. Gole na mecz w czasie (linia, miesięcznie)
-    var months = groupRows(rows, function (r) { return r.date.slice(0, 7); });
-    var mk = Object.keys(months).sort();
-    out.push(card("Gole na mecz w czasie", "średnia miesięczna",
-      lines(mk.map(monthLabel), [{ name: "Gole/mecz", color: PAL[0], values: mk.map(function (k) { return avgGoals(months[k]); }) }], { dec: true }),
-      true));
-
     // 2. 1X2 (donut)
     var c1 = 0, cx = 0, c2 = 0;
     rows.forEach(function (r) { var k = resultOf(r); if (k === "1") c1++; else if (k === "X") cx++; else c2++; });
@@ -775,95 +769,6 @@ LIMIT 20;</textarea>
     var lab6 = ["0", "1", "2", "3", "4", "5+"];
     out.push(card("Najczęstsze wyniki", "wiersz: gospodarz · kolumna: gość (udział w meczach)",
       '<div style="display:flex;justify-content:center">' + heat(lab6, lab6, hmShare) + "</div>"));
-
-    // 5. Top 10 drużyn — punkty
-    var ts = teamStats(rows);
-    var top10 = ts.slice(0, 10);
-    out.push(card("Ranking — punkty", "top 10 drużyn",
-      top10.length ? hbars(top10.map(function (t) { return { label: t.team, value: t.pts, text: t.pts + " pkt" }; })) : emptySvg()));
-
-    // 6. Bramki zdobyte i stracone (top 10)
-    out.push(card("Bramki zdobyte i stracone", "top 10 drużyn wg punktów",
-      vbars(top10.map(function (t) { return t.team.slice(0, 10); }), [
-        { name: "Zdobyte", color: PAL[2], values: top10.map(function (t) { return t.gf; }) },
-        { name: "Stracone", color: PAL[4], values: top10.map(function (t) { return t.ga; }) }
-      ])));
-
-    // 7. Skuteczność 1X2 wg ligi (przy wszystkich ligach) lub sezonu
-    var byKey = S.league ? groupRows(rows, function (r) { return seasonOf(r.date); }) : groupRows(rows, function (r) { return r.league; });
-    var keys = Object.keys(byKey).sort(function (x, y) { return byKey[y].length - byKey[x].length; });
-    if (!S.league) keys = keys.slice(0, 10);
-    else keys = keys.sort();
-    out.push(card("Wyniki 1X2 " + (S.league ? "wg sezonu" : "wg ligi"), "udział wygranych gospodarza, remisów i gości",
-      vbars(keys.map(function (x) { return S.league ? x : x.slice(0, 10); }), [
-        { name: "Gospodarz", color: PAL[0], values: keys.map(function (x) { return frac(byKey[x], function (r) { return resultOf(r) === "1"; }); }) },
-        { name: "Remis", color: PAL[3], values: keys.map(function (x) { return frac(byKey[x], function (r) { return resultOf(r) === "X"; }); }) },
-        { name: "Gość", color: PAL[4], values: keys.map(function (x) { return frac(byKey[x], function (r) { return resultOf(r) === "2"; }); }) }
-      ], { pct: true })));
-
-    // 8. Forma — punkty narastająco
-    var formTeams = S.team ? [S.team] : ts.slice(0, 4).map(function (t) { return t.team; });
-    var fSeries = formTeams.map(function (t, i) {
-      var games = rows.filter(function (r) { return r.home === t || r.away === t; })
-        .sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : 0; });
-      var cum = 0;
-      return { name: t, color: PAL[i % PAL.length], values: games.map(function (r) {
-        var f = r.home === t ? r.ft_home : r.ft_away, x = r.home === t ? r.ft_away : r.ft_home;
-        cum += f > x ? 3 : f === x ? 1 : 0;
-        return cum;
-      }) };
-    });
-    var maxN = 0; fSeries.forEach(function (s) { maxN = Math.max(maxN, s.values.length); });
-    var fLabels = []; for (var m = 1; m <= maxN; m++) fLabels.push(String(m));
-    fSeries.forEach(function (s) { while (s.values.length < maxN) s.values.push(null); });
-    out.push(card("Forma: punkty narastająco", S.team ? "wybrany zespół" : "top 4 w filtrze — wybierz zespół, by zawęzić",
-      lines(fLabels, fSeries, {}), true));
-
-    // 9. Prowadzenie do przerwy → wynik końcowy
-    var ht = rows.filter(function (r) { return r.ht_home != null && r.ht_away != null; });
-    var hl = ht.filter(function (r) { return r.ht_home > r.ht_away; });
-    var dl = ht.filter(function (r) { return r.ht_home === r.ht_away; });
-    var al = ht.filter(function (r) { return r.ht_home < r.ht_away; });
-    out.push(card("Prowadzenie do przerwy", "jak często prowadzący wygrywa mecz",
-      ht.length ? vbars(["Gosp. prowadzi", "Remis", "Gość prowadzi"], [{
-        name: "Prowadzący utrzymuje wynik", color: PAL[0],
-        values: [frac(hl, function (r) { return resultOf(r) === "1"; }), frac(dl, function (r) { return resultOf(r) === "X"; }),
-                 frac(al, function (r) { return resultOf(r) === "2"; })]
-      }], { pct: true }) + '<div class="muted" style="margin-top:6px">n: ' + fmtN(hl.length) + " / " + fmtN(dl.length) + " / " + fmtN(al.length) + "</div>"
-        : emptySvg()));
-
-    // 10. Kalibracja kursów (devig vs. faktyczna wygrana gospodarza)
-    var cal = []; for (var b = 0; b < 10; b++) cal.push({ n: 0, ps: 0, hw: 0 });
-    rows.filter(hasOdds).forEach(function (r) {
-      var p = probs1x2(r), bi = Math.min(9, Math.floor(p[0] * 10));
-      cal[bi].n++; cal[bi].ps += p[0]; if (resultOf(r) === "1") cal[bi].hw++;
-    });
-    var calIdx = cal.map(function (c, i) { return i; }).filter(function (i) { return cal[i].n > 0; });
-    out.push(card("Kalibracja kursów", "prawdopodobieństwo z kursu (po devig) vs. faktyczne zwycięstwa gospodarza",
-      calIdx.length ? vbars(calIdx.map(function (i) { return (i * 10) + "–" + (i * 10 + 10) + "%"; }), [
-        { name: "Z kursu", color: PAL[0], values: calIdx.map(function (i) { return cal[i].ps / cal[i].n; }) },
-        { name: "Faktycznie", color: PAL[4], values: calIdx.map(function (i) { return cal[i].hw / cal[i].n; }) }
-      ], { pct: true }) : '<div class="empty">Brak kursów 1X2 w filtrze.</div>', true));
-
-    // 11. Godzina rozpoczęcia
-    var hrs = {}, anyHour = false;
-    rows.forEach(function (r) { var h = hourOf(r.kickoff_time); if (h != null) { hrs[h] = (hrs[h] || 0) + 1; anyHour = true; } });
-    var hk = Object.keys(hrs).map(Number).sort(function (a, b) { return a - b; });
-    out.push(card("Godziny rozpoczęcia", "liczba meczów wg godziny",
-      anyHour ? vbars(hk.map(function (h) { return h + ":00"; }), [{ name: "Mecze", color: PAL[2], values: hk.map(function (h) { return hrs[h]; }) }])
-              : '<div class="empty">Brak godzin w danych.</div>'));
-
-    // 12. Gole wg dnia tygodnia
-    var wdg = groupRows(rows, function (r) { return wdOf(r.date); });
-    out.push(card("Gole wg dnia tygodnia", "średnia liczba goli na mecz",
-      vbars(WD_ORDER.map(function (d) { return WD[d]; }), [{ name: "Gole/mecz", color: PAL[1],
-        values: WD_ORDER.map(function (d) { return wdg[d] ? avgGoals(wdg[d]) : null; }) }], { dec: true })));
-
-    // 13. Mecze w sezonach
-    var bySeason = groupRows(rows, function (r) { return seasonOf(r.date); });
-    var sk = Object.keys(bySeason).sort();
-    out.push(card("Mecze w sezonach", "liczba rozegranych meczów",
-      vbars(sk, [{ name: "Mecze", color: PAL[0], values: sk.map(function (k) { return bySeason[k].length; }) }])));
 
     el.innerHTML = out.join("");
   }
@@ -920,27 +825,6 @@ LIMIT 20;</textarea>
   }
 
   // ---------- forma ----------  // ---------- forma ----------
-  function renderForm(base) {
-    if (S.mode === "all") { $("form").innerHTML = ""; return; }
-    var team = S.team;
-    if (!team) { $("form").innerHTML = '<div class="empty">Wybierz zespół w filtrach u góry.</div>'; return; }
-    var games = base.filter(function (r) { return r.home === team || r.away === team; })
-      .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 10);
-    if (!games.length) { $("form").innerHTML = '<div class="empty">Brak meczów tego zespołu w filtrze.</div>'; return; }
-    var pts = 0, gf = 0, ga = 0, dots = [];
-    games.forEach(function (r) {
-      var h = r.home === team, f = h ? r.ft_home : r.ft_away, x = h ? r.ft_away : r.ft_home;
-      gf += f; ga += x;
-      var res = f > x ? "W" : f < x ? "L" : "D";
-      pts += res === "W" ? 3 : res === "D" ? 1 : 0;
-      dots.push('<span class="res ' + res + '" title="' + esc(r.date + " " + r.home + " – " + r.away) + '">' + res + "</span>");
-    });
-    $("form").innerHTML = '<div class="chips" style="gap:6px">' + dots.join("") + "</div>" +
-      '<div class="kpis" style="margin-top:14px">' + kpi("Punkty", pts + " / " + games.length * 3) + kpi("Bramki zdobyte", gf) +
-      kpi("Bramki stracone", ga) + kpi("Pkt na mecz", num(pts / games.length, 2)) + "</div>";
-  }
-
-  // ---------- tabela H/A ----------
   function computeTable(rows, mode) {
     var map = {};
     function row(t) { return map[t] || (map[t] = { team: t, p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 }); }
@@ -989,7 +873,6 @@ LIMIT 20;</textarea>
     return { teams: out, lh: lh, la: la };
   }
   function renderPoisson(base) {
-    $("poissonCharts").innerHTML = "";
     if (S.mode === "all") { $("poissonOut").innerHTML = ""; return; }
     if (!S.league) { $("poissonOut").innerHTML = '<div class="empty">Wybierz ligę — model liczy siły drużyn w obrębie jednej ligi.</div>'; return; }
     var h = $("pHome").value, a = $("pAway").value;
@@ -1012,43 +895,14 @@ LIMIT 20;</textarea>
     var cells = [];
     for (var x = 0; x < MAX; x++) for (var y = 0; y < MAX; y++) cells.push({ h: x, a: y, p: grid[x][y] / total });
     cells.sort(function (u, v) { return v.p - u.p; });
-    $("poissonOut").innerHTML = '<div class="grid2"><div>' +
-      '<div class="muted">Oczekiwane gole</div><div class="kpis" style="margin:8px 0 14px">' + kpi(h, num(lam, 2)) + kpi(a, num(mu, 2)) + "</div>" +
-      '<div class="prob"><i style="width:' + (p1 * 100) + '%;background:var(--accent-2)"></i><i style="width:' + (px * 100) +
-      '%;background:var(--warn)"></i><i style="width:' + (p2 * 100) + '%;background:var(--accent)"></i></div>' +
-      '<div class="muted">1: ' + pct(p1) + " · X: " + pct(px) + " · 2: " + pct(p2) + "</div>" +
-      '<div class="muted" style="margin-top:8px">Over 2,5: ' + pct(over25) + " · BTTS: " + pct(btts) + "</div></div>" +
-      '<div><div class="muted">Najbardziej prawdopodobne wyniki</div><div class="scores" style="margin-top:10px">' +
-      cells.slice(0, 6).map(function (c) { return "<span>" + c.h + ":" + c.a + " · " + pct(c.p) + "</span>"; }).join("") + "</div>" +
-      '<div class="muted" style="margin-top:14px">Kursy uczciwe 1X2: ' + num(1 / p1, 2) + " / " + num(1 / px, 2) + " / " + num(1 / p2, 2) + "</div>" +
-      "</div></div>";
-    // rozkłady Poissona (tylko tryb pojedynczego kraju)
-    var nb = base.length, gridN = grid.map(function (row) { return row.map(function (v) { return v / total; }); });
-    var hModel = [], aModel = [], sumH = 0, sumA = 0;
-    for (var k = 0; k < 7; k++) { hModel.push(poissonPmf(k, lam)); aModel.push(poissonPmf(k, mu)); sumH += hModel[k]; sumA += aModel[k]; }
-    hModel.push(1 - sumH); aModel.push(1 - sumA);
-    var eH = [0, 0, 0, 0, 0, 0, 0, 0], eA = [0, 0, 0, 0, 0, 0, 0, 0];
-    base.forEach(function (r) { eH[Math.min(7, r.ft_home)]++; eA[Math.min(7, r.ft_away)]++; });
-    var lab8 = ["0", "1", "2", "3", "4", "5", "6", "7+"];
-    var overM = [1, 2, 3].map(function (T) {
-      var s = 0; for (var x = 0; x < MAX; x++) for (var y = 0; y < MAX; y++) if (x + y > T) s += gridN[x][y];
-      return s;
-    });
-    var overE = [1, 2, 3].map(function (T) { return frac(base, function (r) { return r.ft_home + r.ft_away > T; }); });
-    var hm6 = []; for (var q = 0; q < 6; q++) hm6.push([0, 0, 0, 0, 0, 0]);
-    for (var i2 = 0; i2 < MAX; i2++) for (var j2 = 0; j2 < MAX; j2++) hm6[Math.min(5, i2)][Math.min(5, j2)] += gridN[i2][j2];
-    $("poissonCharts").innerHTML =
-      card("Rozkład goli gospodarza", "model dla tej pary vs. liga", vbars(lab8, [
-        { name: "Model", color: PAL[0], values: hModel },
-        { name: "Liga", color: PAL[4], values: eH.map(function (c) { return nb ? c / nb : null; }) }], { pct: true })) +
-      card("Rozkład goli gościa", "model dla tej pary vs. liga", vbars(lab8, [
-        { name: "Model", color: PAL[0], values: aModel },
-        { name: "Liga", color: PAL[4], values: eA.map(function (c) { return nb ? c / nb : null; }) }], { pct: true })) +
-      card("Over / under i BTTS", "prawdopodobieństwo: model vs. liga", vbars(["Over 1,5", "Over 2,5", "Over 3,5", "BTTS"], [
-        { name: "Model", color: PAL[0], values: overM.concat([btts]) },
-        { name: "Liga", color: PAL[4], values: overE.concat([frac(base, function (r) { return r.ft_home > 0 && r.ft_away > 0; })]) }], { pct: true })) +
-      card("Macierz wyników (model)", "prawdopodobieństwo wyniku, 0–5+", '<div style="display:flex;justify-content:center">' +
-        heat(["0", "1", "2", "3", "4", "5+"], ["0", "1", "2", "3", "4", "5+"], hm6) + "</div>");
+    var fair = function (p) { return p ? num(1 / p, 2) : "—"; };
+    var probBar = '<div class="prob"><i style="width:' + (p1 * 100) + '%;background:var(--accent-2)"></i><i style="width:' + (px * 100) + '%;background:var(--warn)"></i><i style="width:' + (p2 * 100) + '%;background:var(--accent)"></i></div>';
+    $("poissonOut").innerHTML =
+      card("Prawdopodobieństwa 1X2", h + " · remis · " + a, probBar + '<div class="kpis">' + kpi("1", pct(p1)) + kpi("X", pct(px)) + kpi("2", pct(p2)) + "</div>", true) +
+      card("Over 2,5 i BTTS", "model Poissona", '<div class="kpis">' + kpi("Over 2,5", pct(over25)) + kpi("BTTS", pct(btts)) + "</div>") +
+      card("Kursy uczciwe 1X2", "1 / X / 2", '<div class="kpis">' + kpi("1", fair(p1)) + kpi("X", fair(px)) + kpi("2", fair(p2)) + "</div>") +
+      card("Najbardziej prawdopodobne wyniki", "top 6 · model Poissona",
+        '<div class="scores">' + cells.slice(0, 6).map(function (c) { return "<span>" + c.h + ":" + c.a + " · " + pct(c.p) + "</span>"; }).join("") + "</div>", true);
   }
 
   // ---------- backtest (bet_ledger) ----------
@@ -1247,9 +1101,6 @@ LIMIT 20;</textarea>
     A.time.forEach(function (t) { var x = wdAgg[t.wd] || (wdAgg[t.wd] = { n: 0, g: 0 }); x.n += t.n; x.g += t.goals; });
 
     var out = [];
-    out.push(card("Gole na mecz w czasie", "wszystkie kraje, miesięcznie",
-      lines(A.month.map(function (m) { return monthLabel(m.month); }),
-        [{ name: "Gole/mecz", color: PAL[0], values: A.month.map(function (m) { return m.n ? m.goals / m.n : null; }) }], { dec: true }), true));
     out.push(card("Wyniki 1X2", "wszystkie kraje",
       donut([{ label: "1 — gospodarz", value: T.hw, color: PAL[0] }, { label: "X — remis", value: T.draws, color: PAL[3] }, { label: "2 — gość", value: T.aw, color: PAL[4] }])));
     out.push(card("Suma goli w meczu", "wszystkie kraje",
@@ -1258,12 +1109,6 @@ LIMIT 20;</textarea>
       '<div style="display:flex;justify-content:center">' + heat(lab6, lab6, hm.map(function (row) {
         return row.map(function (v) { return v / T.n; });
       })) + "</div>"));
-    out.push(card("Ranking — punkty", "top 10 drużyn ze wszystkich krajów",
-      hbars(top10.map(function (t) { return { label: t.label, value: t.pts, text: t.pts + " pkt" }; }))));
-    out.push(card("Bramki zdobyte i stracone", "top 10 drużyn ze wszystkich krajów",
-      vbars(top10.map(function (t) { return t.team.slice(0, 10); }), [
-        { name: "Zdobyte", color: PAL[2], values: top10.map(function (t) { return t.gf; }) },
-        { name: "Stracone", color: PAL[4], values: top10.map(function (t) { return t.ga; }) }])));
     var ck = countryKeys.slice(0, 10);
     out.push(card("Wyniki 1X2 wg kraju", "top 10 krajów pod względem liczby meczów", vbars(ck, [
       { name: "Gospodarz", color: PAL[0], values: ck.map(function (c) { return byC[c].hw / byC[c].n; }) },
@@ -1272,23 +1117,6 @@ LIMIT 20;</textarea>
     ], { pct: true })));
     out.push(card("Gole na mecz wg sezonu", "wszystkie kraje", lines(seasonKeys, [{ name: "Gole/mecz", color: PAL[1],
       values: seasonKeys.map(function (k) { return bySeason[k].goals / bySeason[k].n; }) }], { dec: true }), true));
-    out.push(card("Prowadzenie do przerwy", "jak często prowadzący wygrywa mecz",
-      vbars(["Gosp. prowadzi", "Remis", "Gość prowadzi"], [{ name: "Utrzymuje wynik", color: PAL[0],
-        values: [hc.hl, hc.dl, hc.al].map(function (x) { return x.n ? x.w / x.n : null; }) }], { pct: true }) +
-      '<div class="muted" style="margin-top:6px">n: ' + fmtN(hc.hl.n) + " / " + fmtN(hc.dl.n) + " / " + fmtN(hc.al.n) + "</div>"));
-    out.push(card("Kalibracja kursów", "prawdopodobieństwo z kursu (po devig) vs. faktyczne zwycięstwa gospodarza",
-      calIdx.length ? vbars(calIdx.map(function (j) { return (j * 10) + "–" + (j * 10 + 10) + "%"; }), [
-        { name: "Z kursu", color: PAL[0], values: calIdx.map(function (j) { return cal[j].ps / cal[j].n; }) },
-        { name: "Faktycznie", color: PAL[4], values: calIdx.map(function (j) { return cal[j].hw / cal[j].n; }) }
-      ], { pct: true }) : '<div class="empty">Brak kursów 1X2.</div>', true));
-    out.push(card("Godziny rozpoczęcia", "liczba meczów wg godziny",
-      hk.length ? vbars(hk.map(function (h) { return h + ":00"; }), [{ name: "Mecze", color: PAL[2], values: hk.map(function (h) { return hrs[h]; }) }])
-                : '<div class="empty">Brak godzin w danych.</div>'));
-    out.push(card("Gole wg dnia tygodnia", "średnia liczba goli na mecz",
-      vbars(WD_ORDER.map(function (d) { return WD[d]; }), [{ name: "Gole/mecz", color: PAL[1],
-        values: WD_ORDER.map(function (d) { return wdAgg[d] ? wdAgg[d].g / wdAgg[d].n : null; }) }], { dec: true })));
-    out.push(card("Mecze w sezonach", "liczba rozegranych meczów",
-      vbars(seasonKeys, [{ name: "Mecze", color: PAL[0], values: seasonKeys.map(function (k) { return bySeason[k].n; }) }])));
     $("charts").innerHTML = out.join("");
 
     // analizy: kraje, ligi, zespoły, wyniki
@@ -1318,7 +1146,7 @@ LIMIT 20;</textarea>
         td(pct(s.n / T.n), true) + "</tr>";
     }, 1);
     $("recent").innerHTML = ""; $("recentInfo").textContent = "";
-    $("form").innerHTML = ""; $("poissonOut").innerHTML = "";
+    $("poissonOut").innerHTML = "";
   }
 
   // ---------- motywy (8) i układy (3) ----------
@@ -1453,7 +1281,6 @@ LIMIT 20;</textarea>
       renderCharts(rows);
       renderAnalyses(rows);
       renderRecent(rows);
-      renderForm(base);
       renderTable(base);
       renderPoisson(base);
     }
