@@ -87,6 +87,11 @@ nadpisuj obiektów `mecze/<kraj>.json` ani manifestu.
   wpisem manifestu i `loader.version`; rekordy kanoniczne wg F2 w README).
 - **Domyślnie dry-run.** Zapis (`--write` / workflow `write=true`) tylko po
   akceptacji raportu QC i tylko dla krajów z zerową liczbą odrzuceń.
+- **Duplikaty zostają zachowane i oznaczone** (decyzja użytkownika 2027-01-01):
+  drugi i kolejny rekord o tym samym `match_id` dostaje `duplicate=true`,
+  a każdy rekord grupy `duplicate_index` i `duplicate_group_size`. Nie odrzucamy
+  duplikatów jako błędów QC — weryfikacja wykazała, że to ten sam mecz
+  (ta sama data/drużyny/wynik) pod różnymi etykietami ligi/etapu.
 - Strzelcy: `goals[]` = `{player, minute, team, penalty, own_goal}` przy
   czym `minute` to string (`"9"`, `"45+2"`), `team` ∈ {`home`,`away`}.
   Każdy rekord znormalizowany niesie `scorers_completeness`
@@ -135,8 +140,9 @@ Każdy plik niesie `schema_version`; format listy rekordów:
 Loader/normalizacja musi raportować (i nie zapisywać przy błędzie krytycznym):
 
 1. **Schemat:** obecne pola wymagane, typy zgodne, `schema_version` znany.
-2. **Unikalność:** brak duplikatów `match_id`; brak dwóch meczów tej samej
-   drużyny tego samego dnia w tej samej lidze.
+2. **Unikalność:** duplikaty `match_id` są zachowywane i oznaczane
+   (`duplicate`/`duplicate_index`/`duplicate_group_size`), nie odrzucane;
+   brak dwóch różnych meczów tej samej drużyny tego samego dnia w tej samej lidze.
 3. **Spójność:** `season` zgodny z datą meczu, liga zgodna z prefiksem klucza,
    bramki ≥ 0 i całkowite, data nie w przyszłości dla wyników rozegranych.
 4. **Kompletność:** liczba rekordów vs. oczekiwana (rundy × mecze na rundę);

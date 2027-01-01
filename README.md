@@ -99,6 +99,10 @@ pochodne `normalized/v1/<kraj>.json` (kanoniczne rekordy + proweniencja
 z hashem SHA-256 źródła). **Domyślnie dry-run** — zapis dopiero z `--write`
 i tylko dla krajów bez odrzuceń QC. Strzelcy z `goals[]` dostają flagę
 kompletności (`exact/partial/missing/unplayed`) względem wyniku FT.
+Duplikaty `(source, source_match_id)` są **zachowywane i oznaczane**
+(`duplicate=true` dla kopii, `duplicate_index`, `duplicate_group_size`),
+a nie odrzucane — zweryfikowano, że to ten sam mecz (data/drużyny/wynik)
+pod różnymi etykietami ligi/etapu.
 
 ```bash
 python -m src.loader --country poland --dry-run
