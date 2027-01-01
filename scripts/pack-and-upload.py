@@ -40,6 +40,34 @@ except ImportError:  # dotenv jest opcjonalny
     pass
 
 
+# ---------------------------------------------------------------- presety
+
+# Gotowe konfiguracje popularnych magazynow S3-compatible.
+# endpoint=None oznacza "musisz podac w .env" (adres zalezny od konta).
+PROVIDERS = {
+    "tigris": {
+        "endpoint": "https://t3.storage.dev",
+        "region": "auto",
+        "note": "5 GB darmowo, bez karty. Console: https://console.storage.dev",
+    },
+    "b2": {
+        "endpoint": None,  # https://s3.<region>.backblazeb2.com
+        "region": None,    # np. eu-central-003
+        "note": "10 GB darmowo, bez karty. Endpoint i region z panelu B2.",
+    },
+    "r2": {
+        "endpoint": None,  # https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+        "region": "auto",
+        "note": "Cloudflare R2 — wymaga karty. Endpoint zawiera ACCOUNT_ID.",
+    },
+    "wasabi": {
+        "endpoint": None,  # https://s3.<region>.wasabisys.com
+        "region": None,
+        "note": "Wasabi — trial 14 dni, potem platne.",
+    },
+}
+
+
 # ---------------------------------------------------------------- zbieranie
 
 def iter_json_files(src: Path) -> Iterator[Path]:
@@ -159,19 +187,27 @@ def env_first(*names: str, default=None):
     return default
 
 
-def make_s3_client():
+def make_s3_client(provider: str | None = None):
     """
     Dziala z dowolnym magazynem S3-compatible:
     Backblaze B2, Tigris, Cloudflare R2, MinIO, Wasabi, AWS S3.
 
     Zmienne: S3_* albo B2_* (zgodnosc wsteczna).
+    `provider` ustawia domyslny endpoint i region (env ma priorytet).
     Zwraca krotke (client, bucket).
     """
-    endpoint = env_first("S3_ENDPOINT", "B2_ENDPOINT")
+    preset = PROVIDERS.get(provider or "", {})
+    if provider and provider not in PROVIDERS:
+        sys.exit(
+            f"BLAD: nieznany provider '{provider}'. "
+            f"Dostepne: {', '.join(PROVIDERS)}"
+        )
+
+    endpoint = env_first("S3_ENDPOINT", "B2_ENDPOINT", default=preset.get("endpoint"))
     key_id = env_first("S3_KEY_ID", "B2_KEY_ID")
     app_key = env_first("S3_APP_KEY", "B2_APP_KEY")
     bucket = env_first("S3_BUCKET", "B2_BUCKET")
-    region = env_first("S3_REGION", "B2_REGION", default="auto")
+    region = env_first("S3_REGION", "B2_REGION", default=preset.get("region") or "auto")
 
     missing = [
         label for label, val in (
@@ -182,7 +218,12 @@ def make_s3_client():
         ) if not val
     ]
     if missing:
-        sys.exit("BLAD: brakuje zmiennych srodowiskowych: " + ", ".join(missing))
+        msg = "BLAD: brakuje zmiennych srodowiskowych: " + ", ".join(missing)
+        if provider and preset.get("note"):
+            msg += f"\n      ({provider}: {preset['note']})"
+        elif not provider:
+            msg += "\n      Tip: uzyj --provider tigris, zeby nie wpisywac endpointu recznie."
+        sys.exit(msg)
 
     try:
         import boto3
@@ -199,6 +240,28 @@ def make_s3_client():
         config=Config(retries={"max_attempts": 5, "mode": "standard"}),
     )
     return client, bucket
+
+
+ERROR_HINTS = {
+    "AccessDenied": "klucz nie ma uprawnien do tego bucketa "
+                    "(w konsoli Tigris: Access Keys -> nadaj dostep do bucketa)",
+    "SignatureDoesNotMatch": "zle secret ALBO region != 'auto' "
+                             "(dla Tigris/R2 region musi byc 'auto')",
+    "InvalidAccessKeyId": "klucz usuniety albo ID i secret sa zamienione "
+                          "(ID zaczyna sie od tid_, secret od tsec_)",
+    "NoSuchBucket": "bucket nie istnieje albo literowka w S3_BUCKET",
+    "EndpointConnectionError": "zly lub nieosiagalny S3_ENDPOINT",
+    "InvalidRegion": "region nie pasuje do endpointu",
+}
+
+
+def explain_error(exc: Exception) -> str:
+    """Zwraca czytelna podpowiedz dla typowych bledow S3."""
+    text = f"{type(exc).__name__}: {exc}"
+    for marker, hint in ERROR_HINTS.items():
+        if marker.lower() in text.lower():
+            return f"{marker} -> {hint}"
+    return text
 
 
 def upload_file(client, bucket: str, local: Path, key: str) -> None:
@@ -228,7 +291,11 @@ def main() -> int:
     ap.add_argument("--group", choices=["day", "month", "year"], default="month")
     ap.add_argument("--gzip", action="store_true", help="pakuj do .ndjson.gz")
     ap.add_argument("--out", default="build", help="katalog lokalny na paczki")
-    ap.add_argument("--upload", action="store_true", help="wyslij do B2")
+    ap.add_argument("--upload", action="store_true", help="wyslij do magazynu")
+    ap.add_argument("--verify", action="store_true",
+                    help="po wysylce sprawdz, co faktycznie lezy w buckecie")
+    ap.add_argument("--provider", choices=sorted(PROVIDERS), default=None,
+                    help="preset dostawcy: tigris (bez karty), b2, r2, wasabi")
     ap.add_argument("--dry-run", action="store_true", help="tylko pokaz plan")
     args = ap.parse_args()
 
@@ -284,15 +351,46 @@ def main() -> int:
         print("\n(dry-run) Nic nie wyslano. Dodaj --upload, zeby wyslac do B2.")
         return 0
 
-    client, bucket = make_s3_client()
+    client, bucket = make_s3_client(args.provider)
     print(f"\nWysylam do s3://{bucket} ...")
 
+    failed = 0
     for entry in entries:
-        upload_file(client, bucket, Path(entry["local"]), entry["key"])
-        print(f"  ✅ {entry['key']}")
+        try:
+            upload_file(client, bucket, Path(entry["local"]), entry["key"])
+            print(f"  ✅ {entry['key']}")
+        except Exception as exc:  # noqa: BLE001 - pokazujemy przyczyne
+            failed += 1
+            print(f"  ❌ {entry['key']}")
+            print(f"     {explain_error(exc)}")
 
-    upload_file(client, bucket, manifest_path, "_manifest.json")
-    print("  ✅ _manifest.json")
+    try:
+        upload_file(client, bucket, manifest_path, "_manifest.json")
+        print("  ✅ _manifest.json")
+    except Exception as exc:  # noqa: BLE001
+        failed += 1
+        print(f"  ❌ _manifest.json\n     {explain_error(exc)}")
+
+    if failed:
+        print(f"\n⚠️  {failed} plik(ow) nie zostalo wyslanych. Patrz podpowiedzi wyzej.")
+        return 1
+
+    if args.verify:
+        print("\nWeryfikacja — co lezy w buckecie pod 'mecze/':")
+        try:
+            paginator = client.get_paginator("list_objects_v2")
+            count = 0
+            total = 0
+            for page in paginator.paginate(Bucket=bucket, Prefix="mecze/"):
+                for obj in page.get("Contents", []):
+                    count += 1
+                    total += obj["Size"]
+                    print(f"  {obj['Key']:<45} {obj['Size'] / 1024 / 1024:>7.2f} MB")
+            print(f"\nRazem w chmurze: {count} plikow, {total / 1024 / 1024:.2f} MB")
+        except Exception as exc:  # noqa: BLE001 - chcemy pokazac powod
+            print(f"  UWAGA: nie udalo sie zweryfikowac ({exc}). "
+                  f"Sprawdz uprawnienie ListBucket dla klucza.")
+
     print("\nGotowe.")
     return 0
 
