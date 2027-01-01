@@ -1,0 +1,105 @@
+name: Model pilot Poisson/Dixon-Coles
+
+# Ręczny pilotaż modelu (etap 4): walk-forward Poissona/Dixona-Colesa dla jednej ligi
+# z normalized/v1 (tylko odczyt). Domyślnie pomija rekordy duplicate=true.
+# Sekrety jak w test-tigris.yml: Settings -> Secrets and variables -> Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      country:
+        description: "Slug kraju z normalized/v1/"
+        required: true
+        type: string
+        default: "england"
+      league:
+        description: "Dokładna nazwa ligi (pilotaż jednej ligi)"
+        required: true
+        type: string
+        default: "Premier League"
+      min_train:
+        description: "Min. meczów treningowych przed pierwszą predykcją"
+        required: false
+        type: string
+        default: "1000"
+      refit_every:
+        description: "Refit modelu co tyle predykcji (na granicy dat)"
+        required: false
+        type: string
+        default: "100"
+      bet_min_edge:
+        description: "Próg edge (p_model - p_devig) dla hipotetycznej symulacji zakładów"
+        required: false
+        type: string
+        default: "0.05"
+      include_duplicates:
+        description: "Licz też rekordy duplicate=true (domyślnie pomijane)"
+        required: false
+        type: boolean
+        default: false
+      publish_report:
+        description: "Opublikuj raport do brancha reports/model-<run_id> (tylko agregaty, bez sekretów)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: python -m src.tigris_client --config-check --no-dotenv
+
+      - name: Model walk-forward (one league)
+        run: |
+          ARGS=(--country "${{ inputs.country }}" --league "${{ inputs.league }}" --min-train "${{ inputs.min_train }}" --refit-every "${{ inputs.refit_every }}" --bet-min-edge "${{ inputs.bet_min_edge }}")
+          if [ "${{ inputs.include_duplicates }}" = "true" ]; then
+            ARGS+=(--include-duplicates)
+          fi
+          if [ "${{ inputs.publish_report }}" = "true" ]; then
+            ARGS+=(--report-out reports/model-report.txt)
+          fi
+          python -m src.model "${ARGS[@]}" --no-dotenv
+
+      - name: Publish model report to a reports branch
+        if: ${{ always() && inputs.publish_report }}
+        run: |
+          if [ ! -s reports/model-report.txt ]; then
+            echo "Brak pliku raportu (model nie doszedł do raportu) — nic do publikacji."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "reports/model-${{ github.run_id }}"
+          git add reports/model-report.txt
+          git commit -m "Raport modelu (run ${{ github.run_id }})"
+          git push origin "HEAD:reports/model-${{ github.run_id }}"

@@ -132,10 +132,39 @@ python -m src.analyses --all-countries --json
 
 W Actions: *Actions → Analyses distributions (normalized/v1) → Run workflow*.
 
+## Model pilotowy (`src/model.py`, etap 4)
+
+Pilotaż Poisson/Dixon-Coles dla jednej ligi (domyślnie Premier League),
+wyłącznie na polach rekordu znormalizowanego. Siła ataku/obrony osobno dla
+domu i wyjazdu, korekta Dixona-Colesa na niskie wyniki (rho dobierane tylko
+na treningu), bez wag czasowych w v1 (jawne ograniczenie pilotażu).
+
+Protokół walk-forward: predykcje liczone **grupami po `match_date`** —
+model dla daty `d` trenuje wyłącznie na meczach sprzed `d` (okno rosnące,
+refit co `refit_every` predykcji na granicy dat, start po `min_train`).
+Raport zawiera zawsze z liczbą prób `n`: log-loss/Brier/accuracy modelu vs
+baseline częstości z treningu vs devig kursów `be_odds` (osobno na
+podzbiorze z kursami), kalibrację decylową 1X2/BTTS/over 2,5, rozbicie per
+rok oraz hipotetyczną symulację zakładów flat 1u wg `edge >= próg` vs devig.
+Moment zapisu kursów w rekordzie nie jest znany, więc ROI jest symulacją na
+kursach z rekordu (nie dowodem przewagi przedmeczowej), a CLV raportowane
+jest jako niedostępne (brak osobnych kursów zamknięcia).
+
+```bash
+python -m src.model --country england --league "Premier League"
+python -m src.model --country poland --league Ekstraklasa --min-train 800 --json
+```
+
+W Actions: *Actions → Model pilot Poisson/Dixon-Coles → Run workflow*;
+raport można opublikować do brancha `reports/model-<run_id>`
+(`publish_report=true`).
+
 ## Dalej
 
 Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
-model Poisson/Dixon-Coles → silnik kursów (devig/EV/CLV) → dashboard.
+analizy rozkładów → model pilotowy Poisson/Dixon-Coles (walk-forward) →
+silnik kursów (prawdziwe EV/CLV wymaga kursów z znanym momentem zapisu) →
+automatyczny dashboard z raportów.
 
 ## Zasady dla agenta
 
