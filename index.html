@@ -86,7 +86,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V023</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V024</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -97,7 +97,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
 </nav>
 
 <div class="grid">
@@ -515,6 +515,30 @@ w GitHub Secrets i na stronie nigdy się nie pojawia.</p>
 
 
 
+
+<h2 id="forma">Formularze drużyn — ostatnie mecze (Supabase na żywo)</h2>
+<p class="muted">Forma wybranej drużyny z meczów ligi pobranych z bazy: seria ostatnich wyników (Z/R/P,
+najnowsze pierwsze), bilans w oknach ostatnich 5 i 10 meczów oraz wszystkich pobranych — ogółem, w domu
+i na wyjeździe (punkty i średnie punktów na mecz). Okna drużyn z <i>*</i> mają mniej niż 5 meczów danego
+terenu w tym oknie. Lista ostatnich 10 meczów drużyny pod tabelą.</p>
+<div class="picker">
+  <label class="out-label" for="fmCountry">Kraj</label>
+  <select id="fmCountry"></select>
+  <label class="out-label" for="fmLeague">Liga</label>
+  <select id="fmLeague"></select>
+  <div class="preset-row">
+    <button type="button" id="fmFetch">Pobierz mecze ligi</button>
+    <span class="muted" id="fmStatus" role="status"></span>
+  </div>
+  <label class="out-label" for="fmTeam">Drużyna</label>
+  <select id="fmTeam"></select>
+  <p id="fmSeries"></p>
+  <div class="tablewrap"><table><thead id="fmHead"></thead><tbody id="fmBody"></tbody></table></div>
+  <h3>Ostatnie mecze drużyny</h3>
+  <div class="tablewrap"><table><thead id="fmHeadList"></thead><tbody id="fmList"></tbody></table></div>
+  <p class="muted" id="fmInfo"></p>
+</div>
+
 <h2 id="tabela">Tabela ligowa Home/Away — na żywo z Supabase</h2>
 <p class="muted">Rozbudowana tabela drużyny dla wybranej ligi. Klasyfikacja ogólna zawiera średnie punkty
 na mecz (suma punktów / liczba meczów); obok niej tabele Home i Away: liczba meczów i wygranychRemisów/
@@ -790,7 +814,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V023 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V024 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
   analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
@@ -800,6 +824,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 
 </div>
 <script src="config.js"></script>
+<script src="js/shared.js"></script>
 <script>
 const LEAGUE_CATALOG = [{"country":"albania","league":"Abissnet Superiore","spec":"albania:Abissnet Superiore","played":1552,"level":"L1"},{"country":"algeria","league":"Ligue 1","spec":"algeria:Ligue 1","played":3587,"level":"L1"},{"country":"algeria","league":"Ligue 2","spec":"algeria:Ligue 2","played":3442,"level":"L2"},{"country":"andorra","league":"Primera Divisio","spec":"andorra:Primera Divisio","played":836,"level":"L1"},{"country":"angola","league":"Girabola","spec":"angola:Girabola","played":1476,"level":"L1"},{"country":"argentina","league":"Torneo Betano","spec":"argentina:Torneo Betano","played":7231,"level":"L1"},{"country":"argentina","league":"Primera B Nacional","spec":"argentina:Primera B Nacional","played":4467,"level":"L2"},{"country":"argentina","league":"Torneo Federal","spec":"argentina:Torneo Federal","played":3614,"level":"L3"},{"country":"argentina","league":"Primera B","spec":"argentina:Primera B","played":2886,"level":"L3"},{"country":"argentina","league":"Primera C","spec":"argentina:Primera C","played":1460,"level":"L4"},{"country":"armenia","league":"Premier League","spec":"armenia:Premier League","played":1672,"level":"L1"},{"country":"australia","league":"A-League","spec":"australia:A-League","played":2784,"level":"L1"},{"country":"australia","league":"NPL Victoria","spec":"australia:NPL Victoria","played":2018,"level":"L2"},{"country":"australia","league":"NPL NSW","spec":"australia:NPL NSW","played":1685,"level":"L2"},{"country":"australia","league":"NPL Queensland","spec":"australia:NPL Queensland","played":1553,"level":"L2"},{"country":"australia","league":"NPL Western Australia","spec":"australia:NPL Western Australia","played":1436,"level":"L2"},{"country":"australia","league":"NPL South Australia","spec":"australia:NPL South Australia","played":1375,"level":"L2"},{"country":"australia","league":"NPL Northern NSW","spec":"australia:NPL Northern NSW","played":1169,"level":"L2"},{"country":"australia","league":"NPL ACT","spec":"australia:NPL ACT","played":809,"level":"L2"},{"country":"australia","league":"Northern NSW State League","spec":"australia:Northern NSW State League","played":788,"level":"L3"},{"country":"australia","league":"NPL Tasmania","spec":"australia:NPL Tasmania","played":765,"level":"L2"},{"country":"australia","league":"NSW League One","spec":"australia:NSW League One","played":724,"level":"L3"},{"country":"australia","league":"Victoria Premier League","spec":"australia:Victoria Premier League","played":545,"level":"L3"},{"country":"australia","league":"SA State League","spec":"australia:SA State League","played":414,"level":"L3"},{"country":"australia","league":"Queensland Premier League","spec":"australia:Queensland Premier League","played":403,"level":"L3"},{"country":"australia","league":"WA State League","spec":"australia:WA State League","played":403,"level":"L3"},{"country":"australia","league":"Capital Premier League","spec":"australia:Capital Premier League","played":86,"level":"L3"},{"country":"austria","league":"2 Liga","spec":"austria:2 Liga","played":4077,"level":"L2"},{"country":"austria","league":"Regionalliga East","spec":"austria:Regionalliga East","played":3858,"level":"L3"},{"country":"austria","league":"Tipico Bundesliga","spec":"austria:Tipico Bundesliga","played":3637,"level":"L1"},{"country":"austria","league":"Regionalliga Central","spec":"austria:Regionalliga Central","played":3367,"level":"L3"},{"country":"austria","league":"Regionalliga West","spec":"austria:Regionalliga West","played":2806,"level":"L3"},{"country":"azerbaijan","league":"Premier League","spec":"azerbaijan:Premier League","played":1804,"level":"L1"},{"country":"azerbaijan","league":"I Liqa","spec":"azerbaijan:I Liqa","played":672,"level":"L2"},{"country":"bahrain","league":"Premier League","spec":"bahrain:Premier League","played":1440,"level":"L1"},{"country":"bangladesh","league":"Premier League","spec":"bangladesh:Premier League","played":787,"level":"L1"},{"country":"belarus","league":"Vysshaya Liga","spec":"belarus:Vysshaya Liga","played":936,"level":"L1"},{"country":"belgium","league":"Jupiler League","spec":"belgium:Jupiler League","played":6082,"level":"L1"},{"country":"belgium","league":"Proximus League","spec":"belgium:Proximus League","played":4541,"level":"L2"},{"country":"belgium","league":"National Division 1 – ACFF","spec":"belgium:National Division 1 – ACFF","played":481,"level":"L1"},{"country":"belgium","league":"National Division 1 – VV","spec":"belgium:National Division 1 – VV","played":368,"level":"L1"},{"country":"bolivia","league":"Division Profesional","spec":"bolivia:Division Profesional","played":3962,"level":"L1"},{"country":"bosnia-and-herzegovina","league":"WWIN Liga BiH","spec":"bosnia-and-herzegovina:WWIN Liga BiH","played":2925,"level":"L1"},{"country":"bosnia-and-herzegovina","league":"Prva Liga – RS","spec":"bosnia-and-herzegovina:Prva Liga – RS","played":1232,"level":"L2"},{"country":"bosnia-and-herzegovina","league":"Prva Liga – FbiH","spec":"bosnia-and-herzegovina:Prva Liga – FbiH","played":989,"level":"L2"},{"country":"brazil","league":"Serie A","spec":"brazil:Serie A","played":7599,"level":"L1"},{"country":"brazil","league":"Serie B","spec":"brazil:Serie B","played":7222,"level":"L2"},{"country":"brazil","league":"Serie D","spec":"brazil:Serie D","played":4398,"level":"L4"},{"country":"brazil","league":"Serie C","spec":"brazil:Serie C","played":2454,"level":"L3"},{"country":"bulgaria","league":"Efbet League","spec":"bulgaria:Efbet League","played":4483,"level":"L1"},{"country":"bulgaria","league":"Vtora Liga","spec":"bulgaria:Vtora Liga","played":2415,"level":"L2"},{"country":"burkina-faso","league":"Premier League","spec":"burkina-faso:Premier League","played":1615,"level":"L1"},{"country":"cambodia","league":"CPL","spec":"cambodia:CPL","played":850,"level":"L1"},{"country":"cameroon","league":"Elite One","spec":"cameroon:Elite One","played":2310,"level":"L1"},{"country":"canada","league":"Canadian Premier League","spec":"canada:Canadian Premier League","played":830,"level":"L1"},{"country":"chile","league":"Primera Division","spec":"chile:Primera Division","played":5619,"level":"L1"},{"country":"chile","league":"Primera B","spec":"chile:Primera B","played":3028,"level":"L2"},{"country":"chile","league":"Segunda Division","spec":"chile:Segunda Division","played":1078,"level":"L2"},{"country":"china","league":"Super League","spec":"china:Super League","played":3511,"level":"L1"},{"country":"china","league":"Jia League","spec":"china:Jia League","played":2677,"level":"L2"},{"country":"china","league":"Yi League","spec":"china:Yi League","played":1588,"level":"L3"},{"country":"colombia","league":"Liga Aguila","spec":"colombia:Liga Aguila","played":7145,"level":"L1"},{"country":"colombia","league":"Torneo Aguila","spec":"colombia:Torneo Aguila","played":1778,"level":"L2"},{"country":"costa-rica","league":"Primera Division","spec":"costa-rica:Primera Division","played":3819,"level":"L1"},{"country":"costa-rica","league":"Liga de Ascenso","spec":"costa-rica:Liga de Ascenso","played":2578,"level":"L2"},{"country":"croatia","league":"HNL","spec":"croatia:HNL","played":2635,"level":"L1"},{"country":"croatia","league":"Prva NL","spec":"croatia:Prva NL","played":2179,"level":"L2"},{"country":"croatia","league":"Druga NL","spec":"croatia:Druga NL","played":1087,"level":"L3"},{"country":"cyprus","league":"Cyprus League","spec":"cyprus:Cyprus League","played":4366,"level":"L1"},{"country":"czech-republic","league":"1 Liga","spec":"czech-republic:1 Liga","played":5036,"level":"L1"},{"country":"czech-republic","league":"Division 2","spec":"czech-republic:Division 2","played":4355,"level":"L2"},{"country":"czech-republic","league":"MSFL","spec":"czech-republic:MSFL","played":2639,"level":"L3"},{"country":"czech-republic","league":"CFL – Group B","spec":"czech-republic:CFL – Group B","played":520,"level":"L3"},{"country":"czech-republic","league":"CFL – Group A","spec":"czech-republic:CFL – Group A","played":504,"level":"L3"},{"country":"denmark","league":"Superliga","spec":"denmark:Superliga","played":4023,"level":"L1"},{"country":"denmark","league":"1st Division","spec":"denmark:1st Division","played":3934,"level":"L1"},{"country":"denmark","league":"2nd Division","spec":"denmark:2nd Division","played":1267,"level":"L2"},{"country":"denmark","league":"3rd Division","spec":"denmark:3rd Division","played":1055,"level":"L3"},{"country":"dominican-republic","league":"LDF","spec":"dominican-republic:LDF","played":419,"level":"L1"},{"country":"ecuador","league":"Serie A","spec":"ecuador:Serie A","played":5136,"level":"L1"},{"country":"ecuador","league":"Serie B","spec":"ecuador:Serie B","played":1367,"level":"L2"},{"country":"egypt","league":"Premier League","spec":"egypt:Premier League","played":2815,"level":"L1"},{"country":"egypt","league":"Division 2","spec":"egypt:Division 2","played":1164,"level":"L2"},{"country":"el-salvador","league":"Primera Division","spec":"el-salvador:Primera Division","played":2732,"level":"L1"},{"country":"england","league":"Championship","spec":"england:Championship","played":10858,"level":"L2"},{"country":"england","league":"League Two","spec":"england:League Two","played":10717,"level":"L4"},{"country":"england","league":"League One","spec":"england:League One","played":10675,"level":"L3"},{"country":"england","league":"Premier League","spec":"england:Premier League","played":7393,"level":"L1"},{"country":"england","league":"National League","spec":"england:National League","played":5060,"level":"L5"},{"country":"england","league":"National League North","spec":"england:National League North","played":4433,"level":"L6"},{"country":"england","league":"National League South","spec":"england:National League South","played":4392,"level":"L6"},{"country":"england","league":"NPL Premier Division","spec":"england:NPL Premier Division","played":3967,"level":"L7"},{"country":"england","league":"Isthmian League Premier Division","spec":"england:Isthmian League Premier Division","played":3576,"level":"L7"},{"country":"england","league":"Southern League Premier South","spec":"england:Southern League Premier South","played":2981,"level":"L8"},{"country":"england","league":"Southern League Premier Central","spec":"england:Southern League Premier Central","played":2954,"level":"L8"},{"country":"estonia","league":"Meistrliiga","spec":"estonia:Meistrliiga","played":2653,"level":"L1"},{"country":"estonia","league":"Esiliiga","spec":"estonia:Esiliiga","played":1757,"level":"L2"},{"country":"estonia","league":"Esiliiga B","spec":"estonia:Esiliiga B","played":542,"level":"L3"},{"country":"ethiopia","league":"Premier League","spec":"ethiopia:Premier League","played":1652,"level":"L1"},{"country":"faroe-islands","league":"Premier League","spec":"faroe-islands:Premier League","played":2023,"level":"L1"},{"country":"finland","league":"Veikkausliiga","spec":"finland:Veikkausliiga","played":3650,"level":"L1"},{"country":"finland","league":"Ykkonen","spec":"finland:Ykkonen","played":2309,"level":"L2"},{"country":"finland","league":"Kakkonen Group B","spec":"finland:Kakkonen Group B","played":768,"level":"L3"},{"country":"finland","league":"Ykkosliiga","spec":"finland:Ykkosliiga","played":617,"level":"L2"},{"country":"finland","league":"Kakkonen Group A","spec":"finland:Kakkonen Group A","played":248,"level":"L3"},{"country":"finland","league":"Kakkonen Group C","spec":"finland:Kakkonen Group C","played":216,"level":"L3"},{"country":"france","league":"Ligue 2","spec":"france:Ligue 2","played":7115,"level":"L2"},{"country":"france","league":"Ligue 1","spec":"france:Ligue 1","played":7041,"level":"L1"},{"country":"france","league":"National","spec":"france:National","played":6225,"level":"L3"},{"country":"france","league":"National 2 – Group C","spec":"france:National 2 – Group C","played":1004,"level":"L4"},{"country":"france","league":"National 2 – Group A","spec":"france:National 2 – Group A","played":991,"level":"L4"},{"country":"france","league":"National 2 – Group B","spec":"france:National 2 – Group B","played":574,"level":"L4"},{"country":"gambia","league":"GFA League","spec":"gambia:GFA League","played":1397,"level":"L1"},{"country":"georgia","league":"Crystalbet Erovnuli Liga","spec":"georgia:Crystalbet Erovnuli Liga","played":1741,"level":"L1"},{"country":"germany","league":"2 Bundesliga","spec":"germany:2 Bundesliga","played":6023,"level":"L2"},{"country":"germany","league":"Bundesliga","spec":"germany:Bundesliga","played":5940,"level":"L1"},{"country":"germany","league":"3 Liga","spec":"germany:3 Liga","played":3592,"level":"L3"},{"country":"germany","league":"Regionalliga Sudwest","spec":"germany:Regionalliga Sudwest","played":3044,"level":"L4"},{"country":"germany","league":"Regionalliga West","spec":"germany:Regionalliga West","played":3011,"level":"L4"},{"country":"germany","league":"Regionalliga Nordost","spec":"germany:Regionalliga Nordost","played":2717,"level":"L4"},{"country":"germany","league":"Regionalliga North","spec":"germany:Regionalliga North","played":2673,"level":"L4"},{"country":"germany","league":"Regionalliga Bayern","spec":"germany:Regionalliga Bayern","played":185,"level":"L4"},{"country":"ghana","league":"Premier League","spec":"ghana:Premier League","played":3880,"level":"L1"},{"country":"greece","league":"Super League","spec":"greece:Super League","played":4883,"level":"L1"},{"country":"greece","league":"Super League 2","spec":"greece:Super League 2","played":2222,"level":"L2"},{"country":"guatemala","league":"Liga Nacional","spec":"guatemala:Liga Nacional","played":3310,"level":"L1"},{"country":"honduras","league":"Liga Nacional","spec":"honduras:Liga Nacional","played":2475,"level":"L1"},{"country":"hong-kong","league":"Premier League","spec":"hong-kong:Premier League","played":981,"level":"L1"},{"country":"hungary","league":"NB I","spec":"hungary:NB I","played":4189,"level":"L1"},{"country":"hungary","league":"NB II","spec":"hungary:NB II","played":3445,"level":"L2"},{"country":"iceland","league":"Besta deild karla","spec":"iceland:Besta deild karla","played":2633,"level":"L1"},{"country":"iceland","league":"Division 1","spec":"iceland:Division 1","played":1852,"level":"L1"},{"country":"iceland","league":"Division 2","spec":"iceland:Division 2","played":1307,"level":"L2"},{"country":"india","league":"I-League","spec":"india:I-League","played":1610,"level":"L2"},{"country":"india","league":"ISL","spec":"india:ISL","played":1077,"level":"L1"},{"country":"indonesia","league":"Super League","spec":"indonesia:Super League","played":2936,"level":"L1"},{"country":"indonesia","league":"Championship","spec":"indonesia:Championship","played":699,"level":"L2"},{"country":"iran","league":"Persian Gulf Pro League","spec":"iran:Persian Gulf Pro League","played":3203,"level":"L1"},{"country":"iran","league":"Azadegan League","spec":"iran:Azadegan League","played":2437,"level":"L2"},{"country":"iraq","league":"Stars League","spec":"iraq:Stars League","played":2447,"level":"L1"},{"country":"ireland","league":"Premier Division","spec":"ireland:Premier Division","played":3668,"level":"L1"},{"country":"ireland","league":"Division 1","spec":"ireland:Division 1","played":2421,"level":"L1"},{"country":"israel","league":"Ligat Ha Al","spec":"israel:Ligat Ha Al","played":4710,"level":"L1"},{"country":"israel","league":"Leumit League","spec":"israel:Leumit League","played":4288,"level":"L2"},{"country":"israel","league":"Liga Alef North","spec":"israel:Liga Alef North","played":1451,"level":"L3"},{"country":"israel","league":"Liga Alef South","spec":"israel:Liga Alef South","played":1358,"level":"L3"},{"country":"italy","league":"Serie B","spec":"italy:Serie B","played":8427,"level":"L2"},{"country":"italy","league":"Serie A","spec":"italy:Serie A","played":7378,"level":"L1"},{"country":"italy","league":"Serie D – Group A","spec":"italy:Serie D – Group A","played":2402,"level":"L4"},{"country":"italy","league":"Serie D – Group B","spec":"italy:Serie D – Group B","played":2221,"level":"L4"},{"country":"italy","league":"Serie D – Group C","spec":"italy:Serie D – Group C","played":2156,"level":"L4"},{"country":"italy","league":"Serie D – Group D","spec":"italy:Serie D – Group D","played":2144,"level":"L4"},{"country":"italy","league":"Serie D – Group H","spec":"italy:Serie D – Group H","played":2081,"level":"L4"},{"country":"italy","league":"Serie C – Group A","spec":"italy:Serie C – Group A","played":2065,"level":"L3"},{"country":"italy","league":"Serie D – Group I","spec":"italy:Serie D – Group I","played":2057,"level":"L4"},{"country":"italy","league":"Serie D – Group G","spec":"italy:Serie D – Group G","played":2012,"level":"L4"},{"country":"italy","league":"Serie C – Group C","spec":"italy:Serie C – Group C","played":2010,"level":"L3"},{"country":"italy","league":"Serie C – Group B","spec":"italy:Serie C – Group B","played":2005,"level":"L3"},{"country":"italy","league":"Serie D – Group E","spec":"italy:Serie D – Group E","played":2005,"level":"L4"},{"country":"italy","league":"Serie D – Group F","spec":"italy:Serie D – Group F","played":2005,"level":"L4"},{"country":"jamaica","league":"Premier League","spec":"jamaica:Premier League","played":2096,"level":"L1"},{"country":"japan","league":"J-League Division 2","spec":"japan:J-League Division 2","played":8053,"level":"L2"},{"country":"japan","league":"J-League","spec":"japan:J-League","played":6250,"level":"L1"},{"country":"japan","league":"J3 League","spec":"japan:J3 League","played":2190,"level":"L3"},{"country":"jordan","league":"Premier League","spec":"jordan:Premier League","played":1516,"level":"L1"},{"country":"kazakhstan","league":"Premier League","spec":"kazakhstan:Premier League","played":2596,"level":"L1"},{"country":"kazakhstan","league":"First League","spec":"kazakhstan:First League","played":1362,"level":"L2"},{"country":"kenya","league":"Premier League","spec":"kenya:Premier League","played":2969,"level":"L1"},{"country":"kosovo","league":"Superliga","spec":"kosovo:Superliga","played":1765,"level":"L1"},{"country":"kuwait","league":"Premier League","spec":"kuwait:Premier League","played":1815,"level":"L1"},{"country":"kuwait","league":"Division 1","spec":"kuwait:Division 1","played":262,"level":"L1"},{"country":"latvia","league":"Virsliga","spec":"latvia:Virsliga","played":2203,"level":"L1"},{"country":"latvia","league":"Nakotnes liga","spec":"latvia:Nakotnes liga","played":1037,"level":"L2"},{"country":"lebanon","league":"Premier League","spec":"lebanon:Premier League","played":1014,"level":"L1"},{"country":"lithuania","league":"A Lyga","spec":"lithuania:A Lyga","played":2284,"level":"L1"},{"country":"lithuania","league":"I Lyga","spec":"lithuania:I Lyga","played":1508,"level":"L2"},{"country":"luxembourg","league":"BGL Ligue","spec":"luxembourg:BGL Ligue","played":2953,"level":"L1"},{"country":"macao","league":"Elite League","spec":"macao:Elite League","played":260,"level":"L1"},{"country":"malawi","league":"Super League","spec":"malawi:Super League","played":1389,"level":"L1"},{"country":"malaysia","league":"Super League","spec":"malaysia:Super League","played":1276,"level":"L1"},{"country":"mali","league":"Premiere Division","spec":"mali:Premiere Division","played":1397,"level":"L1"},{"country":"malta","league":"Premier League","spec":"malta:Premier League","played":1421,"level":"L1"},{"country":"malta","league":"Challenge League","spec":"malta:Challenge League","played":883,"level":"L2"},{"country":"mexico","league":"Liga MX","spec":"mexico:Liga MX","played":6314,"level":"L1"},{"country":"mexico","league":"Liga de Expansion MX","spec":"mexico:Liga de Expansion MX","played":3572,"level":"L2"},{"country":"moldova","league":"Divizia Nationala","spec":"moldova:Divizia Nationala","played":908,"level":"L1"},{"country":"montenegro","league":"Prva Crnogorska Liga","spec":"montenegro:Prva Crnogorska Liga","played":1923,"level":"L1"},{"country":"morocco","league":"Botola Pro","spec":"morocco:Botola Pro","played":2256,"level":"L1"},{"country":"morocco","league":"Botola 2","spec":"morocco:Botola 2","played":1798,"level":"L2"},{"country":"myanmar","league":"National League","spec":"myanmar:National League","played":794,"level":"L1"},{"country":"netherlands","league":"Eerste Divisie","spec":"netherlands:Eerste Divisie","played":7117,"level":"L2"},{"country":"netherlands","league":"Eredivisie","spec":"netherlands:Eredivisie","played":6130,"level":"L1"},{"country":"netherlands","league":"Tweede Divisie","spec":"netherlands:Tweede Divisie","played":2329,"level":"L3"},{"country":"new-zealand","league":"Football Championship","spec":"new-zealand:Football Championship","played":668,"level":"L2"},{"country":"nicaragua","league":"Liga Primera","spec":"nicaragua:Liga Primera","played":1262,"level":"L1"},{"country":"nigeria","league":"NPFL","spec":"nigeria:NPFL","played":3502,"level":"L1"},{"country":"north-macedonia","league":"1 MFL","spec":"north-macedonia:1 MFL","played":1536,"level":"L1"},{"country":"northern-ireland","league":"NIFL Championship","spec":"northern-ireland:NIFL Championship","played":1324,"level":"L2"},{"country":"northern-ireland","league":"NIFL Premiership","spec":"northern-ireland:NIFL Premiership","played":599,"level":"L1"},{"country":"norway","league":"OBOS-Ligaen","spec":"norway:OBOS-Ligaen","played":4849,"level":"L2"},{"country":"norway","league":"Eliteserien","spec":"norway:Eliteserien","played":4712,"level":"L1"},{"country":"norway","league":"Division 2 – Group 2","spec":"norway:Division 2 – Group 2","played":1930,"level":"L2"},{"country":"norway","league":"Division 2 – Group 1","spec":"norway:Division 2 – Group 1","played":1909,"level":"L2"},{"country":"norway","league":"Division 3 – Group 3","spec":"norway:Division 3 – Group 3","played":1001,"level":"L3"},{"country":"norway","league":"Division 3 – Group 5","spec":"norway:Division 3 – Group 5","played":1001,"level":"L3"},{"country":"norway","league":"Division 3 – Group 6","spec":"norway:Division 3 – Group 6","played":1001,"level":"L3"},{"country":"norway","league":"Division 3 – Group 4","spec":"norway:Division 3 – Group 4","played":1000,"level":"L3"},{"country":"norway","league":"Division 3 – Group 2","spec":"norway:Division 3 – Group 2","played":999,"level":"L3"},{"country":"norway","league":"Division 3 – Group 1","spec":"norway:Division 3 – Group 1","played":998,"level":"L3"},{"country":"oman","league":"Professional League","spec":"oman:Professional League","played":2044,"level":"L1"},{"country":"panama","league":"LPF","spec":"panama:LPF","played":1671,"level":"L1"},{"country":"paraguay","league":"Primera Division","spec":"paraguay:Primera Division","played":3815,"level":"L1"},{"country":"paraguay","league":"Division Intermedia","spec":"paraguay:Division Intermedia","played":1743,"level":"L2"},{"country":"peru","league":"Liga 1","spec":"peru:Liga 1","played":5339,"level":"L1"},{"country":"peru","league":"Liga 2","spec":"peru:Liga 2","played":712,"level":"L2"},{"country":"philippines","league":"PFL","spec":"philippines:PFL","played":496,"level":"L1"},{"country":"poland","league":"Ekstraklasa","spec":"poland:Ekstraklasa","played":5439,"level":"L1"},{"country":"poland","league":"Division 1","spec":"poland:Division 1","played":4427,"level":"L2"},{"country":"poland","league":"Division 2","spec":"poland:Division 2","played":2952,"level":"L3"},{"country":"poland","league":"III Liga – Group I","spec":"poland:III Liga – Group I","played":2583,"level":"L4"},{"country":"poland","league":"III Liga – Group IV","spec":"poland:III Liga – Group IV","played":2569,"level":"L4"},{"country":"poland","league":"III Liga – Group III","spec":"poland:III Liga – Group III","played":2483,"level":"L4"},{"country":"poland","league":"III Liga – Group II","spec":"poland:III Liga – Group II","played":2179,"level":"L4"},{"country":"portugal","league":"Segunda Liga","spec":"portugal:Segunda Liga","played":6581,"level":"L2"},{"country":"portugal","league":"Primeira Liga","spec":"portugal:Primeira Liga","played":5505,"level":"L1"},{"country":"portugal","league":"Liga 3","spec":"portugal:Liga 3","played":1692,"level":"L3"},{"country":"portugal","league":"Campeonato de Portugal – Group C","spec":"portugal:Campeonato de Portugal – Group C","played":309,"level":"L4"},{"country":"portugal","league":"Campeonato de Portugal – Group A","spec":"portugal:Campeonato de Portugal – Group A","played":308,"level":"L4"},{"country":"portugal","league":"Campeonato de Portugal – Group B","spec":"portugal:Campeonato de Portugal – Group B","played":308,"level":"L4"},{"country":"portugal","league":"Campeonato de Portugal – Group D","spec":"portugal:Campeonato de Portugal – Group D","played":308,"level":"L4"},{"country":"qatar","league":"Premier League","spec":"qatar:Premier League","played":2126,"level":"L1"},{"country":"qatar","league":"Division 2","spec":"qatar:Division 2","played":334,"level":"L2"},{"country":"romania","league":"Liga 1","spec":"romania:Liga 1","played":5858,"level":"L1"},{"country":"romania","league":"Liga 2","spec":"romania:Liga 2","played":2806,"level":"L2"},{"country":"russia","league":"FNL","spec":"russia:FNL","played":6142,"level":"L2"},{"country":"russia","league":"Premier League","spec":"russia:Premier League","played":4844,"level":"L1"},{"country":"rwanda","league":"Premier League","spec":"rwanda:Premier League","played":2177,"level":"L1"},{"country":"san-marino","league":"Campionato Sammarinese","spec":"san-marino:Campionato Sammarinese","played":1105,"level":"L1"},{"country":"saudi-arabia","league":"Division 1","spec":"saudi-arabia:Division 1","played":3139,"level":"L1"},{"country":"saudi-arabia","league":"Saudi Professional League","spec":"saudi-arabia:Saudi Professional League","played":2444,"level":"L1"},{"country":"scotland","league":"Premiership","spec":"scotland:Premiership","played":4429,"level":"L1"},{"country":"scotland","league":"Championship","spec":"scotland:Championship","played":3567,"level":"L2"},{"country":"scotland","league":"League Two","spec":"scotland:League Two","played":3439,"level":"L4"},{"country":"scotland","league":"League One","spec":"scotland:League One","played":2028,"level":"L3"},{"country":"senegal","league":"Ligue 1","spec":"senegal:Ligue 1","played":1957,"level":"L1"},{"country":"serbia","league":"Super Liga","spec":"serbia:Super Liga","played":4148,"level":"L1"},{"country":"serbia","league":"Prva Liga","spec":"serbia:Prva Liga","played":2489,"level":"L2"},{"country":"singapore","league":"S League","spec":"singapore:S League","played":2644,"level":"L1"},{"country":"slovakia","league":"Fortuna Liga","spec":"slovakia:Fortuna Liga","played":3799,"level":"L1"},{"country":"slovakia","league":"2 Liga","spec":"slovakia:2 Liga","played":2120,"level":"L2"},{"country":"slovenia","league":"Prva Liga","spec":"slovenia:Prva Liga","played":2608,"level":"L1"},{"country":"slovenia","league":"2 SNL","spec":"slovenia:2 SNL","played":1903,"level":"L2"},{"country":"south-africa","league":"Betway Premiership","spec":"south-africa:Betway Premiership","played":4486,"level":"L1"},{"country":"south-africa","league":"Motsepe Foundation Championship","spec":"south-africa:Motsepe Foundation Championship","played":2766,"level":"L2"},{"country":"south-korea","league":"K League 1","spec":"south-korea:K League 1","played":4221,"level":"L1"},{"country":"south-korea","league":"K League 2","spec":"south-korea:K League 2","played":2721,"level":"L2"},{"country":"south-korea","league":"K League 3","spec":"south-korea:K League 3","played":1481,"level":"L3"},{"country":"spain","league":"LaLiga2","spec":"spain:LaLiga2","played":9054,"level":"L2"},{"country":"spain","league":"LaLiga","spec":"spain:LaLiga","played":7392,"level":"L1"},{"country":"spain","league":"Segunda RFEF – Group 3","spec":"spain:Segunda RFEF – Group 3","played":6123,"level":"L4"},{"country":"spain","league":"Segunda RFEF – Group 4","spec":"spain:Segunda RFEF – Group 4","played":6065,"level":"L4"},{"country":"spain","league":"Segunda RFEF – Group 1","spec":"spain:Segunda RFEF – Group 1","played":6063,"level":"L4"},{"country":"spain","league":"Segunda RFEF – Group 2","spec":"spain:Segunda RFEF – Group 2","played":5747,"level":"L4"},{"country":"spain","league":"Tercera RFEF – Group 7","spec":"spain:Tercera RFEF – Group 7","played":2349,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 11","spec":"spain:Tercera RFEF – Group 11","played":2315,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 4","spec":"spain:Tercera RFEF – Group 4","played":2290,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 1","spec":"spain:Tercera RFEF – Group 1","played":2280,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 8","spec":"spain:Tercera RFEF – Group 8","played":2269,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 2","spec":"spain:Tercera RFEF – Group 2","played":2257,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 17","spec":"spain:Tercera RFEF – Group 17","played":2234,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 6","spec":"spain:Tercera RFEF – Group 6","played":2225,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 13","spec":"spain:Tercera RFEF – Group 13","played":2212,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 9","spec":"spain:Tercera RFEF – Group 9","played":2164,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 16","spec":"spain:Tercera RFEF – Group 16","played":2145,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 3","spec":"spain:Tercera RFEF – Group 3","played":2143,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 12","spec":"spain:Tercera RFEF – Group 12","played":2142,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 5","spec":"spain:Tercera RFEF – Group 5","played":2142,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 10","spec":"spain:Tercera RFEF – Group 10","played":2138,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 14","spec":"spain:Tercera RFEF – Group 14","played":2138,"level":"L5"},{"country":"spain","league":"Tercera RFEF – Group 15","spec":"spain:Tercera RFEF – Group 15","played":2138,"level":"L5"},{"country":"spain","league":"Segunda RFEF – Group 5","spec":"spain:Segunda RFEF – Group 5","played":1921,"level":"L4"},{"country":"spain","league":"Tercera RFEF – Group 18","spec":"spain:Tercera RFEF – Group 18","played":765,"level":"L5"},{"country":"spain","league":"Primera RFEF – Group 2","spec":"spain:Primera RFEF – Group 2","played":550,"level":"L3"},{"country":"spain","league":"Primera RFEF – Group 1","spec":"spain:Primera RFEF – Group 1","played":549,"level":"L3"},{"country":"sweden","league":"Superettan","spec":"sweden:Superettan","played":4861,"level":"L2"},{"country":"sweden","league":"Allsvenskan","spec":"sweden:Allsvenskan","played":4774,"level":"L1"},{"country":"sweden","league":"Division 1 – Norra","spec":"sweden:Division 1 – Norra","played":2523,"level":"L1"},{"country":"sweden","league":"Division 1 – Sodra","spec":"sweden:Division 1 – Sodra","played":2523,"level":"L1"},{"country":"sweden","league":"Division 2 – Norra Gotaland","spec":"sweden:Division 2 – Norra Gotaland","played":1785,"level":"L2"},{"country":"sweden","league":"Division 2 – Sodra Svealand","spec":"sweden:Division 2 – Sodra Svealand","played":1768,"level":"L2"},{"country":"sweden","league":"Division 2 – Vastra Gotaland","spec":"sweden:Division 2 – Vastra Gotaland","played":1768,"level":"L2"},{"country":"sweden","league":"Division 2 – Norra Svealand","spec":"sweden:Division 2 – Norra Svealand","played":1743,"level":"L2"},{"country":"sweden","league":"Division 2 – Norrland","spec":"sweden:Division 2 – Norrland","played":1742,"level":"L2"},{"country":"sweden","league":"Division 2 – Sodra Gotaland","spec":"sweden:Division 2 – Sodra Gotaland","played":1129,"level":"L2"},{"country":"switzerland","league":"Challenge League","spec":"switzerland:Challenge League","played":3858,"level":"L2"},{"country":"switzerland","league":"Super League","spec":"switzerland:Super League","played":3666,"level":"L1"},{"country":"switzerland","league":"Promotion League","spec":"switzerland:Promotion League","played":3300,"level":"L3"},{"country":"taiwan","league":"Premier League","spec":"taiwan:Premier League","played":293,"level":"L1"},{"country":"tanzania","league":"Ligi Kuu Bara","spec":"tanzania:Ligi Kuu Bara","played":2655,"level":"L1"},{"country":"thailand","league":"Thai League 1","spec":"thailand:Thai League 1","played":3369,"level":"L1"},{"country":"thailand","league":"Thai League 2","spec":"thailand:Thai League 2","played":2004,"level":"L2"},{"country":"tunisia","league":"Ligue Professionnelle 1","spec":"tunisia:Ligue Professionnelle 1","played":2731,"level":"L1"},{"country":"tunisia","league":"Ligue 2","spec":"tunisia:Ligue 2","played":1484,"level":"L2"},{"country":"turkey","league":"1 Lig","spec":"turkey:1 Lig","played":5650,"level":"L1"},{"country":"turkey","league":"2 Lig Red Group","spec":"turkey:2 Lig Red Group","played":3285,"level":"L2"},{"country":"turkey","league":"2 Lig White Group","spec":"turkey:2 Lig White Group","played":3284,"level":"L2"},{"country":"turkey","league":"Super Lig","spec":"turkey:Super Lig","played":3200,"level":"L1"},{"country":"uganda","league":"Premier League","spec":"uganda:Premier League","played":2185,"level":"L1"},{"country":"ukraine","league":"Premier League","spec":"ukraine:Premier League","played":4187,"level":"L1"},{"country":"ukraine","league":"Persha Liga","spec":"ukraine:Persha Liga","played":2505,"level":"L2"},{"country":"united-arab-emirates","league":"UAE League","spec":"united-arab-emirates:UAE League","played":2528,"level":"L1"},{"country":"united-arab-emirates","league":"Division 1","spec":"united-arab-emirates:Division 1","played":1432,"level":"L1"},{"country":"uruguay","league":"Primera Division","spec":"uruguay:Primera Division","played":5175,"level":"L1"},{"country":"uruguay","league":"Segunda Division","spec":"uruguay:Segunda Division","played":1511,"level":"L2"},{"country":"usa","league":"MLS","spec":"usa:MLS","played":7479,"level":"L1"},{"country":"usa","league":"USL","spec":"usa:USL","played":3238,"level":"L2"},{"country":"usa","league":"MLS Next Pro","spec":"usa:MLS Next Pro","played":1495,"level":"L3"},{"country":"usa","league":"USL League One","spec":"usa:USL League One","played":1163,"level":"L3"},{"country":"uzbekistan","league":"Super League","spec":"uzbekistan:Super League","played":2009,"level":"L1"},{"country":"venezuela","league":"Primera Division","spec":"venezuela:Primera Division","played":3666,"level":"L1"},{"country":"venezuela","league":"Segunda Division","spec":"venezuela:Segunda Division","played":976,"level":"L2"},{"country":"vietnam","league":"V League","spec":"vietnam:V League","played":2065,"level":"L1"},{"country":"vietnam","league":"V League 2","spec":"vietnam:V League 2","played":712,"level":"L2"},{"country":"wales","league":"Premier League","spec":"wales:Premier League","played":3854,"level":"L1"}];
 (function () {
@@ -1506,49 +1531,14 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
   const toInput = document.getElementById("tbTo");
   const statusEl = document.getElementById("tbStatus");
   const infoEl = document.getElementById("tbInfo");
-  function fmt2(x) { return x.toFixed(2).replace(".", ","); }
-  function fmt3(x) { return x.toFixed(3).replace(".", ","); }
-  function fmtPct(x) { return (x * 100).toFixed(1).replace(".", ",") + "%"; }
+  const fmt2 = window.DAWID.fmt2;
+  const fmt3 = window.DAWID.fmt3;
+  const fmtPct = window.DAWID.fmtPct;
   function points(s) { return s.w * 3 + s.d; }
-  function fillCountries() {
-    const countries = [];
-    LEAGUE_CATALOG.forEach(function (e) {
-      if (!countries.includes(e.country)) { countries.push(e.country); }
-    });
-    countries.sort().forEach(function (c) {
-      const opt = document.createElement("option");
-      opt.value = c; opt.textContent = c;
-      countrySel.appendChild(opt);
-    });
-    countrySel.value = "poland";
-  }
-  function fillLeagues() {
-    leagueSel.innerHTML = "";
-    LEAGUE_CATALOG.filter(function (e) { return e.country === countrySel.value; }).forEach(function (e) {
-      const opt = document.createElement("option");
-      opt.value = e.league; opt.textContent = e.league;
-      leagueSel.appendChild(opt);
-    });
-  }
+  function fillCountries() { window.DAWID.fillCountryLeague(countrySel, leagueSel, "poland"); }
+  function fillLeagues() { /* delegowane do DAWID.fillCountryLeague */ }
   async function fetchAll(country, league, from, to) {
-    const rows = [];
-    let offset = 0;
-    for (;;) {
-      let qs = "select=date,home,away,ft_home,ft_away&country=eq." + encodeURIComponent(country)
-        + "&league=eq." + encodeURIComponent(league)
-        + "&ft_home=not.is.null&order=date.asc&limit=1000&offset=" + offset;
-      if (from) { qs += "&date=gte." + from; }
-      if (to) { qs += "&date=lte." + to; }
-      const res = await fetch(SUPABASE_URL + "/rest/v1/matches?" + qs, {
-        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
-      });
-      if (!res.ok) { throw new Error("HTTP " + res.status); }
-      const page = await res.json();
-      rows.push.apply(rows, page);
-      if (page.length < 1000) { break; }
-      offset += page.length;
-    }
-    return rows;
+    return window.DAWID.fetchMatchesPaged({ country: country, league: league, from: from, to: to });
   }
   function blank() { return { m: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 }; }
   function compute(rows) {
@@ -1576,26 +1566,8 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
       }
     };
   }
-  function setHead(id, labels) {
-    const el = document.getElementById(id);
-    el.innerHTML = "";
-    const tr = document.createElement("tr");
-    labels.forEach(function (label) {
-      const th = document.createElement("th");
-      th.textContent = label;
-      tr.appendChild(th);
-    });
-    el.appendChild(tr);
-  }
-  function addRow(tbody, cells) {
-    const tr = document.createElement("tr");
-    cells.forEach(function (v) {
-      const td = document.createElement("td");
-      td.textContent = String(v);
-      tr.appendChild(td);
-    });
-    tbody.appendChild(tr);
-  }
+  const setHead = window.DAWID.setHead;
+  const addRow = window.DAWID.addRow;
   function sortNames(data, side) {
     return Object.keys(data.teams).filter(function (t) {
       return side === "all" || data.teams[t][side].m > 0;
@@ -1676,6 +1648,107 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
   setHead("tbHeadAway", VENUE_HEAD);
   fillCountries();
   fillLeagues();
+})();
+(function () {
+  const D = window.DAWID;
+  const countrySel = document.getElementById("fmCountry");
+  const leagueSel = document.getElementById("fmLeague");
+  const teamSel = document.getElementById("fmTeam");
+  const statusEl = document.getElementById("fmStatus");
+  const infoEl = document.getElementById("fmInfo");
+  const seriesEl = document.getElementById("fmSeries");
+  let leagueRows = [];
+  function teamMatches(team, venue) {
+    return leagueRows.filter(function (r) {
+      if (venue === "home") { return r.home === team; }
+      if (venue === "away") { return r.away === team; }
+      return r.home === team || r.away === team;
+    });
+  }
+  function agg(team, matches) {
+    const s = { m: matches.length, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+    matches.forEach(function (r) {
+      const gf = r.home === team ? r.ft_home : r.ft_away;
+      const ga = r.home === team ? r.ft_away : r.ft_home;
+      s.gf += gf; s.ga += ga;
+      if (gf > ga) { s.w++; } else if (gf === ga) { s.d++; } else { s.l++; }
+    });
+    return s;
+  }
+  function letter(team, r) {
+    const gf = r.home === team ? r.ft_home : r.ft_away;
+    const ga = r.home === team ? r.ft_away : r.ft_home;
+    return gf > ga ? "Z" : (gf === ga ? "R" : "P");
+  }
+  function renderTeam() {
+    const team = teamSel.value;
+    const body = document.getElementById("fmBody");
+    const list = document.getElementById("fmList");
+    body.innerHTML = "";
+    list.innerHTML = "";
+    if (!team || !leagueRows.length) { seriesEl.textContent = ""; return; }
+    const last10 = teamMatches(team, "all").slice(0, 10);
+    seriesEl.textContent = "Ostatnie mecze (najnowsze pierwsze): " + last10.map(function (r) {
+      return letter(team, r);
+    }).join(" ");
+    [["Ostatnich 5", 5], ["Ostatnich 10", 10], ["Wszystkie pobrane", Infinity]].forEach(function (win) {
+      [["all", "Ogółem"], ["home", "Dom"], ["away", "Wyjazd"]].forEach(function (v) {
+        const ms = teamMatches(team, v[0]).slice(0, win[1]);
+        const s = agg(team, ms);
+        const star = (v[0] !== "all" && s.m < 5) ? " *" : "";
+        D.addRow(body, [win[0], v[1] + star, s.m, s.w, s.d, s.l, s.gf, s.ga, s.gf - s.ga,
+          D.points(s), s.m ? D.fmt2(D.points(s) / s.m) : "—"]);
+      });
+    });
+    last10.forEach(function (r) {
+      const atHome = r.home === team;
+      const score = atHome ? r.ft_home + "-" + r.ft_away : r.ft_away + "-" + r.ft_home;
+      D.addRow(list, [r.date, atHome ? "Dom" : "Wyjazd", atHome ? r.away : r.home, score, letter(team, r)]);
+    });
+  }
+  async function loadLeague() {
+    if (!D.anonKey()) {
+      statusEl.textContent = "Brak klucza anon: wklej DAWID_SUPABASE_ANON_KEY w pliku config.js.";
+      return;
+    }
+    statusEl.textContent = "Pobieram mecze ligi…";
+    try {
+      const rows = await D.fetchMatchesPaged({
+        country: countrySel.value, league: leagueSel.value, order: "date.desc"
+      });
+      leagueRows = rows.slice().sort(function (a, b) {
+        return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0);
+      });
+      const teams = [];
+      leagueRows.forEach(function (r) {
+        if (!teams.includes(r.home)) { teams.push(r.home); }
+        if (!teams.includes(r.away)) { teams.push(r.away); }
+      });
+      teams.sort();
+      teamSel.innerHTML = "";
+      teams.forEach(function (t) {
+        const opt = document.createElement("option");
+        opt.value = t; opt.textContent = t;
+        teamSel.appendChild(opt);
+      });
+      if (!teams.length) {
+        statusEl.textContent = "Zwrócono 0 meczów dla tej ligi.";
+        infoEl.textContent = "";
+        renderTeam();
+        return;
+      }
+      statusEl.textContent = "Pobrano " + rows.length + " meczów. Wybierz drużynę.";
+      infoEl.textContent = "Okna liczone od najnowszych meczów; * przy terenie oznacza <5 meczów w oknie.";
+      renderTeam();
+    } catch (err) {
+      statusEl.textContent = "Błąd pobierania: " + err.message;
+    }
+  }
+  D.fillCountryLeague(countrySel, leagueSel, "poland");
+  D.setHead("fmHead", ["Okno", "Teren", "M", "Z", "R", "P", "GF", "GA", "+/-", "Pkt", "Śr pkt"]);
+  D.setHead("fmHeadList", ["Data", "Teren", "Przeciwnik", "Wynik", "Rezultat"]);
+  teamSel.addEventListener("change", renderTeam);
+  document.getElementById("fmFetch").addEventListener("click", loadLeague);
 })();
 </script>
 </body>
