@@ -26,9 +26,16 @@ z rekordu, a CLV jako niedostępny (brak osobnych kursów zamknięcia).
 
 Domyślnie pomija kopie ``duplicate=true`` (spójnie z analizami).
 
+Wybór lig: katalog lig z danych (``--list-leagues``) wypisuje gotowe
+specyfikacje ``kraj:Liga``; jedną ligę wybiera ``--country`` + ``--league``,
+wiele lig naraz — powtarzalne ``--league-spec "kraj:Liga"`` (batch: payload
+kraju pobierany raz, błąd jednej ligi nie zatrzymuje pozostałych).
+
 Przykłady::
 
+    python -m src.model --list-leagues --country england
     python -m src.model --country england --league "Premier League"
+    python -m src.model --league-spec "england:Premier League" --league-spec "poland:Ekstraklasa"
     python -m src.model --country poland --league Ekstraklasa --min-train 800 --json
 
 Kody wyjścia: 0 = OK, 1 = błąd pobrania / za mało danych, 2 = brak konfiguracji.
@@ -47,11 +54,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from src.league_levels import level_for_league, level_label
 from src.tigris_client import (
     MissingConfigError,
     build_s3_client,
     format_config_report,
     get_json,
+    list_object_infos,
     load_dotenv,
 )
 
@@ -961,6 +970,199 @@ def run_model(
     return {"bucket": bucket, **report}
 
 
+def parse_league_spec(spec: str) -> tuple[str, str]:
+    """Specyfikacja ligi ``"kraj:Liga"`` -> (slug kraju, dokładna nazwa ligi)."""
+    text = str(spec or "").strip()
+    if ":" not in text:
+        raise ValueError(f"invalid_league_spec={spec!r} (expected country:League)")
+    slug, league = text.split(":", 1)
+    slug = slug.strip().lower()
+    league = league.strip()
+    if not slug or not league or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
+        raise ValueError(f"invalid_league_spec={spec!r} (expected country:League)")
+    return slug, league
+
+
+def derive_normalized_slugs(client: Any, bucket: str) -> list[str]:
+    infos = list_object_infos(client, bucket, NORMALIZED_PREFIX)
+    slugs: list[str] = []
+    for info in infos:
+        key = str(info.get("key", ""))
+        match = re.match(r"^normalized/v1/([a-z0-9][a-z0-9-]*)\.json$", key)
+        if match:
+            slugs.append(match.group(1))
+    return sorted(slugs)
+
+
+def list_leagues(
+    client: Any,
+    bucket: str,
+    *,
+    country_slug: str | None = None,
+    include_duplicates: bool = False,
+) -> dict[str, Any]:
+    """Katalog lig dostępnych w normalized/v1 jako gotowe specyfikacje do wyboru."""
+    slugs = [country_slug] if country_slug else derive_normalized_slugs(client, bucket)
+    countries: list[dict[str, Any]] = []
+    failures: list[str] = []
+    for slug in slugs:
+        try:
+            payload = get_json(client, bucket, f"{NORMALIZED_PREFIX}{slug}.json")
+            if not isinstance(payload, Mapping):
+                raise TypeError("payload_not_an_object")
+            raw_matches = payload.get("matches")
+            if not isinstance(raw_matches, list):
+                raise TypeError("matches_not_a_list")
+            records = [r for r in raw_matches if isinstance(r, Mapping)]
+            by_league: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
+            for record in records:
+                by_league[_clean_str(record.get("league")) or "?"].append(record)
+            rows = []
+            for league_name, league_records in by_league.items():
+                selected = select_matches(
+                    league_records, include_duplicates=include_duplicates
+                )
+                level = level_for_league(
+                    slug, None if league_name == "?" else league_name
+                )
+                rows.append(
+                    {
+                        "league": league_name,
+                        "spec": f"{slug}:{league_name}",
+                        "eligible_matches": len(selected),
+                        "with_odds": sum(1 for m in selected if m.odds is not None),
+                        "from": selected[0].date if selected else None,
+                        "to": selected[-1].date if selected else None,
+                        "level": level_label(level),
+                    }
+                )
+            rows.sort(key=lambda row: (-row["eligible_matches"], row["league"]))
+            countries.append(
+                {
+                    "country_slug": slug,
+                    "source_key": payload.get("source_key"),
+                    "records_in_file": len(raw_matches),
+                    "leagues": rows,
+                }
+            )
+        except Exception as exc:  # noqa: BLE001 — błąd jednego kraju nie zatrzymuje reszty
+            failures.append(f"{slug}: {type(exc).__name__}: {exc}")
+    return {
+        "ok": not failures,
+        "bucket": bucket,
+        "include_duplicates": include_duplicates,
+        "countries": countries,
+        "failures": failures,
+    }
+
+
+def format_league_list_text(report: Mapping[str, Any]) -> str:
+    lines = [
+        "Katalog lig modelu DAWID (normalized/v1) — specyfikacje kraj:Liga:",
+        f"  bucket: {report.get('bucket')}",
+    ]
+    for country in report.get("countries", []):
+        lines.append(
+            f"  [{country.get('country_slug')}] records_in_file={country.get('records_in_file')}"
+        )
+        for row in country.get("leagues", []):
+            lines.append(
+                f"    {row['spec']} eligible={row['eligible_matches']}, "
+                f"with_odds={row['with_odds']}, [{row['from']}..{row['to']}], level={row['level']}"
+            )
+    for failure in report.get("failures", []):
+        lines.append(f"[FAIL] {failure}")
+    lines.append(f"OK: {report.get('ok')}")
+    return "\n".join(lines)
+
+
+def run_model_batch(
+    client: Any,
+    bucket: str,
+    specs: Sequence[tuple[str, str] | str],
+    *,
+    include_duplicates: bool = False,
+    min_train: int = DEFAULT_MIN_TRAIN,
+    refit_every: int = DEFAULT_REFIT_EVERY,
+    bet_min_edge: float = DEFAULT_BET_MIN_EDGE,
+) -> dict[str, Any]:
+    """Batch: model dla listy specyfikacji ``kraj:Liga`` (payload kraju raz).
+
+    Błąd pobrania albo za mało danych dla jednej ligi jest odnotowywany
+    w ``failures`` i nie zatrzymuje pozostałych lig; ``ok`` jest False,
+    gdy którakolwiek liga się nie powiodła.
+    """
+    parsed = [
+        parse_league_spec(spec) if isinstance(spec, str) else (str(spec[0]), str(spec[1]))
+        for spec in specs
+    ]
+    cache: dict[str, Any] = {}
+    reports: list[dict[str, Any]] = []
+    failures: list[str] = []
+    for slug, league in parsed:
+        label = f"{slug}:{league}"
+        try:
+            if slug not in cache:
+                cache[slug] = get_json(client, bucket, f"{NORMALIZED_PREFIX}{slug}.json")
+            report = analyze_payload(
+                cache[slug],
+                country_slug=slug,
+                league=league,
+                include_duplicates=include_duplicates,
+                min_train=min_train,
+                refit_every=refit_every,
+                bet_min_edge=bet_min_edge,
+            )
+        except Exception as exc:  # noqa: BLE001 — jedna liga nie zatrzymuje batcha
+            failures.append(f"{label}: {type(exc).__name__}: {exc}")
+            continue
+        full_report = {"bucket": bucket, **report}
+        reports.append(full_report)
+        for failure in full_report.get("failures", []):
+            failures.append(f"{label}: {failure}")
+    ok = len(reports) == len(parsed) and all(r.get("ok") for r in reports)
+    return {
+        "ok": ok,
+        "bucket": bucket,
+        "model_version": MODEL_VERSION,
+        "specs": [
+            {"country_slug": slug, "league": league, "spec": f"{slug}:{league}"}
+            for slug, league in parsed
+        ],
+        "reports": reports,
+        "failures": failures,
+    }
+
+
+def format_model_batch_text(report: Mapping[str, Any]) -> str:
+    spec_labels = [item.get("spec") for item in report.get("specs", [])]
+    lines = [
+        "Model pilotaz DAWID — batch lig (normalized/v1) Poisson/Dixon-Coles v1:",
+        f"  bucket: {report.get('bucket')}",
+        f"  specs: {', '.join(str(s) for s in spec_labels)}",
+        "  summary:",
+    ]
+    for item in report.get("reports", []):
+        label = f"{item.get('country_slug')}:{item.get('league')}"
+        metrics = item.get("metrics", {})
+        betting = item.get("betting_hypothetical", {})
+        book = metrics.get("book_devig", {})
+        lines.append(
+            f"    [{label}] test_n={item.get('data', {}).get('test_n')}, "
+            f"model_ll={metrics.get('model', {}).get('log_loss')}, "
+            f"baseline_ll={metrics.get('baseline_freq', {}).get('log_loss')}, "
+            f"book_ll={book.get('log_loss') if book.get('n') else None}, "
+            f"bets={betting.get('n_bets')}, roi={betting.get('roi_pct')}%"
+        )
+    for item in report.get("reports", []):
+        lines.append("")
+        lines.extend(format_model_text(item).splitlines())
+    for failure in report.get("failures", []):
+        lines.append(f"[FAIL] {failure}")
+    lines.append(f"OK: {report.get('ok')}")
+    return "\n".join(lines)
+
+
 def format_model_text(report: Mapping[str, Any]) -> str:
     lines = [
         "Model pilotaz DAWID (normalized/v1) - Poisson/Dixon-Coles v1:",
@@ -1082,10 +1284,12 @@ def _redact(text: str, settings: Any) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="src.model",
-        description="Model pilotowy Poisson/Dixon-Coles (walk-forward, jedna liga; tylko odczyt).",
+        description="Model pilotowy Poisson/Dixon-Coles (walk-forward; jedna liga, lista lig albo katalog lig; tylko odczyt).",
     )
-    parser.add_argument("--country", required=True, metavar="SLUG", help="Slug kraju, np. england.")
-    parser.add_argument("--league", required=True, metavar="NAZWA", help='Dokładna nazwa ligi, np. "Premier League".')
+    parser.add_argument("--country", metavar="SLUG", help="Slug kraju, np. england (z --league: jedna liga; z --list-leagues: katalog tego kraju).")
+    parser.add_argument("--league", metavar="NAZWA", help='Dokładna nazwa ligi, np. "Premier League" (razem z --country).')
+    parser.add_argument("--league-spec", action="append", dest="league_specs", metavar="KRAJ:Liga", help='Liga ze specyfikacji, np. "england:Premier League"; można powtarzać (batch).')
+    parser.add_argument("--list-leagues", action="store_true", help="Wypisz katalog lig (gotowe specyfikacje kraj:Liga) zamiast modelu.")
     parser.add_argument("--min-train", type=int, default=DEFAULT_MIN_TRAIN, help="Min. meczów treningowych przed pierwszą predykcją.")
     parser.add_argument("--refit-every", type=int, default=DEFAULT_REFIT_EVERY, help="Refit co tyle predykcji (na granicy dat).")
     parser.add_argument("--bet-min-edge", type=float, default=DEFAULT_BET_MIN_EDGE, help="Próg edge vs devig dla symulacji zakładów.")
@@ -1094,6 +1298,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--json", action="store_true", dest="json_output", help="Wypisz raport jako JSON.")
     parser.add_argument("--report-out", metavar="FILE", help="Zapisz ten sam raport dodatkowo do pliku (np. do publikacji w repo).")
     args = parser.parse_args(argv)
+
+    if args.list_leagues and (args.league_specs or args.league):
+        parser.error("--list-leagues nie łączy się z --league ani --league-spec")
+    if args.country and args.league_specs:
+        parser.error("wybierz tryb: --country/--league albo --league-spec, nie oba")
+    if not args.list_leagues and bool(args.country) != bool(args.league):
+        parser.error("--country i --league podawaj razem (albo użyj --league-spec)")
+    if not args.list_leagues and not args.league_specs and not args.country:
+        parser.error("podaj --country + --league, --league-spec albo --list-leagues")
+    specs: list[tuple[str, str]] = []
+    if args.league_specs:
+        try:
+            specs = [parse_league_spec(item) for item in args.league_specs]
+        except ValueError as exc:
+            parser.error(str(exc))
+    elif args.country and args.league:
+        specs = [parse_league_spec(f"{args.country}:{args.league}")]
 
     settings, missing = _try_settings(use_dotenv=not args.no_dotenv)
     if settings is None:
@@ -1106,27 +1327,54 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
 
     try:
-        report = run_model(
-            client,
-            settings.bucket,
-            args.country.strip(),
-            league=args.league.strip(),
-            include_duplicates=bool(args.include_duplicates),
-            min_train=args.min_train,
-            refit_every=args.refit_every,
-            bet_min_edge=args.bet_min_edge,
-        )
+        if args.list_leagues:
+            report = list_leagues(
+                client,
+                settings.bucket,
+                country_slug=args.country.strip().lower() if args.country else None,
+                include_duplicates=bool(args.include_duplicates),
+            )
+            text_formatter = format_league_list_text
+        elif len(specs) == 1:
+            slug, league_name = specs[0]
+            report = run_model(
+                client,
+                settings.bucket,
+                slug,
+                league=league_name,
+                include_duplicates=bool(args.include_duplicates),
+                min_train=args.min_train,
+                refit_every=args.refit_every,
+                bet_min_edge=args.bet_min_edge,
+            )
+            text_formatter = format_model_text
+        else:
+            report = run_model_batch(
+                client,
+                settings.bucket,
+                specs,
+                include_duplicates=bool(args.include_duplicates),
+                min_train=args.min_train,
+                refit_every=args.refit_every,
+                bet_min_edge=args.bet_min_edge,
+            )
+            text_formatter = format_model_batch_text
     except Exception as exc:  # noqa: BLE001 — CLI raportuje błąd zamiast stack trace
         print(f"FAIL — {_redact(f'{type(exc).__name__}: {exc}', settings)}", file=sys.stderr)
         return 1
 
     if report.get("failures"):
         report = {**report, "failures": [_redact(f, settings) for f in report["failures"]]}
+    for sub_report in report.get("reports", []) or []:
+        if sub_report.get("failures"):
+            sub_report["failures"] = [
+                _redact(f, settings) for f in sub_report["failures"]
+            ]
 
     if args.json_output:
         output_text = json.dumps(report, ensure_ascii=False, indent=2)
     else:
-        output_text = format_model_text(report)
+        output_text = text_formatter(report)
     print(output_text)
     if args.report_out:
         try:

@@ -134,8 +134,8 @@ W Actions: *Actions → Analyses distributions (normalized/v1) → Run workflow*
 
 ## Model pilotowy (`src/model.py`, etap 4)
 
-Pilotaż Poisson/Dixon-Coles dla jednej ligi (domyślnie Premier League),
-wyłącznie na polach rekordu znormalizowanego. Siła ataku/obrony osobno dla
+Pilotaż Poisson/Dixon-Coles dla wybranej ligi albo listy lig (schemat wyboru
+poniżej), wyłącznie na polach rekordu znormalizowanego. Siła ataku/obrony osobno dla
 domu i wyjazdu, korekta Dixona-Colesa na niskie wyniki (rho dobierane tylko
 na treningu), bez wag czasowych w v1 (jawne ograniczenie pilotażu).
 
@@ -155,9 +155,36 @@ python -m src.model --country england --league "Premier League"
 python -m src.model --country poland --league Ekstraklasa --min-train 800 --json
 ```
 
-W Actions: *Actions → Model pilot Poisson/Dixon-Coles → Run workflow*;
-raport można opublikować do brancha `reports/model-<run_id>`
-(`publish_report=true`).
+### Wybór lig — schemat (lista → automatyczny batch)
+
+1. **Katalog lig** z danych (`normalized/v1`): wypisuje dla każdej ligi liczbę
+   meczów kwalifikujących się do pilotażu, pokrycie kursów, zakres dat,
+   poziom z buildera oraz gotową specyfikację `kraj:Liga` do skopiowania.
+   Bez `--country` katalog obejmuje wszystkie kraje.
+
+   ```bash
+   python -m src.model --list-leagues --country england
+   # england:Premier League eligible=7393, with_odds=7393, [...] level=L1
+   ```
+
+2. **Wybór**: jedna liga przez `--country` + `--league`, albo wiele naraz
+   przez powtarzalne `--league-spec "kraj:Liga"`. Batch pobiera payload kraju
+   raz (cache), a błąd jednej ligi (brak pliku, za mało danych) jest
+   odnotowywany w podsumowaniu i nie zatrzymuje pozostałych; kod wyjścia
+   to 1, gdy którakolwiek liga się nie powiodła. Raport batcha zaczyna się
+   od tabeli zbiorczej (per liga: `test_n`, log-loss modelu/baseline/rynku,
+   zakłady i ROI), potem pełne raporty per liga.
+
+   ```bash
+   python -m src.model --league-spec "england:Premier League" --league-spec "poland:Ekstraklasa"
+   ```
+
+3. **W Actions** (*Actions → Model pilot Poisson/Dixon-Coles → Run workflow*):
+   pole `preset` to lista rozwijana lig (m.in. `premier_league`, `ekstraklasa`,
+   `top5_europe`); `preset=custom` używa własnej listy specyfikacji z pola
+   `leagues` (oddzielone przecinkami, kopiuj z katalogu). Wybrane ligi lecą
+   automatycznie w jednym runie; raport publikuje się wspólnie do brancha
+   `reports/model-<run_id>` (`publish_report=true`).
 
 ## Dalej
 
