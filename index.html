@@ -263,6 +263,12 @@ Raporty: branche <code>reports/inventory-53173217009</code>, <code>reports/loade
   <li><b>Wszystkie kraje:</b> 915 549 rekordów załadowanych; przyjęto 911 224, odrzucono 4325 — wyłącznie
   <code>duplicate_match_id</code> w 26 krajach (najwięcej Finlandia 1862, Hiszpania 1354, Włochy 412).
   Bez odrzuceń: 96 krajów, w tym PL/EN/USA/CY. Błędów ładowania plików: brak.</li>
+  <li><b>Duplikaty zweryfikowane polem po polu (2663 grupy, raport <code>reports/inventory-53174365128</code>):</b>
+  zero grup identycznych w całości, ale we wszystkich grupach ta sama data, drużyny oraz wynik HT i FT.
+  Różni się głównie <code>league</code> (wszystkie grupy), rzadziej <code>stage</code> (519 grup) i <code>match_url</code> (834 grupy);
+  kursy różnią się tylko w 1 grupie. To ten sam mecz wpisany wielokrotnie pod różnymi etykietami ligi/etapu —
+  odrzucenie nadmiarowych kopii nie gubi odrębnych meczów ani wyników, ale etykieta ligi pierwszego rekordu
+  może wymagać kanonizacji przy deduplikacji.</li>
   <li><b>Zapis <code>normalized/v1</code> wykonany</b> dla 96 czystych krajów; 26 krajów z duplikatami pominięto
   (<code>write_skipped_reason=rejected_records_present</code>). Źródła w <code>mecze/</code> bez zmian.</li>
   <li><b>Kursy (sonda v2):</b> <code>odds_*</code> = <code>be_odds_*</code> zawsze, gdy da się porównać (PL/EN/USA/CY: 100%).
@@ -362,8 +368,9 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
   raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla 96 krajów bez odrzuceń.</li>
   <li><b>Rozkłady z <code>normalized/v1/</code>:</b> per kraj × liga × etap/sezon (1X2, HT→FT, BTTS, over/under, gole, devig)
   jako poziome wykresy na tej stronie.</li>
-  <li><b>26 krajów z duplikatami</b> (<code>duplicate_match_id</code>): decyzja, czy deduplikować w loaderze identyczne rekordy,
-  czy zostawić te kraje pominięte do czasu czyszczenia źródła.</li>
+  <li><b>Duplikaty:</b> zweryfikowane jako ten sam mecz (data, drużyny i wynik identyczne; różnią się etykiety ligi/etapu) —
+  następny krok to deduplikacja w loaderze: jeden rekord na <code>(source, source_match_id)</code> z flagą grupy i listą etykiet,
+  zamiast pomijania całych krajów.</li>
   <li>Potem model Poisson/Dixon-Coles z walk-forward i backtestem (etap 4) oraz automatyczny dashboard z raportów.</li>
 </ol>
 
