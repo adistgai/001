@@ -108,6 +108,36 @@ Skopiuj tam swoje pliki JSON (przeciągnij w Eksploratorze albo `Copy-Item`). Mo
 
 ---
 
+## KROK 6b — Jeśli masz jeden plik na kraj
+
+Wtedy grupowanie po datach **gubi kraj** (nazwa pliku nie trafia do rekordów). Użyj jednego z dwóch trybów:
+
+**A. `--group country` — najprościej, zachowuje Twój układ**
+```powershell
+.\run.cmd --src dane --group country --gzip --provider tigris --dry-run
+```
+Wynik: `mecze/Anglia.ndjson.gz`, `mecze/Hiszpania.ndjson.gz`, …
+
+**B. `--group country-year` — kraj + rok (lepsze do zapytań po dacie)**
+```powershell
+.\run.cmd --src dane --group country-year --gzip --provider tigris --dry-run
+```
+Wynik: `mecze/Anglia/2024/Anglia-2024.ndjson.gz`, …
+
+**C. `--group month --add-source kraj` — gdy chcesz dzielić po miesiącach**
+```powershell
+.\run.cmd --src dane --group month --gzip --add-source kraj --provider tigris --dry-run
+```
+Dopisuje do każdego rekordu pole `"kraj": "Anglia"` — kraj nie przepada.
+
+### Najpierw sprawdź strukturę plików
+```powershell
+.\run.cmd --src dane --inspect --limit 5
+```
+Pokaże dla każdego pliku: format (tablica / obiekt / NDJSON), liczbę rekordów, nazwy pól, wykrytą datę i przykładowy rekord.
+
+---
+
 ## KROK 7 — Zobacz, co się wyśle (nic nie wysyła)
 
 ```powershell

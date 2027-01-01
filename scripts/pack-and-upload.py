@@ -115,8 +115,22 @@ def record_date(path: Path, obj: dict | None) -> datetime | None:
     return datetime.fromtimestamp(path.stat().st_mtime)
 
 
-def group_key(dt: datetime, group: str) -> str:
-    """Zwraca prefiks w buckecie: mecze/2024/01/15 lub mecze/2024/01."""
+def group_key(dt: datetime, group: str, source: Path | None = None) -> str:
+    """
+    Zwraca prefiks w buckecie.
+
+    day          -> mecze/2024/01/15
+    month        -> mecze/2024/01
+    year         -> mecze/2024
+    country      -> mecze/Anglia            (zachowuje podzial na kraje)
+    country-year -> mecze/Anglia/2024
+    """
+    country = source.stem if source is not None else "inne"
+
+    if group == "country":
+        return f"mecze/{country}"
+    if group == "country-year":
+        return f"mecze/{country}/{dt:%Y}"
     if group == "day":
         return f"mecze/{dt:%Y/%m/%d}"
     if group == "year":
@@ -165,7 +179,69 @@ def parse_json_file(path: Path) -> list[dict]:
         return out
 
 
-def build_bundles(src: Path, group: str) -> dict[str, list[dict]]:
+def inspect_source(src: Path, limit: int = 5) -> int:
+    """Pokazuje strukture plikow: format, liczbe rekordow, pola, wykryta date."""
+    files = list(iter_json_files(src))
+    if not files:
+        print(f"BLAD: brak plikow .json w '{src}'")
+        return 1
+
+    total_bytes = sum(f.stat().st_size for f in files)
+    print(f"Katalog: {src}")
+    print(f"Plikow JSON: {len(files)}")
+    print(f"Rozmiar razem: {total_bytes / 1024 / 1024:.1f} MB")
+    print()
+
+    shown = files[:limit] if limit > 0 else files
+    grand_total = 0
+    date_fields: dict[str, int] = {}
+
+    for path in shown:
+        raw = path.read_text(encoding="utf-8", errors="ignore")
+        stripped = raw.lstrip()
+        if stripped.startswith("["):
+            fmt = "tablica JSON"
+        elif stripped.startswith("{"):
+            fmt = "obiekt JSON lub NDJSON"
+        else:
+            fmt = "nieznany"
+
+        records = parse_json_file(path)
+        grand_total += len(records)
+        mb = path.stat().st_size / 1024 / 1024
+
+        print(f"--- {path.name}  ({mb:.1f} MB)")
+        print(f"    format:   {fmt}")
+        print(f"    rekordow: {len(records)}")
+
+        if records:
+            keys = list(records[0].keys())
+            print(f"    pola ({len(keys)}): {', '.join(keys[:18])}"
+                  + (" ..." if len(keys) > 18 else ""))
+            for candidate in ("date", "data", "match_date", "kickoff", "utcDate", "startTime"):
+                if candidate in records[0]:
+                    date_fields[candidate] = date_fields.get(candidate, 0) + 1
+            detected = record_date(path, records[0])
+            print(f"    data rekordu: {detected}")
+            sample = json.dumps(records[0], ensure_ascii=False)
+            print(f"    przyklad: {sample[:320]}")
+        print()
+
+    if limit and len(files) > limit:
+        print(f"(pokazano {limit} z {len(files)} plikow; wszystkie: --inspect --limit 0)")
+        print()
+
+    if date_fields:
+        print(f"Pola dat znalezione: {date_fields}")
+    else:
+        print("⚠️  W zadnym z pokazanych plikow nie ma pola daty —"
+              " daty beda brane z nazwy pliku lub daty modyfikacji.")
+    print(f"Rekordow w pokazanych plikach: {grand_total}")
+    return 0
+
+
+def build_bundles(src: Path, group: str,
+                  add_source: str | None = None) -> dict[str, list[dict]]:
     """Grupuje rekordy w paczki wedlug prefiksu daty."""
     bundles: dict[str, list[dict]] = {}
     skipped: list[str] = []
@@ -183,7 +259,9 @@ def build_bundles(src: Path, group: str) -> dict[str, list[dict]]:
             dt = record_date(path, rec)
             if dt is None:
                 continue
-            bundles.setdefault(group_key(dt, group), []).append(rec)
+            if add_source and add_source not in rec:
+                rec[add_source] = path.stem
+            bundles.setdefault(group_key(dt, group, path), []).append(rec)
 
     if skipped:
         print("⚠️  Pominiete pliki (nie zostana wyslane):")
@@ -490,7 +568,12 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Pakuje JSON-y i wysyla do B2")
     ap.add_argument("--src", default=None,
                     help="katalog z plikami JSON (nie wymagane przy --check)")
-    ap.add_argument("--group", choices=["day", "month", "year"], default="month")
+    ap.add_argument("--group",
+                    choices=["day", "month", "year", "country", "country-year"],
+                    default="month",
+                    help="country = jeden plik na kraj (zachowuje Twoj uklad)")
+    ap.add_argument("--add-source", metavar="POLE", default=None,
+                    help="dodaj do kazdego rekordu nazwe pliku, np. --add-source kraj")
     ap.add_argument("--gzip", action="store_true", help="pakuj do .ndjson.gz")
     ap.add_argument("--out", default="build", help="katalog lokalny na paczki")
     ap.add_argument("--upload", action="store_true", help="wyslij do magazynu")
@@ -505,6 +588,10 @@ def main() -> int:
                     help="utworz plik .env w katalogu glownym projektu")
     ap.add_argument("--set-keys", action="store_true",
                     help="wpisz klucze do .env interaktywnie (bez Notatnika)")
+    ap.add_argument("--inspect", action="store_true",
+                    help="pokaz strukture plikow zrodlowych (format, pola, daty)")
+    ap.add_argument("--limit", type=int, default=5,
+                    help="ile plikow pokazac w --inspect (0 = wszystkie)")
     ap.add_argument("--buckets", action="store_true",
                     help="diagnostyka: pokaz buckety widoczne dla klucza i sprawdz dostep")
     args = ap.parse_args()
@@ -515,6 +602,10 @@ def main() -> int:
         return set_keys(args.provider)
     if args.buckets:
         return list_buckets(args.provider)
+    if args.inspect:
+        if not args.src:
+            sys.exit("BLAD: --inspect wymaga --src <katalog>")
+        return inspect_source(Path(args.src), args.limit)
 
     # --- tryb --check: diagnoza konfiguracji ---
     if args.check:
@@ -564,7 +655,7 @@ def main() -> int:
         sys.exit(f"BLAD: katalog '{src}' nie istnieje")
 
     out_root = Path(args.out)
-    bundles = build_bundles(src, args.group)
+    bundles = build_bundles(src, args.group, args.add_source)
 
     if not bundles:
         sys.exit("BLAD: nie znalazlem zadnych rekordow JSON w katalogu")
@@ -577,11 +668,19 @@ def main() -> int:
     total_bytes = 0
 
     for prefix, records in sorted(bundles.items()):
-        # nazwa pliku z pelna data, np. 2024-01.ndjson.gz / 2024-01-15.ndjson.gz
+        ext = ".ndjson.gz" if args.gzip else ".ndjson"
         parts = prefix.removeprefix("mecze/").split("/")
-        name = "-".join(parts)  # 2024/01 -> 2024-01,  2024/01/15 -> 2024-01-15
-        filename = f"{name}.ndjson.gz" if args.gzip else f"{name}.ndjson"
-        local = out_root / prefix / filename
+
+        if args.group == "country":
+            # mecze/Anglia.ndjson.gz  (bez zbednego podkatalogu)
+            name = parts[0]
+            local = out_root / "mecze" / f"{name}{ext}"
+            key = f"mecze/{name}{ext}"
+        else:
+            # 2024/01 -> 2024-01 ; 2024/01/15 -> 2024-01-15 ; Anglia/2024 -> Anglia-2024
+            name = "-".join(parts)
+            local = out_root / prefix / f"{name}{ext}"
+            key = f"{prefix}/{name}{ext}"
 
         if args.gzip:
             size = write_gzip_ndjson(records, local)
@@ -593,7 +692,6 @@ def main() -> int:
             size = local.stat().st_size
 
         total_bytes += size
-        key = f"{prefix}/{filename}"
         entries.append({
             "key": key,
             "records": len(records),
