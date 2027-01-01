@@ -1,0 +1,115 @@
+name: Supabase load
+
+# Ładuje mecze z normalized/v1 (Tigris, tylko odczyt) do Supabase/Postgres
+# (tabela public.matches, schemat: sql/supabase_schema.sql — najpierw wklej go
+# w SQL Editorze Supabase). Domyślnie dry-run (tylko podliczenie);
+# mode=write wykonuje prawdziwy upsert. Raport (bez sekretów) publikowany
+# do brancha reports/supabase-<run_id>.
+# Sekrety: TIGRIS_* + SUPABASE_URL + SUPABASE_SERVICE_KEY (service_role)
+# w Settings -> Secrets and variables -> Actions. Klucz service_role trafia
+# wyłącznie tutaj (CI) — nigdy na stronę ani do logów.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry_run = tylko podliczenie; write = prawdziwy upsert do Supabase"
+        required: false
+        type: choice
+        default: dry_run
+        options:
+          - dry_run
+          - write
+      countries:
+        description: "Kraje po przecinku (slugi, np. poland,england). Puste = wszystkie (122)"
+        required: false
+        type: string
+        default: ""
+      limit_per_country:
+        description: "Testowo: tylko N najnowszych meczów per kraj (0 = wszystkie)"
+        required: false
+        type: string
+        default: "0"
+      include_duplicates:
+        description: "Ładuj też rekordy duplicate=true (domyślnie pomijane)"
+        required: false
+        type: boolean
+        default: false
+      batch_size:
+        description: "Wierszy na żądanie POST do PostgREST"
+        required: false
+        type: string
+        default: "1000"
+
+permissions:
+  contents: write
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL || vars.SUPABASE_URL }}
+  SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY || secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+jobs:
+  supabase-load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: |
+          python -m src.tigris_client --config-check --no-dotenv
+          python3 - <<'PY'
+          import os
+          for name in ("SUPABASE_URL", "SUPABASE_SERVICE_KEY"):
+              print(f"{name}: {'set' if os.environ.get(name) else 'MISSING'}")
+          PY
+
+      - name: Load matches to Supabase
+        env:
+          INPUT_COUNTRIES: ${{ inputs.countries }}
+        run: |
+          ARGS=(--batch-size "${{ inputs.batch_size }}" --limit-per-country "${{ inputs.limit_per_country }}" --report-out reports/supabase-load.json)
+          if [ "${{ inputs.mode }}" = "write" ]; then ARGS+=(--write); fi
+          if [ "${{ inputs.include_duplicates }}" = "true" ]; then ARGS+=(--include-duplicates); fi
+          if [ -n "$INPUT_COUNTRIES" ]; then
+            IFS=',' read -ra COUNTRIES <<< "$INPUT_COUNTRIES"
+            for c in "${COUNTRIES[@]}"; do ARGS+=(--country "$c"); done
+          else
+            ARGS+=(--all-countries)
+          fi
+          python -m src.supabase_load "${ARGS[@]}" --no-dotenv
+
+      - name: Publish report to a reports branch
+        if: always()
+        run: |
+          if [ ! -s reports/supabase-load.json ]; then
+            echo "Brak pliku raportu — nic do publikacji."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "reports/supabase-${{ github.run_id }}"
+          git add reports/supabase-load.json
+          git commit -m "Raport ladowania Supabase (run ${{ github.run_id }})"
+          git push origin "HEAD:reports/supabase-${{ github.run_id }}"

@@ -86,7 +86,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V018</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V019</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -491,6 +491,28 @@ LIMIT 10;</textarea>
   <p class="muted" id="sqlInfo"></p>
 </div>
 
+
+<h3>Zapytania na żywo — Supabase (Postgres)</h3>
+<p class="muted">Prawdziwe zapytania do bazy Supabase (tabela <code>matches</code>, ładowana z Tigris
+workflowem <i>Supabase load</i>), a nie snapshot: strona pyta PostgREST o mecze wybranego kraju,
+od najnowszych. Warunek działania: dane wgrane loaderem oraz klucz <code>anon</code> wpisany w kodzie
+strony jako <code>SUPABASE_ANON_KEY</code> (Supabase → <i>Project Settings → API → anon public</i>).
+Klucz anon jest publiczny z założenia — chroni go polityka RLS tylko-odczyt
+ze schematu <code>sql/supabase_schema.sql</code>; klucz <code>service_role</code> zostaje wyłącznie
+w GitHub Secrets i na stronie nigdy się nie pojawia.</p>
+<div class="picker">
+  <label class="out-label" for="liveCountry">Kraj</label>
+  <select id="liveCountry"></select>
+  <label class="out-label" for="liveLimit">Liczba meczów (od najnowszych)</label>
+  <input id="liveLimit" type="number" min="1" max="1000" step="1" value="25">
+  <div class="preset-row">
+    <button type="button" id="liveRun">Pobierz z Supabase</button>
+    <span class="muted" id="liveStatus" role="status"></span>
+  </div>
+  <div class="tablewrap"><table><thead id="liveHead"></thead><tbody id="liveBody"></tbody></table></div>
+  <p class="muted" id="liveInfo"></p>
+</div>
+
 <h2>Przykładowy rekord (jeden mecz)</h2>
 <p class="muted">AEK Larnaca – Nea Salamis (Cypr, 2026-12-20) z pliku <code>mecze/cyprus.json</code> —
 pełny wpis źródłowy. W sondzie v2 dla pozostałych krajów sprawdzamy ten sam układ pól w pełnym skanie.</p>
@@ -641,6 +663,12 @@ w każdej; hipotetyczne ROI (flat 1u, edge ≥ 0,05; łącznie −1902,37u) ujem
   <tr><td><a href="https://github.com/adistgai/001/actions/workflows/model.yml">Model pilot Poisson/Dixon-Coles</a></td>
       <td>Pilot walk-forward lig wybranych z listy (preset/custom) z <code>normalized/v1/</code> (raport do brancha <code>reports/model-…</code>)</td>
       <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/matches.yml">Recent matches snapshot</a></td>
+      <td>Snapshot ostatnich meczów per kraj z <code>normalized/v1/</code> do brancha <code>reports/matches-…</code> (tabela + Mini SQL na tej stronie)</td>
+      <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
+  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/supabase.yml">Supabase load</a></td>
+      <td>Ładuje <code>normalized/v1/</code> → tabela <code>public.matches</code> w Supabase/Postgres pod zapytania na żywo na tej stronie</td>
+      <td>Domyślnie dry-run; klucz <code>service_role</code> tylko w CI/env; strona używa klucza <code>anon</code> + RLS select</td></tr>
 </table></div>
 <p class="muted">Docelowy łańcuch: sonda → loader dry-run → potwierdzony zapis → analizy → model/backtest → raporty na tej stronie.</p>
 
@@ -696,7 +724,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V018 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V019 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
   analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
@@ -1098,6 +1126,80 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
     });
   });
   document.getElementById("sqlRun").addEventListener("click", runQuery);
+})();
+(function () {
+  const SUPABASE_URL = "https://rrcyiegvacmmvzzkzeex.supabase.co";
+  const SUPABASE_ANON_KEY = ""; // klucz anon public (Settings -> API); bezpieczny dzieki RLS select-only
+  const countrySel = document.getElementById("liveCountry");
+  const limitInput = document.getElementById("liveLimit");
+  const statusEl = document.getElementById("liveStatus");
+  const headEl = document.getElementById("liveHead");
+  const bodyEl = document.getElementById("liveBody");
+  const infoEl = document.getElementById("liveInfo");
+  Object.keys(RECENT_MATCHES).sort().forEach(function (slug) {
+    const opt = document.createElement("option");
+    opt.value = slug;
+    opt.textContent = slug;
+    countrySel.appendChild(opt);
+  });
+  countrySel.value = "poland";
+  if (!SUPABASE_ANON_KEY) {
+    statusEl.textContent = "Aby działało: dane wgrane loaderem + klucz anon w kodzie strony (Settings → API).";
+  }
+  const COLUMNS = ["Data", "Liga", "Gospodarz", "Gość", "HT", "FT"];
+  function renderRows(rows) {
+    headEl.innerHTML = "";
+    bodyEl.innerHTML = "";
+    const trh = document.createElement("tr");
+    COLUMNS.forEach(function (label) {
+      const th = document.createElement("th");
+      th.textContent = label;
+      trh.appendChild(th);
+    });
+    headEl.appendChild(trh);
+    rows.forEach(function (r) {
+      const tr = document.createElement("tr");
+      const ht = (r.ht_home === null || r.ht_away === null) ? "—" : r.ht_home + "-" + r.ht_away;
+      const ft = r.ft_home + "-" + r.ft_away;
+      [r.date, r.league, r.home, r.away, ht, ft].forEach(function (v) {
+        const td = document.createElement("td");
+        td.textContent = (v === null || v === undefined) ? "" : String(v);
+        tr.appendChild(td);
+      });
+      bodyEl.appendChild(tr);
+    });
+    infoEl.textContent = rows.length
+      ? "od najnowszych: " + rows[0].date + " … " + rows[rows.length - 1].date + " (z bazy Supabase, nie ze snapshotu)"
+      : "Brak meczów dla tego kraju w bazie — wgraj dane workflowem Supabase load.";
+  }
+  async function runLive() {
+    if (!SUPABASE_ANON_KEY) {
+      statusEl.textContent = "Brak klucza anon: wklej SUPABASE_ANON_KEY w kodzie strony (Supabase → Settings → API → anon public).";
+      return;
+    }
+    const slug = countrySel.value;
+    let limit = parseInt(limitInput.value, 10);
+    if (!Number.isFinite(limit) || limit < 1) { limit = 25; }
+    limit = Math.min(limit, 1000);
+    statusEl.textContent = "Pobieram z Supabase…";
+    const url = SUPABASE_URL + "/rest/v1/matches?select=date,league,home,away,ht_home,ht_away,ft_home,ft_away"
+      + "&country=eq." + encodeURIComponent(slug) + "&order=date.desc&limit=" + limit;
+    try {
+      const res = await fetch(url, {
+        headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + SUPABASE_ANON_KEY }
+      });
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      const rows = await res.json();
+      renderRows(rows);
+      statusEl.textContent = "Supabase (na żywo): " + rows.length + " meczów, kraj " + slug + ".";
+    } catch (err) {
+      headEl.innerHTML = "";
+      bodyEl.innerHTML = "";
+      infoEl.textContent = "";
+      statusEl.textContent = "Błąd pobierania: " + err.message + " (sprawdź klucz anon i czy dane są wgrane loaderem).";
+    }
+  }
+  document.getElementById("liveRun").addEventListener("click", runLive);
 })();
 </script>
 </body>
