@@ -9,6 +9,7 @@ import pytest
 from src.supabase_load import (
     SupabaseConfigError,
     SupabaseRestClient,
+    duplicates_from_payload,
     format_text,
     get_supabase_settings,
     main,
@@ -47,6 +48,9 @@ class FakeS3Client:
 
     def get_object(self, *, Bucket, Key):
         return {"Body": io.BytesIO(self.objects[Key])}
+
+    def put_object(self, *, Bucket, Key, Body, ContentType=None):
+        self.objects[Key] = Body if isinstance(Body, bytes) else Body.encode("utf-8")
 
     def list_objects_v2(self, *, Bucket, Prefix):
         return {
@@ -184,7 +188,12 @@ def test_run_dry_run_never_calls_supabase():
     assert opener.calls == 0
     assert report["ok"] is True
     assert report["dry_run"] is True
-    assert report["totals"] == {"countries": 1, "rows": 2, "upserted": 0}
+    assert report["totals"] == {
+        "countries": 1,
+        "rows": 2,
+        "upserted": 0,
+        "duplicates_extracted": 0,
+    }
 
 
 def test_run_write_batches_headers_and_url():
@@ -351,3 +360,72 @@ def test_run_write_bisects_bad_row_instead_of_losing_country():
     detail = report["details"][0]
     assert detail["upserted"] == 3
     assert detail["skipped_bad_rows"] == 1
+
+
+def test_duplicates_from_payload_only_marked():
+    payload = {
+        "matches": [
+            rec("2026-01-01"),
+            rec("2026-01-02", duplicate=True),
+            rec("2026-01-03", duplicate=True),
+        ]
+    }
+    dupes = duplicates_from_payload(payload)
+    assert [d["match_id"] for d in dupes] == [
+        "src:2026-01-02:Alpha:Beta",
+        "src:2026-01-03:Alpha:Beta",
+    ]
+
+
+def test_run_write_duplicates_writes_separate_file():
+    opener = FakeOpener()
+    client_s3 = FakeS3Client(
+        {
+            "normalized/v1/poland.json": envelope(
+                rec("2026-01-01"),
+                rec("2026-01-02", duplicate=True),
+                rec("2026-01-03", duplicate=True),
+            )
+        }
+    )
+    report = run_supabase_load(
+        client_s3,
+        "bucket",
+        ["poland"],
+        make_client(opener),
+        dry_run=False,
+        write_duplicates=True,
+    )
+    assert report["ok"] is True
+    assert report["totals"]["rows"] == 1
+    assert report["totals"]["duplicates_extracted"] == 2
+    saved = json.loads(client_s3.objects["duplicates/v1/poland.json"].decode("utf-8"))
+    assert saved["kind"] == "duplicate_records"
+    assert saved["count"] == 2
+    assert len(saved["matches"]) == 2
+    assert all(m["duplicate"] for m in saved["matches"])
+    assert report["details"][0]["duplicates_file"] == "duplicates/v1/poland.json"
+
+
+def test_run_write_duplicates_dry_run_writes_nothing():
+    opener = FakeOpener()
+    client_s3 = FakeS3Client(
+        {
+            "normalized/v1/poland.json": envelope(
+                rec("2026-01-01"),
+                rec("2026-01-02", duplicate=True),
+            )
+        }
+    )
+    report = run_supabase_load(
+        client_s3,
+        "bucket",
+        ["poland"],
+        make_client(opener),
+        dry_run=True,
+        write_duplicates=True,
+    )
+    assert "duplicates/v1/poland.json" not in client_s3.objects
+    assert report["totals"]["duplicates_extracted"] == 0
+    assert report["details"][0]["duplicates_in_file"] == 1
+    assert report["details"][0]["duplicates_file"] is None

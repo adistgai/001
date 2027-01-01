@@ -234,6 +234,18 @@ Loader upsertuje po `(country, match_id)`, więc ponowne uruchomienie jest
 bezpieczne (dogrywa zmiany, nie duplikuje). Domyślnie pomija
 `duplicate=true`; mecze bez wyniku FT nie trafiają do tabeli.
 
+Duplikaty (`duplicate=true`) są wycinane z głównej tabeli — współdzielą
+`match_id` z rekordem głównym, więc unikatowy indeks `(country, match_id)`
+sam broni przed kolizjami. Przy `mode=write` + `write_duplicates=true`
+loader zapisuje ich pełne rekordy do oddzielnych plików
+`duplicates/v1/<kraj>.json` w Tigris (oryginały w `normalized/v1/` zostają
+nietknięte). Weryfikacja w SQL Editorze (oczekiwane 0 wierszy):
+
+```sql
+select country, match_id, count(*) from public.matches
+group by 1, 2 having count(*) > 1 limit 5;
+```
+
 ## Dalej
 
 Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →

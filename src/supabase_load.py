@@ -48,6 +48,7 @@ from src.tigris_client import (
     format_config_report,
     get_json,
     load_dotenv,
+    put_json,
 )
 
 SUPABASE_URL_ENV = "SUPABASE_URL"
@@ -55,6 +56,7 @@ SUPABASE_KEY_ENV = "SUPABASE_SERVICE_KEY"
 SUPABASE_KEY_ALIASES = ("SUPABASE_SERVICE_KEY", "SUPABASE_SERVICE_ROLE_KEY")
 DEFAULT_BATCH_SIZE = 1000
 MAX_BATCH_SIZE = 5000
+DUPLICATES_PREFIX = "duplicates/v1/"
 _REQUEST_TIMEOUT = 120
 
 
@@ -208,6 +210,14 @@ def _body_excerpt(readable: Any) -> str:
         return ""
 
 
+def duplicates_from_payload(payload: Any) -> list[dict[str, Any]]:
+    """Pełne rekordy ``duplicate=true`` z envelope (do oddzielnych plików duplikatów)."""
+    records = payload.get("matches") if isinstance(payload, Mapping) else None
+    if not isinstance(records, list):
+        raise TypeError("matches_not_a_list")
+    return [dict(r) for r in records if isinstance(r, Mapping) and r.get("duplicate")]
+
+
 class SupabaseRestClient:
     """Minimalny klient PostgREST: upsert partii wierszy do ``matches``."""
 
@@ -305,6 +315,7 @@ def run_supabase_load(
     limit_per_country: int = 0,
     batch_size: int = DEFAULT_BATCH_SIZE,
     dry_run: bool = True,
+    write_duplicates: bool = False,
 ) -> dict[str, Any]:
     """Ładunek wybranych krajów; błąd kraju nie zatrzymuje pozostałych."""
     if not dry_run and supabase is None:
@@ -314,6 +325,7 @@ def run_supabase_load(
     failures: list[str] = []
     total_rows = 0
     total_upserted = 0
+    total_duplicates_extracted = 0
     for slug in slugs:
         try:
             payload = get_json(s3_client, bucket, f"{NORMALIZED_PREFIX}{slug}.json")
@@ -323,6 +335,25 @@ def run_supabase_load(
                 include_duplicates=include_duplicates,
                 limit=limit_per_country,
             )
+            dup_records = duplicates_from_payload(payload)
+            duplicates_file = None
+            duplicates_extracted = 0
+            if write_duplicates and not dry_run:
+                duplicates_file = f"{DUPLICATES_PREFIX}{slug}.json"
+                put_json(
+                    s3_client,
+                    bucket,
+                    duplicates_file,
+                    {
+                        "schema_version": 1,
+                        "kind": "duplicate_records",
+                        "country_slug": slug,
+                        "source_key": f"{NORMALIZED_PREFIX}{slug}.json",
+                        "count": len(dup_records),
+                        "matches": dup_records,
+                    },
+                )
+                duplicates_extracted = len(dup_records)
             upserted = 0
             batches = 0
             skipped_bad = 0
@@ -339,6 +370,7 @@ def run_supabase_load(
             continue
         total_rows += len(rows)
         total_upserted += upserted
+        total_duplicates_extracted += duplicates_extracted
         details.append(
             {
                 "country_slug": slug,
@@ -346,12 +378,16 @@ def run_supabase_load(
                 "rows": len(rows),
                 "upserted": upserted,
                 "skipped_bad_rows": skipped_bad,
+                "duplicates_in_file": len(dup_records),
+                "duplicates_extracted": duplicates_extracted,
+                "duplicates_file": duplicates_file,
                 "batches": batches,
             }
         )
     return {
         "ok": not failures,
         "dry_run": dry_run,
+        "write_duplicates": write_duplicates,
         "supabase_host": urlparse(supabase.base_url).hostname if supabase else None,
         "include_duplicates": include_duplicates,
         "limit_per_country": limit_per_country,
@@ -362,6 +398,7 @@ def run_supabase_load(
             "countries": len(details),
             "rows": total_rows,
             "upserted": total_upserted,
+            "duplicates_extracted": total_duplicates_extracted,
         },
     }
 
@@ -382,7 +419,8 @@ def format_text(report: Mapping[str, Any]) -> str:
             f"duplicates_skipped={entry['duplicates_skipped']} "
             f"skipped={entry['skipped_unplayed_or_invalid']} rows={entry['rows']} "
             f"upserted={entry['upserted']} skipped_bad={entry.get('skipped_bad_rows', 0)} "
-            f"batches={entry['batches']}"
+            f"batches={entry['batches']} duplicates={entry.get('duplicates_in_file', 0)} "
+            f"dup_extracted={entry.get('duplicates_extracted', 0)}"
         )
     for failure in report.get("failures", []):
         lines.append(f"[FAIL] {failure}")
@@ -454,6 +492,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="Wykonaj prawdziwy zapis (upsert). Bez tej flagi: dry-run (tylko podliczenie).",
     )
+    parser.add_argument(
+        "--write-duplicates",
+        action="store_true",
+        help="Zapisz rekordy duplicate=true do oddzielnych plików duplicates/v1/<kraj>.json "
+        "w Tigris (tylko z --write; do głównej tabeli nigdy nie trafiają).",
+    )
     parser.add_argument("--no-dotenv", action="store_true", help="Nie wczytuj pliku .env.")
     parser.add_argument("--json", action="store_true", dest="json_output", help="Wypisz raport jako JSON.")
     parser.add_argument("--report-out", metavar="FILE", help="Zapisz raport JSON dodatkowo do pliku.")
@@ -503,6 +547,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             limit_per_country=args.limit_per_country,
             batch_size=args.batch_size,
             dry_run=not args.write,
+            write_duplicates=args.write_duplicates,
         )
     except Exception as exc:  # noqa: BLE001 — czysta diagnostyka CLI, bez sekretów
         print(f"FAIL — {_redact(f'{type(exc).__name__}: {exc}', settings, supabase_key)}", file=sys.stderr)
