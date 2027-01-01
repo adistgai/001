@@ -293,6 +293,73 @@ def write_manifest(out_root: Path, entries: Iterable[dict]) -> Path:
     return path
 
 
+# ---------------------------------------------------------------- .env
+
+ENV_TEMPLATE = """# Plik konfiguracyjny — NIE commituj go do Gita (jest w .gitignore).
+# Uzupelnij wartosci ponizej i zapisz. Sekrety nigdy nie trafiaja do czatu.
+
+S3_ENDPOINT={endpoint}
+S3_KEY_ID=
+S3_APP_KEY=
+S3_BUCKET=mecze-archiwum
+S3_REGION={region}
+"""
+
+
+def env_open_hint(env_path: Path) -> str:
+    """Zwraca komende otwarcia pliku dopasowana do systemu."""
+    import platform
+    system = platform.system()
+    if system == "Windows":
+        return f'notepad "{env_path}"'
+    if system == "Darwin":
+        return f'open -e "{env_path}"'
+    return f'nano "{env_path}"'
+
+
+def project_root() -> Path:
+    """Katalog glowny repo = katalog nadrzędny wobec scripts/."""
+    return Path(__file__).resolve().parent.parent
+
+
+def init_env(provider: str | None) -> int:
+    """Tworzy plik .env w katalogu glownym projektu i podaje pelna sciezke."""
+    preset = PROVIDERS.get(provider or "", {})
+    root = project_root()
+    env_path = root / ".env"
+
+    print(f"Katalog projektu: {root}")
+    print(f"Plik .env:        {env_path}")
+    print()
+
+    if env_path.exists():
+        print("ℹ️  Plik .env JUZ ISTNIEJE — nie nadpisuje go (zeby nie skasowac Twoich kluczy).")
+        print("    Otworz go i uzupelnij brakujace wartosci:")
+        print(f"    {env_open_hint(env_path)}")
+        return 0
+
+    env_path.write_text(
+        ENV_TEMPLATE.format(
+            endpoint=preset.get("endpoint") or "",
+            region=preset.get("region") or "auto",
+        ),
+        encoding="utf-8",
+    )
+    print("✅ Utworzylem plik .env w tym miejscu:")
+    print(f"   {env_path}")
+    print()
+    print("Teraz otworz go i wpisz dwie wartosci z konsoli Tigris")
+    print("(console.storage.dev -> Access Keys):")
+    print("   S3_KEY_ID=tid_...")
+    print("   S3_APP_KEY=tsec_...")
+    print()
+    print("Jak otworzyc:")
+    print(f"   {env_open_hint(env_path)}")
+    print()
+    print("Potem sprawdz:  python scripts/pack-and-upload.py --check --provider tigris")
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 def main() -> int:
@@ -310,7 +377,12 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="tylko pokaz plan")
     ap.add_argument("--check", action="store_true",
                     help="tylko sprawdz polaczenie i uprawnienia (nic nie wysyla)")
+    ap.add_argument("--init-env", action="store_true",
+                    help="utworz plik .env w katalogu glownym projektu")
     args = ap.parse_args()
+
+    if args.init_env:
+        return init_env(args.provider)
 
     # --- tryb --check: diagnoza konfiguracji ---
     if args.check:

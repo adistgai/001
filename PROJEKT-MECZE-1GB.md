@@ -97,12 +97,37 @@ S3_BUCKET=mecze-archiwum
 S3_REGION=auto
 ```
 
-**Jak utworzyć plik:**
+**Najprościej: niech skrypt utworzy plik za Ciebie** (i pokaże pełną ścieżkę):
+
+```bash
+python scripts/pack-and-upload.py --init-env --provider tigris
+```
+
+Wyjście:
+```
+Katalog projektu: /home/ty/twoj-projekt
+Plik .env:        /home/ty/twoj-projekt/.env
+
+✅ Utworzylem plik .env w tym miejscu:
+   /home/ty/twoj-projekt/.env
+
+Teraz otworz go i wpisz dwie wartosci z konsoli Tigris
+(console.storage.dev -> Access Keys):
+   S3_KEY_ID=tid_...
+   S3_APP_KEY=tsec_...
+
+Jak otworzyc:
+   nano "/home/ty/twoj-projekt/.env"
+```
+
+Skrypt **nie nadpisze** istniejącego `.env` — jeśli plik już jest, tylko poda jego ścieżkę.
+
+**Ręcznie:**
 
 | System | Komenda |
 |---|---|
 | **Windows (PowerShell)** | `Copy-Item .env.example .env` — potem edytuj w Notatniku |
-| **macOS / Linux** | `cp .env.example .env` — potem edytuj (`nano .env`, `code .env`) |
+| **macOS / Linux** | `cp .env.example .env` — potem `nano .env` |
 | **Bez terminala** | W edytorze: nowy plik → zapisz jako `.env` → wklej treść |
 
 > ⚠️ Notatnik w Windows lubi dopisać `.txt` → wyjdzie `.env.txt` i skrypt go **nie znajdzie**. Sprawdź nazwę.
