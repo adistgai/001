@@ -51,6 +51,10 @@ create policy "public read matches"
   to anon, authenticated
   using (true);
 
+-- Uprawnienia tabelowe dla roli anon (klucz publishable): Postgres sprawdza
+-- GRANT-y przed RLS, bez tego odczyt zwraca permission denied.
+grant select on public.matches to anon;
+
 -- Migracja istniejącej tabeli (ta sama sekcja na dole pliku działa też przy
 -- ponownym uruchomieniu całego pliku na już istniejącej bazie):
 alter table public.matches alter column ft_home drop not null;
