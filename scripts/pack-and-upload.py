@@ -28,6 +28,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -142,15 +143,37 @@ def group_key(dt: datetime, group: str, source: Path | None = None) -> str:
 
 # Pliki, ktorych nigdy nie wolno wyslac do chmury
 BLOCKED_NAMES = {".env", ".env.local", ".env.production", ".env.development"}
-SECRET_MARKERS = ("tsec_", "tid_", "PRIVATE KEY", "AKIA")
+
+# Wzorce WYMAGAJACE dlugiego tokenu — zeby nie lapac zwyklych danych
+SECRET_PATTERNS = [
+    (re.compile(r"tsec_[A-Za-z0-9_\-]{16,}"), "klucz Tigris (tsec_)"),
+    (re.compile(r"tid_[A-Za-z0-9_\-]{16,}"), "klucz Tigris (tid_)"),
+    (re.compile(r"AKIA[0-9A-Z]{16}"), "klucz AWS (AKIA)"),
+    (re.compile(r"ghp_[A-Za-z0-9]{30,}"), "token GitHub"),
+    (re.compile(r"-----BEGIN [A-Z ]{0,20}PRIVATE KEY-----"), "klucz prywatny"),
+]
+
+
+def secret_reason(path: Path, text: str) -> str | None:
+    """
+    Zwraca powod, dla ktorego plik wyglada na zawierajacy sekret.
+    None = plik jest czysty. Wymaga dlugiego tokenu, wiec zwykle dane
+    (nazwy rynkow, druzyn, id) nie daja falszywych alarmow.
+    """
+    if path.name in BLOCKED_NAMES or path.name.startswith(".env"):
+        return "nazwa pliku wskazuje na konfiguracje (.env)"
+
+    head = text[:131072]  # pierwsze 128 KB wystarczy
+    for rx, label in SECRET_PATTERNS:
+        match = rx.search(head)
+        if match:
+            frag = match.group(0)
+            return f"{label}: {frag[:10]}..."
+    return None
 
 
 def looks_like_secret(path: Path, text: str) -> bool:
-    """Wykrywa pliki z sekretami (klucze API, klucze prywatne)."""
-    if path.name in BLOCKED_NAMES or path.name.startswith(".env"):
-        return True
-    head = text[:65536]  # wystarczy poczatek
-    return any(marker in head for marker in SECRET_MARKERS)
+    return secret_reason(path, text) is not None
 
 
 def parse_json_file(path: Path) -> list[dict]:
@@ -208,8 +231,9 @@ def run_raw(args) -> int:
 
     for path in files:
         raw = path.read_text(encoding="utf-8", errors="ignore")
-        if looks_like_secret(path, raw):
-            skipped.append(str(path.relative_to(src)))
+        reason = None if args.force else secret_reason(path, raw)
+        if reason:
+            skipped.append(f"{path.relative_to(src)} — {reason}")
             continue
         rel = path.relative_to(src).as_posix()
         key = prefix + rel
@@ -342,7 +366,8 @@ def inspect_source(src: Path, limit: int = 5) -> int:
 
 
 def build_bundles(src: Path, group: str,
-                  add_source: str | None = None) -> dict[str, list[dict]]:
+                  add_source: str | None = None,
+                  force: bool = False) -> dict[str, list[dict]]:
     """Grupuje rekordy w paczki wedlug prefiksu daty."""
     bundles: dict[str, list[dict]] = {}
     skipped: list[str] = []
@@ -352,8 +377,9 @@ def build_bundles(src: Path, group: str,
         except OSError:
             skipped.append(f"{path} (nie da sie odczytac)")
             continue
-        if looks_like_secret(path, raw):
-            skipped.append(f"{path} (wyglada na plik z sekretami — POMINIETY)")
+        reason = None if force else secret_reason(path, raw)
+        if reason:
+            skipped.append(f"{path} — {reason}")
             continue
         records = parse_json_file(path)
         for rec in records:
@@ -691,6 +717,8 @@ def main() -> int:
                     help="wpisz klucze do .env interaktywnie (bez Notatnika)")
     ap.add_argument("--raw", action="store_true",
                     help="wyslij pliki 1:1, bez pakowania i bez zmiany nazw")
+    ap.add_argument("--force", action="store_true",
+                    help="wyslij wszystko, nawet pliki wygladajace na sekrety")
     ap.add_argument("--prefix", default="mecze",
                     help="folder w bucketcie dla --raw (domyslnie: mecze)")
     ap.add_argument("--inspect", action="store_true",
@@ -764,7 +792,7 @@ def main() -> int:
         sys.exit(f"BLAD: katalog '{src}' nie istnieje")
 
     out_root = Path(args.out)
-    bundles = build_bundles(src, args.group, args.add_source)
+    bundles = build_bundles(src, args.group, args.add_source, args.force)
 
     if not bundles:
         sys.exit("BLAD: nie znalazlem zadnych rekordow JSON w katalogu")
