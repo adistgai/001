@@ -169,8 +169,237 @@ def format_inventory_text(report: Mapping[str, Any]) -> str:
 # ---------------------------------------------------------------------------
 
 
-def _probe_records(records: Sequence[Any]) -> dict[str, Any]:
-    scanned = list(records[:MAX_PROBE_RECORDS])
+CATEGORICAL_CANDIDATES = {"country", "league", "stage", "source", "season", "competition", "status"}
+MINUTE_RE = re.compile(r"^(\d+)(?:\+(\d+))?$")
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _goals_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
+    """Statystyka listy strzelców `goals` ze zeskanowanych rekordów."""
+    if not any(isinstance(r, Mapping) and "goals" in r for r in scanned):
+        return None
+    completeness: Counter[str] = Counter()
+    deficit: Counter[int] = Counter()
+    entries_total = 0
+    element_key_sets: Counter[tuple[str, ...]] = Counter()
+    element_field_types: dict[str, set[str]] = defaultdict(set)
+    minute_formats: Counter[str] = Counter()
+    minute_bases: list[int] = []
+    stoppages: list[int] = []
+    penalty_true = own_goal_true = 0
+    sides: Counter[str] = Counter()
+    players: Counter[str] = Counter()
+    for record in scanned:
+        if not isinstance(record, Mapping):
+            continue
+        goals = record.get("goals")
+        ft_home, ft_away = record.get("ft_home"), record.get("ft_away")
+        played = _is_int(ft_home) and _is_int(ft_away)
+        goal_list = goals if isinstance(goals, list) else []
+        if not played:
+            completeness["unplayed_with_goals" if goal_list else "unplayed_empty"] += 1
+        elif not goal_list:
+            completeness["missing"] += 1
+        elif len(goal_list) == ft_home + ft_away:
+            completeness["exact"] += 1
+        elif len(goal_list) < ft_home + ft_away:
+            completeness["partial"] += 1
+        else:
+            completeness["overfull"] += 1
+        if played and goal_list:
+            deficit[len(goal_list) - (ft_home + ft_away)] += 1
+        entries_total += len(goal_list)
+        for goal in goal_list:
+            if not isinstance(goal, Mapping):
+                element_key_sets[(f"<{json_type(goal)}>",)] += 1
+                continue
+            element_key_sets[tuple(sorted(str(k) for k in goal))] += 1
+            for sub_key, sub_value in goal.items():
+                element_field_types[str(sub_key)].add(json_type(sub_value))
+            minute_raw = str(goal.get("minute", ""))
+            minute_match = MINUTE_RE.match(minute_raw)
+            if minute_match:
+                minute_formats["stoppage" if minute_match.group(2) else "digits"] += 1
+                minute_bases.append(int(minute_match.group(1)))
+                if minute_match.group(2):
+                    stoppages.append(int(minute_match.group(2)))
+            else:
+                minute_formats["other"] += 1
+            if goal.get("penalty") is True:
+                penalty_true += 1
+            if goal.get("own_goal") is True:
+                own_goal_true += 1
+            sides[str(goal.get("team"))] += 1
+            player = goal.get("player")
+            if isinstance(player, str) and player.strip():
+                players[player.strip()] += 1
+    return {
+        "entries_total": entries_total,
+        "completeness": dict(sorted(completeness.items())),
+        "deficit_len_minus_ft": {str(k): deficit[k] for k in sorted(deficit)},
+        "element_key_sets": [
+            {"keys": list(keys), "count": count} for keys, count in element_key_sets.most_common(10)
+        ],
+        "element_field_types": {k: sorted(v) for k, v in sorted(element_field_types.items())},
+        "minute_formats": dict(sorted(minute_formats.items())),
+        "minute_base_min": min(minute_bases) if minute_bases else None,
+        "minute_base_max": max(minute_bases) if minute_bases else None,
+        "stoppage_max": max(stoppages) if stoppages else None,
+        "penalty_true": penalty_true,
+        "own_goal_true": own_goal_true,
+        "sides": dict(sorted(sides.items())),
+        "distinct_players": len(players),
+        "top_players": [{"player": name, "goals": count} for name, count in players.most_common(15)],
+    }
+
+
+def _odds_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
+    """Statystyka kursów odds_/be_/op_ i be_odds_by_book ze zeskanowanych rekordów."""
+    groups = {
+        "odds": ("odds_home", "odds_draw", "odds_away", "odds_books"),
+        "be_odds": ("be_odds_home", "be_odds_draw", "be_odds_away", "be_odds_books"),
+        "op_odds": ("op_odds_home", "op_odds_draw", "op_odds_away", "op_odds_books"),
+    }
+    if not any(
+        isinstance(r, Mapping) and any(field in r for fields in groups.values() for field in fields)
+        for r in scanned
+    ):
+        return None
+
+    group_stats: dict[str, Any] = {}
+    for name, (f_home, f_draw, f_away, f_books) in groups.items():
+        nonnull = Counter()
+        complete = 0
+        books_values: Counter[str] = Counter()
+        for record in scanned:
+            if not isinstance(record, Mapping):
+                continue
+            values = [record.get(f_home), record.get(f_draw), record.get(f_away)]
+            for outcome, value in zip(("home", "draw", "away"), values, strict=True):
+                if _is_number(value):
+                    nonnull[outcome] += 1
+            if all(_is_number(v) for v in values):
+                complete += 1
+            books = record.get(f_books)
+            if _is_int(books):
+                books_values[str(books)] += 1
+        group_stats[name] = {
+            "nonnull": dict(nonnull),
+            "complete_triples": complete,
+            "books_distribution": dict(sorted(books_values.items(), key=lambda kv: int(kv[0]))),
+        }
+
+    def triple(record: Mapping, fields: tuple[str, str, str]) -> tuple[Any, Any, Any] | None:
+        values = [record.get(f) for f in fields]
+        return tuple(values) if all(_is_number(v) for v in values) else None  # type: ignore[return-value]
+
+    def by_book_max(record: Mapping) -> tuple[Any, Any, Any] | None:
+        entries = record.get("be_odds_by_book")
+        if not isinstance(entries, list) or not entries:
+            return None
+        maxima = []
+        for outcome in ("home", "draw", "away"):
+            values = [e[outcome] for e in entries if isinstance(e, Mapping) and _is_number(e.get(outcome))]
+            if not values:
+                return None
+            maxima.append(max(values))
+        return tuple(maxima)
+
+    comparisons = {
+        "odds_vs_be": {"comparable": 0, "equal": 0},
+        "odds_vs_by_book_max": {"comparable": 0, "equal": 0},
+        "be_vs_by_book_max": {"comparable": 0, "equal": 0},
+    }
+    by_book_books: Counter[str] = Counter()
+    by_book_entries = 0
+    by_book_matches = 0
+    by_book_key_sets: Counter[tuple[str, ...]] = Counter()
+    books_per_match: Counter[str] = Counter()
+    books_consistent = books_mismatch = 0
+    for record in scanned:
+        if not isinstance(record, Mapping):
+            continue
+        odds_t = triple(record, groups["odds"][:3])
+        be_t = triple(record, groups["be_odds"][:3])
+        max_t = by_book_max(record)
+        for key, left, right in (
+            ("odds_vs_be", odds_t, be_t),
+            ("odds_vs_by_book_max", odds_t, max_t),
+            ("be_vs_by_book_max", be_t, max_t),
+        ):
+            if left is not None and right is not None:
+                comparisons[key]["comparable"] += 1
+                if left == right:
+                    comparisons[key]["equal"] += 1
+        entries = record.get("be_odds_by_book")
+        if isinstance(entries, list):
+            books_per_match[str(len(entries))] += 1
+            if entries:
+                by_book_matches += 1
+            be_books = record.get("be_odds_books")
+            if _is_int(be_books):
+                if len(entries) == be_books:
+                    books_consistent += 1
+                else:
+                    books_mismatch += 1
+            for entry in entries:
+                if isinstance(entry, Mapping):
+                    by_book_entries += 1
+                    by_book_key_sets[tuple(sorted(str(k) for k in entry))] += 1
+                    if isinstance(entry.get("book"), str):
+                        by_book_books[entry["book"]] += 1
+
+    return {
+        "groups": group_stats,
+        "comparisons": comparisons,
+        "by_book": {
+            "matches_with_entries": by_book_matches,
+            "entries_total": by_book_entries,
+            "distinct_books": len(by_book_books),
+            "books": [{"book": name, "entries": count} for name, count in by_book_books.most_common(30)],
+            "entry_key_sets": [
+                {"keys": list(keys), "count": count} for keys, count in by_book_key_sets.most_common(5)
+            ],
+            "books_per_match_distribution": dict(sorted(books_per_match.items(), key=lambda kv: int(kv[0]))),
+            "be_odds_books_consistent": books_consistent,
+            "be_odds_books_mismatch": books_mismatch,
+        },
+    }
+
+
+def _duplicate_stats(scanned: Sequence[Any]) -> dict[str, Any] | None:
+    if not any(isinstance(r, Mapping) and "source_match_id" in r for r in scanned):
+        return None
+    ids: Counter[str] = Counter()
+    missing = 0
+    for record in scanned:
+        if not isinstance(record, Mapping):
+            continue
+        value = record.get("source_match_id")
+        if isinstance(value, str) and value.strip():
+            ids[value.strip()] += 1
+        else:
+            missing += 1
+    duplicate_ids = {name: count for name, count in ids.most_common() if count > 1}
+    return {
+        "nonnull": sum(ids.values()),
+        "missing_or_empty": missing,
+        "distinct": len(ids),
+        "duplicate_ids_count": len(duplicate_ids),
+        "duplicate_extra_records": sum(count - 1 for count in duplicate_ids.values()),
+        "duplicate_ids_sample": dict(list(duplicate_ids.items())[:20]),
+    }
+
+
+def _probe_records(records: Sequence[Any], *, max_scan: int | None = MAX_PROBE_RECORDS) -> dict[str, Any]:
+    scanned = list(records if max_scan is None else records[:max_scan])
     field_types: dict[str, set[str]] = defaultdict(set)
     field_presence: Counter[str] = Counter()
     field_nulls: Counter[str] = Counter()
@@ -181,6 +410,7 @@ def _probe_records(records: Sequence[Any]) -> dict[str, Any]:
     string_seen: dict[str, int] = defaultdict(int)
     distinct: dict[str, set[Any]] = defaultdict(set)
     distinct_overflow: set[str] = set()
+    candidate_distinct: dict[str, set[Any]] = defaultdict(set)
     dict_count = 0
 
     for record in scanned:
@@ -210,6 +440,8 @@ def _probe_records(records: Sequence[Any]) -> dict[str, Any]:
                     bucket.add(value)
                 elif len(bucket) >= MAX_DISTINCT:
                     distinct_overflow.add(field)
+            if field in CATEGORICAL_CANDIDATES and isinstance(value, (str, int, float, bool)):
+                candidate_distinct[field].add(value)
 
     date_ranges: dict[str, Any] = {}
     for field, values in date_values.items():
@@ -241,10 +473,20 @@ def _probe_records(records: Sequence[Any]) -> dict[str, Any]:
         "array_fields": {field: sorted(types) for field, types in sorted(array_items.items())},
         "date_ranges": date_ranges,
         "categorical_fields": categorical,
+        "candidate_distinct_counts": {f: len(v) for f, v in sorted(candidate_distinct.items())},
+        "candidate_distinct_values": {
+            f: sorted(v, key=lambda x: str(x))
+            for f, v in sorted(candidate_distinct.items())
+            if len(v) <= 50
+        },
+        "goals": _goals_stats(scanned),
+        "odds": _odds_stats(scanned),
+        "duplicates": _duplicate_stats(scanned),
     }
 
 
-def probe_payload(payload: Any) -> dict[str, Any]:
+def probe_payload(payload: Any, *, full_scan: bool = False) -> dict[str, Any]:
+    max_scan = None if full_scan else MAX_PROBE_RECORDS
     result: dict[str, Any] = {"top_level_type": json_type(payload)}
     if isinstance(payload, Mapping):
         result["top_level_keys"] = [str(k) for k in payload]
@@ -253,7 +495,7 @@ def probe_payload(payload: Any) -> dict[str, Any]:
         }
         matches = payload.get("matches")
         if isinstance(matches, list):
-            result["matches"] = _probe_records(matches)
+            result["matches"] = _probe_records(matches, max_scan=max_scan)
             count_field = payload.get("count")
             result["count_field_matches"] = (count_field == len(matches)) if isinstance(count_field, int) else None
         result["other_list_fields"] = {
@@ -265,11 +507,11 @@ def probe_payload(payload: Any) -> dict[str, Any]:
             if key != "matches" and isinstance(value, list)
         }
     elif isinstance(payload, list):
-        result["records"] = _probe_records(payload)
+        result["records"] = _probe_records(payload, max_scan=max_scan)
     return result
 
 
-def probe_key(client: Any, bucket: str, key: str) -> dict[str, Any]:
+def probe_key(client: Any, bucket: str, key: str, *, full_scan: bool = False) -> dict[str, Any]:
     started = time.monotonic()
     head: dict[str, Any] | None = None
     if hasattr(client, "head_object"):
@@ -283,7 +525,8 @@ def probe_key(client: Any, bucket: str, key: str) -> dict[str, Any]:
         "key": key,
         "head": head,
         "duration_ms": duration_ms,
-        "schema": probe_payload(payload),
+        "schema": probe_payload(payload, full_scan=full_scan),
+        "full_scan": full_scan,
     }
 
 
@@ -328,10 +571,60 @@ def format_probe_text(report: Mapping[str, Any]) -> str:
             lines.append("  zakresy dat:")
             for field, rng in records_info["date_ranges"].items():
                 lines.append(f"    {field}: {rng['min']} .. {rng['max']} (n={rng['count']})")
+        if records_info.get("candidate_distinct_counts"):
+            lines.append("  liczności wartości (distinct):")
+            for field, count in records_info["candidate_distinct_counts"].items():
+                lines.append(f"    {field}: distinct={count}")
         if records_info["categorical_fields"]:
             lines.append("  wartości kategoryczne:")
             for field, values in records_info["categorical_fields"].items():
                 lines.append(f"    {field}: {values}")
+        if records_info.get("candidate_distinct_values"):
+            lines.append("  wartości pól kandydackich (<=50 distinct):")
+            for field, values in records_info["candidate_distinct_values"].items():
+                lines.append(f"    {field}: {values}")
+        goals = records_info.get("goals")
+        if goals:
+            lines.append("  strzelcy (goals):")
+            lines.append(f"    entries_total: {goals['entries_total']}")
+            lines.append(f"    completeness: {goals['completeness']}")
+            lines.append(f"    deficit_len_minus_ft: {goals['deficit_len_minus_ft']}")
+            lines.append(f"    element_key_sets: {goals['element_key_sets']}")
+            lines.append(f"    minute_formats: {goals['minute_formats']}")
+            lines.append(
+                f"    minute_base: {goals['minute_base_min']}..{goals['minute_base_max']}, "
+                f"stoppage_max: {goals['stoppage_max']}"
+            )
+            lines.append(f"    penalty_true: {goals['penalty_true']}, own_goal_true: {goals['own_goal_true']}")
+            lines.append(f"    sides: {goals['sides']}, distinct_players: {goals['distinct_players']}")
+            lines.append(f"    top_players: {[(p['player'], p['goals']) for p in goals['top_players']]}")
+        odds = records_info.get("odds")
+        if odds:
+            lines.append("  kursy:")
+            for group, data in odds["groups"].items():
+                lines.append(
+                    f"    {group}: nonnull={data['nonnull']}, complete_triples={data['complete_triples']}, "
+                    f"books_distribution={data['books_distribution']}"
+                )
+            lines.append(f"    comparisons: {odds['comparisons']}")
+            by_book = odds["by_book"]
+            lines.append(
+                f"    be_odds_by_book: matches={by_book['matches_with_entries']}, entries={by_book['entries_total']}, "
+                f"distinct_books={by_book['distinct_books']}, books_per_match={by_book['books_per_match_distribution']}"
+            )
+            lines.append(f"    books: {[(b['book'], b['entries']) for b in by_book['books']]}")
+            lines.append(f"    entry_key_sets: {by_book['entry_key_sets']}")
+            lines.append(
+                f"    be_odds_books_consistent: {by_book['be_odds_books_consistent']}, "
+                f"be_odds_books_mismatch: {by_book['be_odds_books_mismatch']}"
+            )
+        duplicates = records_info.get("duplicates")
+        if duplicates:
+            lines.append(
+                f"  duplikaty source_match_id: distinct={duplicates['distinct']}, "
+                f"duplicate_ids={duplicates['duplicate_ids_count']}, extra={duplicates['duplicate_extra_records']}, "
+                f"missing={duplicates['missing_or_empty']}"
+            )
     if schema.get("other_list_fields"):
         lines.append("  inne pola-listy:")
         for field, info in schema["other_list_fields"].items():
@@ -383,6 +676,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=None,
         help="Prefiks do listowania (domyślnie: TIGRIS_PREFIX albo mecze/). Puste \"\" = cały bucket.",
     )
+    parser.add_argument(
+        "--full-scan",
+        action="store_true",
+        help="Sonda v2: skanuj WSZYSTKIE rekordy pliku (domyślnie pierwsze 10000).",
+    )
     parser.add_argument("--no-dotenv", action="store_true", help="Nie wczytuj pliku .env.")
     parser.add_argument("--json", action="store_true", dest="json_output", help="Wypisz raport jako JSON.")
     args = parser.parse_args(argv)
@@ -422,7 +720,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if not clean_key:
             continue
         try:
-            reports.append(probe_key(client, settings.bucket, clean_key))
+            reports.append(probe_key(client, settings.bucket, clean_key, full_scan=args.full_scan))
         except Exception as exc:  # noqa: BLE001 — raportujemy per klucz
             failures.append(f"{clean_key}: {_redact(f'{type(exc).__name__}: {exc}', settings)}")
 

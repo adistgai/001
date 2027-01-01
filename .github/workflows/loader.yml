@@ -1,0 +1,79 @@
+name: Loader normalization (dry-run default)
+
+# Ręczny loader: mecze/<kraj>.json -> normalized/v1/<kraj>.json (tylko odczyt źródła).
+# Domyślnie DRY-RUN (nic nie zapisuje). Zapis wymaga jawnego write=true.
+# Sekrety jak w test-tigris.yml: Settings -> Secrets and variables -> Actions.
+
+on:
+  workflow_dispatch:
+    inputs:
+      countries:
+        description: "Slug-i krajów oddzielone przecinkami (ignorowane przy all_countries=true)"
+        required: false
+        type: string
+        default: "poland,england,usa,cyprus"
+      all_countries:
+        description: "Ładuj wszystkie kraje z mecze/ (122 pliki; wolniejsze)"
+        required: false
+        type: boolean
+        default: false
+      write:
+        description: "Zapisz normalized/v1/<kraj>.json (tylko kraje bez odrzuceń QC)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  TIGRIS_ENDPOINT: ${{ secrets.TIGRIS_ENDPOINT || vars.TIGRIS_ENDPOINT }}
+  TIGRIS_REGION: ${{ secrets.TIGRIS_REGION || vars.TIGRIS_REGION }}
+  TIGRIS_ACCESS_KEY_ID: ${{ secrets.TIGRIS_ACCESS_KEY_ID }}
+  TIGRIS_SECRET_ACCESS_KEY: ${{ secrets.TIGRIS_SECRET_ACCESS_KEY }}
+  TIGRIS_BUCKET: ${{ secrets.TIGRIS_BUCKET || vars.TIGRIS_BUCKET }}
+  TIGRIS_PREFIX: ${{ secrets.TIGRIS_PREFIX || vars.TIGRIS_PREFIX }}
+
+jobs:
+  loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run unit tests (no network)
+        run: pytest -q
+
+      - name: Config check (no secrets printed)
+        run: python -m src.tigris_client --config-check --no-dotenv
+
+      - name: Loader (dry-run unless write=true)
+        run: |
+          ARGS=()
+          if [ "${{ inputs.all_countries }}" = "true" ]; then
+            ARGS+=(--all-countries)
+          else
+            IFS=',' read -ra COUNTRIES <<< "${{ inputs.countries }}"
+            for country in "${COUNTRIES[@]}"; do
+              country="$(echo "$country" | xargs)"
+              if [ -n "$country" ]; then ARGS+=(--country "$country"); fi
+            done
+          fi
+          if [ "${{ inputs.write }}" = "true" ]; then
+            ARGS+=(--write)
+          else
+            ARGS+=(--dry-run)
+          fi
+          python -m src.loader "${ARGS[@]}" --no-dotenv
