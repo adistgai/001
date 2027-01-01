@@ -14,6 +14,12 @@ Czyste repozytorium startowe: **kod w gitcie, dane JSON wyłącznie w Tigris Sto
   loader.yml                   # ręczny loader/normalizacja (domyślnie dry-run)
 skills/README.md               # lista zewnętrznych skilli do doinstalowania
 src/tigris_client.py           # klient S3 + diagnostyka połączenia
+src/supabase_load.py           # load normalized/v1 -> public.matches (+ migawki kursów)
+src/odds_engine.py             # devig (proportional/additive/Shin), EV, CLV, konsensus
+src/backtest_engine.py         # rejestr zakładów, flat 1u, bootstrap, brama SHIP/KILL/INCUBATE
+index.html                     # jedyna strona: mecze, forma, tabela, Poisson, backtest, SQL (Supabase)
+config.js                      # publiczny URL + klucz publishable (RLS tylko-odczyt)
+js/vendor/                     # GSAP i sql.js dołączone lokalnie (działa bez CDN)
 src/inventory.py               # inwentaryzacja (list) i sonda schematu (probe, --full-scan)
 src/loader.py                  # loader/normalizator mecze/<kraj>.json -> normalized/v1/
 tests/test_tigris_client.py    # testy konfiguracji bez sieci
@@ -248,12 +254,20 @@ select country, match_id, count(*) from public.matches
 group by 1, 2 having count(*) > 1 limit 5;
 ```
 
-## Dalej
+## Strona i tabele pochodne (Supabase)
 
-Po potwierdzeniu połączenia i struktury kluczy: loader/normalizacja JSON →
-analizy rozkładów → model pilotowy Poisson/Dixon-Coles (walk-forward) →
-silnik kursów (prawdziwe EV/CLV wymaga kursów z znanym momentem zapisu) →
-automatyczny dashboard z raportów.
+Strona `index.html` czyta wyłącznie z Supabase (PostgREST, klucz publishable).
+Tabele `odds`, `predictions`, `bet_ledger`, `team_aliases` i widok
+`league_catalog` powstają z `sql/supabase_schema.sql` (ten sam plik, ponownie
+uruchomiony, migruje istniejącą bazę). Zapis tych tabel wymaga klucza
+service_role w CI.
+
+Ograniczenia, które obowiązują w wynikach:
+
+- `be_odds_by_book` nie ma znacznika momentu kursu — migawki trafiają do
+  `odds` z `fetched_at` = czas pliku, `is_closing=false`. Dopóki nie ma
+  kursów zamknięcia, CLV jest niedostępne (`null`), a ROI to symulacja.
+- Brama decyzyjna nie wydaje SHIP/KILL przy n < 200.
 
 ## Zasady dla agenta
 
