@@ -110,11 +110,13 @@
   .gate-KILL { background: rgba(255,93,122,.15); color: var(--bad); }
   .gate-INCUBATE { background: rgba(255,200,87,.15); color: var(--warn); }
   textarea.sql { width: 100%; min-height: 110px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; resize: vertical; }
+  .mode-country .agg-only, .mode-all .row-only { display: none !important; }
+  .more { display: flex; justify-content: center; padding: 10px; }
   footer { color: var(--muted); font-size: 12px; padding: 30px 0 50px; text-align: center; }
   @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 110px 1fr 56px; } }
 </style>
 </head>
-<body>
+<body class="mode-country">
 <div class="aurora" aria-hidden="true"></div>
 
 <header class="top">
@@ -193,27 +195,29 @@
 
   <section class="card" id="analizy">
     <header><h2>Analizy</h2><span class="muted">z wybranych filtrów</span></header>
+    <h4 class="agg-only">Kraje</h4>
+    <div id="anCountries" class="agg-only"></div>
     <h4>Ligi</h4>
     <div id="anLeagues"></div>
     <h4>Zespoły</h4>
     <div id="anTeams"></div>
     <div class="grid2">
-      <div><h4>Najbardziej bramkostre mecze</h4><div id="anGoals"></div></div>
-      <div><h4>Największe różnice bramek</h4><div id="anWins"></div></div>
+      <div><h4 id="hGoals">Najbardziej bramkostre mecze</h4><div id="anGoals"></div></div>
+      <div class="row-only"><h4 id="hWins">Największe różnice bramek</h4><div id="anWins"></div></div>
     </div>
   </section>
 
-  <section class="card" id="mecze">
+  <section class="card row-only" id="mecze">
     <header><h2>Ostatnie mecze</h2><span class="muted" id="recentInfo"></span></header>
     <div id="recent"></div>
   </section>
 
-  <section class="card" id="forma">
+  <section class="card row-only" id="forma">
     <header><h2>Forma drużyny</h2><span class="muted">ostatnie 10 meczów · wybierz zespół w filtrach</span></header>
     <div id="form"></div>
   </section>
 
-  <section class="card" id="tabela">
+  <section class="card row-only" id="tabela">
     <header><h2>Tabela Home / Away</h2>
       <div class="chips" id="tableModes">
         <button class="ghost" data-mode="all">Wszystkie</button>
@@ -224,7 +228,7 @@
     <div id="table"></div>
   </section>
 
-  <section class="card" id="poisson">
+  <section class="card row-only" id="poisson">
     <header><h2>Builder Poissona</h2><span class="muted">siły ataku i obrony w obrębie ligi</span></header>
     <div class="filters-bar" style="padding:0;overflow:visible"><div class="wrap" style="padding:0">
       <label class="f"><span>Gospodarz</span><select id="pHome"></select></label>
@@ -444,7 +448,7 @@ LIMIT 20;</textarea>
     var totals = {};
     CATALOG.forEach(function (c) { totals[c.country] = (totals[c.country] || 0) + (c.played || 0); });
     var list = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
-    $("fCountry").innerHTML = list.map(function (c) {
+    $("fCountry").innerHTML = '<option value="__all__">Wszystkie kraje (agregaty)</option>' + list.map(function (c) {
       return '<option value="' + esc(c) + '">' + esc(c) + "</option>";
     }).join("");
     return list;
@@ -485,6 +489,8 @@ LIMIT 20;</textarea>
   // ---------- ładowanie kraju ----------
   function loadCountry(c) {
     var seq = ++loadSeq;
+    setMode("country");
+    setFiltersEnabled(true);
     S.country = c;
     setStatus("", "ładowanie…");
     showError("");
@@ -664,11 +670,34 @@ LIMIT 20;</textarea>
     }).join("") + "</div>";
   }
 
-  function table(headers, rowsHtml, numFrom) {
-    return '<div class="table-wrap"><table><thead><tr>' + headers.map(function (h, i) {
+  // Tabela z pełną listą wierszy: renderuje po PAGE wierszy, reszta na "Pokaż więcej".
+  var PAGE = 200;
+  function mountTable(el, headers, items, rowFn, numFrom) {
+    if (!items.length) { el.innerHTML = '<div class="empty">Brak danych.</div>'; el._st = null; return; }
+    el.innerHTML = '<div class="table-wrap"><table><thead><tr>' + headers.map(function (h, i) {
       return '<th class="' + (i >= numFrom ? "num" : "") + '">' + h + "</th>";
-    }).join("") + "</tr></thead><tbody>" + rowsHtml.join("") + "</tbody></table></div>";
+    }).join("") + '</tr></thead><tbody></tbody></table></div><div class="more"></div>';
+    el._st = { items: items, rowFn: rowFn, i: 0, tb: el.querySelector("tbody"), more: el.querySelector(".more") };
+    if (!el._bound) {
+      el._bound = true;
+      el.addEventListener("click", function (ev) {
+        var b = ev.target.closest ? ev.target.closest("button[data-more]") : null;
+        if (b && el._st) showMore(el);
+      });
+    }
+    showMore(el);
   }
+  function showMore(el) {
+    var st = el._st;
+    if (!st) return;
+    var end = Math.min(st.items.length, st.i + PAGE), html = "";
+    for (; st.i < end; st.i++) html += st.rowFn(st.items[st.i]);
+    st.tb.insertAdjacentHTML("beforeend", html);
+    st.more.innerHTML = st.i < st.items.length
+      ? '<button class="ghost" data-more="1">Pokaż więcej (' + fmtN(st.items.length - st.i) + ")</button>"
+      : '<span class="muted">Wszystkie wiersze: ' + fmtN(st.items.length) + "</span>";
+  }
+
   function td(v, isNum, extra) { return "<td" + (isNum ? ' class="num"' : "") + (extra ? " " + extra : "") + ">" + v + "</td>"; }
   function card(title, sub, body, wide) {
     return '<div class="card2' + (wide ? " wide" : "") + '"><div class="c2h"><h3>' + esc(title) + '</h3><span class="muted">' +
@@ -815,66 +844,60 @@ LIMIT 20;</textarea>
     el.innerHTML = out.join("");
   }
 
-  // ---------- analizy (tabele) ----------
+  // ---------- analizy (tabele, tryb pojedynczego kraju) ----------
   function renderAnalyses(rows) {
+    $("hGoals").textContent = "Najbardziej bramkostre mecze";
+    $("hWins").textContent = "Największe różnice bramek";
+    $("anCountries").innerHTML = "";
     if (!rows.length) {
-      $("anLeagues").innerHTML = $("anTeams").innerHTML = $("anGoals").innerHTML = $("anWins").innerHTML = '<div class="empty">Brak danych.</div>';
+      ["anLeagues", "anTeams", "anGoals", "anWins"].forEach(function (id) { $(id).innerHTML = '<div class="empty">Brak danych.</div>'; });
       return;
     }
-    // Ligi
     var byLeague = groupRows(rows, function (r) { return r.league; });
     var lg = Object.keys(byLeague).map(function (k) { return { name: k, s: summary(byLeague[k]) }; })
-      .sort(function (a, b) { return b.s.n - a.s.n; }).slice(0, 60);
-    $("anLeagues").innerHTML = table(["Liga", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"],
-      lg.map(function (l) {
+      .sort(function (a, b) { return b.s.n - a.s.n; });
+    mountTable($("anLeagues"), ["Liga", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"], lg,
+      function (l) {
         return "<tr>" + td(esc(l.name), false) + td(fmtN(l.s.n), true) + td(num(l.s.gpm, 2), true) + td(pct(l.s.draw), true) +
           td(pct(l.s.btts), true) + td(pct(l.s.over25), true) + td(pct(l.s.hw), true) + td(pct(l.s.aw), true) + "</tr>";
-      }), 1);
-
-    // Zespoły
-    var tsAll = teamStats(rows).slice(0, 60);
-    $("anTeams").innerHTML = table(["Drużyna", "M", "Z", "R", "P", "Bramki", "Pkt/mecz", "Dom W%", "Wyjazd W%", "BTTS%"],
-      tsAll.map(function (t) {
+      }, 1);
+    mountTable($("anTeams"), ["Drużyna", "M", "Z", "R", "P", "Bramki", "Pkt/mecz", "Dom W%", "Wyjazd W%", "BTTS%"], teamStats(rows),
+      function (t) {
         return "<tr>" + td(esc(t.team), false) + td(t.p, true) + td(t.w, true) + td(t.d, true) + td(t.l, true) +
           td(t.gf + ":" + t.ga, true) + td(num(t.ppg, 2), true) + td(pct(t.hp ? t.hw / t.hp : null), true) +
           td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
-      }), 1);
-
-    // Najbardziej bramkostre
+      }, 1);
     var goals = rows.slice().sort(function (a, b) {
       return (b.ft_home + b.ft_away) - (a.ft_home + a.ft_away) || (a.date < b.date ? 1 : -1);
-    }).slice(0, 10);
-    $("anGoals").innerHTML = table(["Data", "Mecz", "Wynik", "Suma"], goals.map(function (r) {
+    });
+    mountTable($("anGoals"), ["Data", "Mecz", "Wynik", "Suma"], goals, function (r) {
       return "<tr>" + td(esc(r.date), false) + td(esc(r.home + " – " + r.away), false) +
         td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) + td(r.ft_home + r.ft_away, true) + "</tr>";
-    }), 2);
-
-    // Największe różnice
+    }, 2);
     var wins = rows.slice().sort(function (a, b) {
       return Math.abs(b.ft_home - b.ft_away) - Math.abs(a.ft_home - a.ft_away) || (a.date < b.date ? 1 : -1);
-    }).slice(0, 10);
-    $("anWins").innerHTML = table(["Data", "Mecz", "Wynik", "Różnica"], wins.map(function (r) {
+    });
+    mountTable($("anWins"), ["Data", "Mecz", "Wynik", "Różnica"], wins, function (r) {
       return "<tr>" + td(esc(r.date), false) + td(esc(r.home + " – " + r.away), false) +
-        td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) +
-        td(Math.abs(r.ft_home - r.ft_away), true) + "</tr>";
-    }), 2);
+        td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) + td(Math.abs(r.ft_home - r.ft_away), true) + "</tr>";
+    }, 2);
   }
 
-  // ---------- mecze ----------
+  // ---------- mecze (pełna lista, stronicowana) ----------
   function renderRecent(rows) {
-    var list = rows.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }).slice(0, 100);
-    $("recentInfo").textContent = list.length ? "pokazano " + list.length + " z " + fmtN(rows.length) : "";
-    if (!list.length) { $("recent").innerHTML = '<div class="empty">Brak meczów dla filtrów.</div>'; return; }
-    $("recent").innerHTML = table(["Data", "Godz.", "Liga", "Gospodarz", "Wynik", "HT", "Gość", "Kursy 1 / X / 2"], list.map(function (r) {
+    var list = rows.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+    $("recentInfo").textContent = list.length ? "wszystkich: " + fmtN(list.length) : "";
+    mountTable($("recent"), ["Data", "Godz.", "Liga", "Gospodarz", "Wynik", "HT", "Gość", "Kursy 1 / X / 2"], list, function (r) {
       var odds = hasOdds(r) ? [r.odds_home, r.odds_draw, r.odds_away].map(function (v) { return num(v, 2); }).join(" / ") : "—";
       return "<tr>" + td(esc(r.date), false) + td(esc(r.kickoff_time || "—"), false) + td(esc(r.league), false) +
         td(esc(r.home), false) + td('<span class="score">' + r.ft_home + ":" + r.ft_away + "</span>", true) +
         td(r.ht_home == null ? "—" : r.ht_home + ":" + r.ht_away, true) + td(esc(r.away), false) + td(odds, true) + "</tr>";
-    }), 4);
+    }, 4);
   }
 
-  // ---------- forma ----------
+  // ---------- forma ----------  // ---------- forma ----------
   function renderForm(base) {
+    if (S.mode === "all") { $("form").innerHTML = ""; return; }
     var team = S.team;
     if (!team) { $("form").innerHTML = '<div class="empty">Wybierz zespół w filtrach u góry.</div>'; return; }
     var games = base.filter(function (r) { return r.home === team || r.away === team; })
@@ -909,17 +932,18 @@ LIMIT 20;</textarea>
     document.querySelectorAll("#tableModes button").forEach(function (b) {
       b.className = b.dataset.mode === S.tableMode ? "" : "ghost";
     });
+    if (S.mode === "all") { $("table").innerHTML = ""; return; }
     if (!S.league) { $("table").innerHTML = '<div class="empty">Wybierz ligę w filtrach — tabela liczy się w obrębie jednej ligi.</div>'; return; }
     var t = computeTable(base, S.tableMode);
-    if (!t.length) { $("table").innerHTML = '<div class="empty">Brak rozegranych meczów.</div>'; return; }
-    $("table").innerHTML = table(["#", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt"], t.map(function (x, i) {
-      return "<tr>" + td(i + 1, false) + td(esc(x.team), false) + td(x.p, true) + td(x.w, true) + td(x.d, true) + td(x.l, true) +
+    t.forEach(function (x, i) { x.pos = i + 1; });
+    mountTable($("table"), ["#", "Drużyna", "M", "Z", "R", "P", "Bramki", "RB", "Pkt"], t, function (x) {
+      return "<tr>" + td(x.pos, true) + td(esc(x.team), false) + td(x.p, true) + td(x.w, true) + td(x.d, true) + td(x.l, true) +
         td(x.gf + ":" + x.ga, true) + td((x.gd > 0 ? "+" : "") + x.gd, false, 'class="num ' + (x.gd >= 0 ? "pos" : "neg") + '"') +
         td("<b>" + x.pts + "</b>", true) + "</tr>";
-    }), 2);
+    }, 2);
   }
 
-  // ---------- Poisson ----------
+  // ---------- Poisson ----------  // ---------- Poisson ----------
   function poissonPmf(k, lam) { var p = Math.exp(-lam); for (var i = 1; i <= k; i++) p *= lam / i; return p; }
   function strengths(rows) {
     var n = rows.length || 1, lh = 0, la = 0;
@@ -941,6 +965,7 @@ LIMIT 20;</textarea>
     return { teams: out, lh: lh, la: la };
   }
   function renderPoisson(base) {
+    if (S.mode === "all") { $("poissonOut").innerHTML = ""; return; }
     if (!S.league) { $("poissonOut").innerHTML = '<div class="empty">Wybierz ligę — model liczy siły drużyn w obrębie jednej ligi.</div>'; return; }
     var h = $("pHome").value, a = $("pAway").value;
     if (!h || !a || h === a) { $("poissonOut").innerHTML = '<div class="empty">Wybierz dwie różne drużyny.</div>'; return; }
@@ -1066,8 +1091,190 @@ LIMIT 20;</textarea>
     } catch (e) { $("sqlMsg").textContent = "Błąd: " + e.message; }
   }
 
+  // ---------- tryb: wszystkie kraje (agregaty z Supabase) ----------
+  var AGG = null;
+  var ROW_FILTERS = ["fLeague", "fSeason", "fTeam", "fVenue", "fResult", "fGoals", "fOdds", "fFrom", "fTo"];
+  function setMode(m) {
+    S.mode = m;
+    document.body.className = m === "all" ? "mode-all" : "mode-country";
+  }
+  function setFiltersEnabled(on) {
+    ROW_FILTERS.forEach(function (id) { $(id).disabled = !on; });
+  }
+  function emptyAgg() { return { n: 0, goals: 0, draws: 0, btts: 0, over25: 0, hw: 0, aw: 0 }; }
+  function addAgg(acc, x) {
+    acc.n += x.n; acc.goals += x.goals; acc.draws += x.draws; acc.btts += x.btts;
+    acc.over25 += x.over25; acc.hw += x.hw; acc.aw += x.aw;
+    return acc;
+  }
+  function aggRowHtml(label, s) {
+    return "<tr>" + td(esc(label), false) + td(fmtN(s.n), true) + td(num(s.goals / s.n, 2), true) +
+      td(pct(s.draws / s.n), true) + td(pct(s.btts / s.n), true) + td(pct(s.over25 / s.n), true) +
+      td(pct(s.hw / s.n), true) + td(pct(s.aw / s.n), true) + "</tr>";
+  }
+  function loadAll() {
+    var seq = ++loadSeq;
+    setMode("all");
+    setFiltersEnabled(false);
+    setStatus("", "ładowanie agregatów…");
+    showError("");
+    function q(view, order) { return sbAll(view, { select: "*", order: order }, 200000); }
+    Promise.all([
+      q("agg_month", "month.asc"),
+      q("agg_league_season", "country.asc,league.asc,season.asc"),
+      q("agg_score", "ft_home.asc,ft_away.asc"),
+      q("agg_ht", "ht_res.asc,ft_res.asc"),
+      q("agg_time", "wd.asc,hour.asc"),
+      q("agg_calib", "bucket.asc"),
+      q("agg_team", "country.asc,league.asc,team.asc")
+    ]).then(function (res) {
+      if (seq !== loadSeq) return;
+      AGG = { month: res[0], ls: res[1], score: res[2], ht: res[3], time: res[4], calib: res[5], team: res[6] };
+      render();
+      var total = AGG.month.reduce(function (s, m) { return s + m.n; }, 0);
+      setStatus("ok", "agregaty · " + fmtN(total) + " meczów z wszystkich krajów");
+    }, function (e) {
+      if (seq !== loadSeq) return;
+      setStatus("err", "brak połączenia");
+      showError("Nie udało się pobrać agregatów: " + e.message);
+    });
+  }
+  function renderAgg() {
+    var A = AGG;
+    if (!A) return;
+    var mo = A.month, T = emptyAgg();
+    mo.forEach(function (m) { addAgg(T, m); });
+    if (!T.n) { $("charts").innerHTML = '<div class="empty" style="grid-column:1/-1">Brak danych.</div>'; return; }
+    $("kpiMatches").textContent = fmtN(T.n);
+    $("kpiGpm").textContent = num(T.goals / T.n, 2);
+    $("kpiDraw").textContent = pct(T.draws / T.n);
+    $("kpiBtts").textContent = pct(T.btts / T.n);
+    $("kpiO25").textContent = pct(T.over25 / T.n);
+    $("kpiHome").textContent = pct(T.hw / T.n);
+    $("chartInfo").textContent = "wszystkie kraje · " + fmtN(T.n) + " meczów · filtry ligi, sezonu i zespołu działają po wybraniu kraju";
+
+    // agregacje pomocnicze
+    var byC = {}, byL = {}, bySeason = {};
+    A.ls.forEach(function (l) {
+      addAgg(byC[l.country] || (byC[l.country] = emptyAgg()), l);
+      addAgg(byL[l.country + " · " + l.league] || (byL[l.country + " · " + l.league] = emptyAgg()), l);
+      var s = bySeason[l.season] || (bySeason[l.season] = { n: 0, goals: 0 });
+      s.n += l.n; s.goals += l.goals;
+    });
+    var seasonKeys = Object.keys(bySeason).sort();
+    var countryKeys = Object.keys(byC).sort(function (a, b) { return byC[b].n - byC[a].n; });
+    var scoreTotals = [0, 0, 0, 0, 0, 0, 0, 0];
+    A.score.forEach(function (s) { scoreTotals[Math.min(7, s.ft_home + s.ft_away)] += s.n; });
+    var hm = []; for (var i = 0; i < 6; i++) hm.push([0, 0, 0, 0, 0, 0]);
+    A.score.forEach(function (s) { hm[Math.min(5, s.ft_home)][Math.min(5, s.ft_away)] += s.n; });
+    var lab6 = ["0", "1", "2", "3", "4", "5+"];
+    var tm = {};
+    A.team.forEach(function (t) {
+      var k = t.team + " · " + t.country;
+      var x = tm[k] || (tm[k] = { team: t.team, country: t.country, label: k, w: 0, d: 0, gf: 0, ga: 0 });
+      x.w += t.w; x.d += t.d; x.gf += t.gf; x.ga += t.ga;
+    });
+    var teamAgg = Object.keys(tm).map(function (k) { var x = tm[k]; x.pts = x.w * 3 + x.d; return x; })
+      .sort(function (a, b) { return b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga); });
+    var top10 = teamAgg.slice(0, 10);
+    var hc = { hl: { n: 0, w: 0 }, dl: { n: 0, w: 0 }, al: { n: 0, w: 0 } };
+    A.ht.forEach(function (h) {
+      var key = h.ht_res === "1" ? "hl" : h.ht_res === "X" ? "dl" : "al";
+      var want = key === "hl" ? "1" : key === "dl" ? "X" : "2";
+      hc[key].n += h.n;
+      if (h.ft_res === want) hc[key].w += h.n;
+    });
+    var cal = []; for (var b = 0; b < 10; b++) cal.push({ n: 0, ps: 0, hw: 0 });
+    A.calib.forEach(function (c) { var x = cal[c.bucket]; x.n += c.n; x.ps += c.ps; x.hw += c.hw; });
+    var calIdx = cal.map(function (c, j) { return j; }).filter(function (j) { return cal[j].n > 0; });
+    var hrs = {};
+    A.time.forEach(function (t) { if (t.hour != null) hrs[t.hour] = (hrs[t.hour] || 0) + t.n; });
+    var hk = Object.keys(hrs).map(Number).sort(function (a, b) { return a - b; });
+    var wdAgg = {};
+    A.time.forEach(function (t) { var x = wdAgg[t.wd] || (wdAgg[t.wd] = { n: 0, g: 0 }); x.n += t.n; x.g += t.goals; });
+
+    var out = [];
+    out.push(card("Gole na mecz w czasie", "wszystkie kraje, miesięcznie",
+      lines(A.month.map(function (m) { return monthLabel(m.month); }),
+        [{ name: "Gole/mecz", color: PAL[0], values: A.month.map(function (m) { return m.n ? m.goals / m.n : null; }) }], { dec: true }), true));
+    out.push(card("Wyniki 1X2", "wszystkie kraje",
+      donut([{ label: "1 — gospodarz", value: T.hw, color: PAL[0] }, { label: "X — remis", value: T.draws, color: PAL[3] }, { label: "2 — gość", value: T.aw, color: PAL[4] }])));
+    out.push(card("Suma goli w meczu", "wszystkie kraje",
+      vbars(["0", "1", "2", "3", "4", "5", "6", "7+"], [{ name: "Mecze", color: PAL[1], values: scoreTotals }])));
+    out.push(card("Najczęstsze wyniki", "udział w meczach wszystkich krajów",
+      '<div style="display:flex;justify-content:center">' + heat(lab6, lab6, hm.map(function (row) {
+        return row.map(function (v) { return v / T.n; });
+      })) + "</div>"));
+    out.push(card("Ranking — punkty", "top 10 drużyn ze wszystkich krajów",
+      hbars(top10.map(function (t) { return { label: t.label, value: t.pts, text: t.pts + " pkt" }; }))));
+    out.push(card("Bramki zdobyte i stracone", "top 10 drużyn ze wszystkich krajów",
+      vbars(top10.map(function (t) { return t.team.slice(0, 10); }), [
+        { name: "Zdobyte", color: PAL[2], values: top10.map(function (t) { return t.gf; }) },
+        { name: "Stracone", color: PAL[4], values: top10.map(function (t) { return t.ga; }) }])));
+    var ck = countryKeys.slice(0, 10);
+    out.push(card("Wyniki 1X2 wg kraju", "top 10 krajów pod względem liczby meczów", vbars(ck, [
+      { name: "Gospodarz", color: PAL[0], values: ck.map(function (c) { return byC[c].hw / byC[c].n; }) },
+      { name: "Remis", color: PAL[3], values: ck.map(function (c) { return byC[c].draws / byC[c].n; }) },
+      { name: "Gość", color: PAL[4], values: ck.map(function (c) { return byC[c].aw / byC[c].n; }) }
+    ], { pct: true })));
+    out.push(card("Gole na mecz wg sezonu", "wszystkie kraje", lines(seasonKeys, [{ name: "Gole/mecz", color: PAL[1],
+      values: seasonKeys.map(function (k) { return bySeason[k].goals / bySeason[k].n; }) }], { dec: true }), true));
+    out.push(card("Prowadzenie do przerwy", "jak często prowadzący wygrywa mecz",
+      vbars(["Gosp. prowadzi", "Remis", "Gość prowadzi"], [{ name: "Utrzymuje wynik", color: PAL[0],
+        values: [hc.hl, hc.dl, hc.al].map(function (x) { return x.n ? x.w / x.n : null; }) }], { pct: true }) +
+      '<div class="muted" style="margin-top:6px">n: ' + fmtN(hc.hl.n) + " / " + fmtN(hc.dl.n) + " / " + fmtN(hc.al.n) + "</div>"));
+    out.push(card("Kalibracja kursów", "prawdopodobieństwo z kursu (po devig) vs. faktyczne zwycięstwa gospodarza",
+      calIdx.length ? vbars(calIdx.map(function (j) { return (j * 10) + "–" + (j * 10 + 10) + "%"; }), [
+        { name: "Z kursu", color: PAL[0], values: calIdx.map(function (j) { return cal[j].ps / cal[j].n; }) },
+        { name: "Faktycznie", color: PAL[4], values: calIdx.map(function (j) { return cal[j].hw / cal[j].n; }) }
+      ], { pct: true }) : '<div class="empty">Brak kursów 1X2.</div>', true));
+    out.push(card("Godziny rozpoczęcia", "liczba meczów wg godziny",
+      hk.length ? vbars(hk.map(function (h) { return h + ":00"; }), [{ name: "Mecze", color: PAL[2], values: hk.map(function (h) { return hrs[h]; }) }])
+                : '<div class="empty">Brak godzin w danych.</div>'));
+    out.push(card("Gole wg dnia tygodnia", "średnia liczba goli na mecz",
+      vbars(WD_ORDER.map(function (d) { return WD[d]; }), [{ name: "Gole/mecz", color: PAL[1],
+        values: WD_ORDER.map(function (d) { return wdAgg[d] ? wdAgg[d].g / wdAgg[d].n : null; }) }], { dec: true })));
+    out.push(card("Mecze w sezonach", "liczba rozegranych meczów",
+      vbars(seasonKeys, [{ name: "Mecze", color: PAL[0], values: seasonKeys.map(function (k) { return bySeason[k].n; }) }])));
+    $("charts").innerHTML = out.join("");
+
+    // analizy: kraje, ligi, zespoły, wyniki
+    $("hGoals").textContent = "Najczęstsze wyniki";
+    $("anWins").innerHTML = "";
+    mountTable($("anCountries"), ["Kraj", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"],
+      countryKeys.map(function (k) { return { name: k, s: byC[k] }; }),
+      function (c) { return aggRowHtml(c.name, c.s); }, 1);
+    var leagueKeys = Object.keys(byL).sort(function (a, b) { return byL[b].n - byL[a].n; });
+    mountTable($("anLeagues"), ["Liga · kraj", "Mecze", "Gole/mecz", "Remisy", "BTTS", "Over 2,5", "Wygrane gosp.", "Wygrane gości"],
+      leagueKeys.map(function (k) { return { name: k, s: byL[k] }; }),
+      function (c) { return aggRowHtml(c.name, c.s); }, 1);
+    var teamsSorted = A.team.slice().sort(function (a, b) {
+      var pa = a.w * 3 + a.d, pb = b.w * 3 + b.d;
+      return pb - pa || (b.gf - b.ga) - (a.gf - a.ga);
+    });
+    mountTable($("anTeams"), ["Drużyna", "Liga", "M", "Z", "R", "P", "Bramki", "Pkt/mecz", "Dom W%", "Wyjazd W%", "BTTS%"], teamsSorted,
+      function (t) {
+        var pts = t.w * 3 + t.d;
+        return "<tr>" + td(esc(t.team), false) + td(esc(t.country + " · " + t.league), false) + td(t.p, true) + td(t.w, true) +
+          td(t.d, true) + td(t.l, true) + td(t.gf + ":" + t.ga, true) + td(num(pts / t.p, 2), true) +
+          td(pct(t.hp ? t.hw / t.hp : null), true) + td(pct(t.ap ? t.aw / t.ap : null), true) + td(pct(t.p ? t.btts / t.p : null), true) + "</tr>";
+      }, 2);
+    var scores = A.score.slice().sort(function (a, b) { return b.n - a.n; });
+    mountTable($("anGoals"), ["Wynik", "Mecze", "Udział"], scores, function (s) {
+      return "<tr>" + td('<span class="score">' + s.ft_home + ":" + s.ft_away + "</span>", false) + td(fmtN(s.n), true) +
+        td(pct(s.n / T.n), true) + "</tr>";
+    }, 1);
+    $("recent").innerHTML = ""; $("recentInfo").textContent = "";
+    $("form").innerHTML = ""; $("poissonOut").innerHTML = "";
+  }
+
   // ---------- render ----------
   function render() {
+    if (S.mode === "all") {
+      renderAgg();
+      animateIn(document.querySelector("main"));
+      return;
+    }
     var base = baseRows(), rows = rowsFiltered();
     renderKpis(rows);
     renderCharts(rows);
@@ -1079,7 +1286,7 @@ LIMIT 20;</textarea>
     animateIn(document.querySelector("main"));
   }
 
-  // ---------- animacje GSAP (z fallbackiem: bez GSAP wszystko renderuje się statycznie) ----------
+  // ---------- animacje GSAP  // ---------- animacje GSAP (z fallbackiem: bez GSAP wszystko renderuje się statycznie) ----------
   function animateIn(root) {
     if (!HAS_GSAP || REDUCED || !root) return;
     var g = window.gsap;
@@ -1135,7 +1342,9 @@ LIMIT 20;</textarea>
 
   // ---------- zdarzenia i start ----------
   function bindEvents() {
-    $("fCountry").addEventListener("change", function () { loadCountry(this.value); });
+    $("fCountry").addEventListener("change", function () {
+      if (this.value === "__all__") loadAll(); else loadCountry(this.value);
+    });
     ["fLeague", "fSeason", "fFrom", "fTo", "fOdds"].forEach(function (id) {
       $(id).addEventListener("change", applyFilters);
     });
@@ -1163,6 +1372,7 @@ LIMIT 20;</textarea>
     }
     var list = populateCountries();
     if (!list.length) { showError("Brak krajów w katalogu."); return; }
+    $("fCountry").value = list[0];
     loadCountry(list[0]);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

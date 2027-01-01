@@ -254,6 +254,19 @@ select country, match_id, count(*) from public.matches
 group by 1, 2 having count(*) > 1 limit 5;
 ```
 
+## Analizy „wszystkie kraje” (`sql/analysis_views.sql`)
+
+Tryb „Wszystkie kraje” w filtrze czyta agregaty (materialized views `agg_*`),
+bo 885 tys. meczów nie mieści się w przeglądarce. Po każdym loadzie mecze
+odśwież agregaty (tylko service_role):
+
+```sql
+select public.refresh_analysis();
+```
+
+Tryb pojedynczego kraju czyta pełne mecze i pokazuje wszystkie wiersze tabel
+(po 200 na stronę, przycisk „Pokaż więcej”).
+
 ## Strona i tabele pochodne (Supabase)
 
 Strona `index.html` czyta wyłącznie z Supabase (PostgREST, klucz publishable).
