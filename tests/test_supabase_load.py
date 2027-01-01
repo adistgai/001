@@ -127,6 +127,7 @@ def test_match_row_maps_fields_and_odds():
         "ht_away": 0,
         "ft_home": 2,
         "ft_away": 1,
+        "played": True,
         "kickoff_time": "18:00",
         "odds_home": 2.1,
         "odds_draw": 3.4,
@@ -169,6 +170,7 @@ def test_rows_from_payload_filters_duplicates_and_limits_latest():
         "duplicates_skipped": 1,
         "skipped_unplayed_or_invalid": 1,
         "duplicate_match_ids_deduped": 0,
+        "unplayed_included": 0,
     }
     rows_all, _ = rows_from_payload(payload, "poland", include_duplicates=True)
     assert len(rows_all) == 4
@@ -193,6 +195,7 @@ def test_run_dry_run_never_calls_supabase():
         "rows": 2,
         "upserted": 0,
         "duplicates_extracted": 0,
+        "unplayed_included": 0,
     }
 
 
@@ -429,3 +432,24 @@ def test_run_write_duplicates_dry_run_writes_nothing():
     assert report["totals"]["duplicates_extracted"] == 0
     assert report["details"][0]["duplicates_in_file"] == 1
     assert report["details"][0]["duplicates_file"] is None
+
+
+def test_match_row_include_unplayed():
+    record = rec("2026-01-05", ft_home=None, ft_away=None)
+    assert match_row(record, "poland") is None
+    row = match_row(record, "poland", include_unplayed=True)
+    assert row["ft_home"] is None and row["ft_away"] is None
+    assert row["played"] is False
+
+
+def test_rows_from_payload_include_unplayed_counts():
+    payload = {
+        "matches": [
+            rec("2026-01-01"),
+            rec("2026-01-02", ft_home=None, ft_away=None),
+        ]
+    }
+    rows, stats = rows_from_payload(payload, "poland", include_unplayed=True)
+    assert len(rows) == 2
+    assert stats["unplayed_included"] == 1
+    assert stats["skipped_unplayed_or_invalid"] == 0

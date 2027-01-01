@@ -17,8 +17,9 @@ create table if not exists public.matches (
   away text not null,
   ht_home integer,
   ht_away integer,
-  ft_home integer not null,
-  ft_away integer not null,
+  ft_home integer,                        -- NULL dla meczów nierozegranych
+  ft_away integer,
+  played boolean not null default true,   -- false, gdy brak wyniku FT
   kickoff_time text,
   odds_home numeric,                      -- be_odds (rynek), nullable
   odds_draw numeric,
@@ -49,3 +50,9 @@ create policy "public read matches"
   for select
   to anon, authenticated
   using (true);
+
+-- Migracja istniejącej tabeli (ta sama sekcja na dole pliku działa też przy
+-- ponownym uruchomieniu całego pliku na już istniejącej bazie):
+alter table public.matches alter column ft_home drop not null;
+alter table public.matches alter column ft_away drop not null;
+alter table public.matches add column if not exists played boolean not null default true;
