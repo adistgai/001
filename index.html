@@ -95,7 +95,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V026</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V027</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -106,7 +106,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#wykresy">Wykresy</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#wykresy">Wykresy</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a>
 </nav>
 
 <div class="grid">
@@ -769,94 +769,6 @@ spoza treningu (beniaminek = parametry neutralne).</p>
 <p class="muted">Wzorzec ten sam co w pilotażu PL: model lepszy od baseline’u częstości w każdej z pięciu lig, gorszy od rynku po devig
 w każdej; hipotetyczne ROI (flat 1u, edge ≥ 0,05; łącznie −1902,37u) ujemne wszędzie — z tym samym caveatem o nieznanym momencie kursów <code>be_odds</code>.</p>
 
-<h2 id="automatyzacja">Automatyzacja</h2>
-<div class="tablewrap"><table>
-  <tr><th>Workflow</th><th>Rola</th><th>Bezpieczeństwo</th></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/test-tigris.yml">Test Tigris connection</a></td>
-      <td>Testy, <code>--config-check</code>, diagnostyka <code>list_buckets → head_bucket → list_objects_v2</code></td>
-      <td>Sekrety tylko w env GitHub Actions, w logach jedynie „set”, nigdy wartości</td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/inventory.yml">Inventory / probe</a></td>
-      <td>Inwentaryzacja bucketa, sonda v1 oraz sonda v2 z <code>--full-scan</code></td>
-      <td>Read-only; pełny skan tylko po świadomym włączeniu <code>full_scan</code></td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/loader.yml">Loader</a></td>
-      <td>Normalizacja <code>mecze/&lt;kraj&gt;.json → normalized/v1/</code> z QC i proweniencją</td>
-      <td>Domyślnie dry-run; zapis tylko przy <code>write=true</code> i zerowej liczbie odrzuceń; źródła read-only</td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/analyses.yml">Analyses distributions</a></td>
-      <td>Rozkłady z <code>normalized/v1/</code> per kraj i liga (raport do brancha <code>reports/analyses-…</code>)</td>
-      <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/model.yml">Model pilot Poisson/Dixon-Coles</a></td>
-      <td>Pilot walk-forward lig wybranych z listy (preset/custom) z <code>normalized/v1/</code> (raport do brancha <code>reports/model-…</code>)</td>
-      <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/matches.yml">Recent matches snapshot</a></td>
-      <td>Snapshot ostatnich meczów per kraj z <code>normalized/v1/</code> do brancha <code>reports/matches-…</code> (tabela + Mini SQL na tej stronie)</td>
-      <td>Tylko odczyt; domyślnie bez kopii <code>duplicate=true</code></td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/actions/workflows/supabase.yml">Supabase load</a></td>
-      <td>Ładuje <code>normalized/v1/</code> → tabela <code>public.matches</code> w Supabase/Postgres pod zapytania na żywo na tej stronie</td>
-      <td>Domyślnie dry-run; klucz <code>service_role</code> tylko w CI/env; strona używa klucza <code>anon</code> + RLS select</td></tr>
-</table></div>
-<p class="muted">Docelowy łańcuch: sonda → loader dry-run → potwierdzony zapis → analizy → model/backtest → raporty na tej stronie.</p>
-
-<h2 id="skille">Skille użyte przy pracy</h2>
-<h3>Aktywnie używane (skille projektowe w repo)</h3>
-<div class="tablewrap"><table>
-  <tr><th>Skill</th><th>Zakres</th></tr>
-  <tr><td><a href="https://github.com/adistgai/001/blob/main/.claude/skills/tigris-match-archive/SKILL.md"><code>tigris-match-archive</code></a></td>
-      <td>Konwencje Tigris: układ kluczy (źródło <code>mecze/</code> read-only → <code>normalized/v1/</code>), sekrety, QC, inwentaryzacja i sonda</td></tr>
-  <tr><td><a href="https://github.com/adistgai/001/blob/main/.claude/skills/model-discipline/SKILL.md"><code>model-discipline</code></a></td>
-      <td>Walk-forward bez wycieku danych, devig, EV/CLV, kalibracja i uczciwe raportowanie wyników</td></tr>
-</table></div>
-<h3>Przeanalizowane na GitHubie — NIE zainstalowane</h3>
-<p class="muted">Te źródła zostały wybrane i opisane w <a href="https://github.com/adistgai/001/blob/main/skills/README.md"><code>skills/README.md</code></a>
-jako kandydaci do późniejszego doinstalowania po przeglądzie plików i licencji. Kod loadera i sondy
-powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
-<div class="tablewrap"><table>
-  <tr><th>Źródło</th><th>Potencjalne zastosowanie</th></tr>
-  <tr><td><a href="https://github.com/asimcreative/data-analysis-skills">asimcreative/data-analysis-skills</a></td><td>Provenance danych, plan EDA, uczciwe wykresy i raporty</td></tr>
-  <tr><td><a href="https://github.com/tanster1234/sports-betting-agent">tanster1234/sports-betting-agent</a> (<code>betlab</code>)</td><td>Devig/EV/CLV, backtester bez look-ahead — wzorce do weryfikacji</td></tr>
-  <tr><td><a href="https://skills.lc/nhouseholder/nicks-claude-code-superpowers/nhouseholder-nicks-claude-code-superpowers-skills-sports-betting-intelligence-skill-md">sports-betting-intelligence</a></td><td>Metodologia walidacji edge’a (CLV, próby, bramy decyzyjne)</td></tr>
-  <tr><td><a href="https://github.com/holtzy/dataviz-skills">holtzy/dataviz-skills</a></td><td>Wizualizacje i dashboard</td></tr>
-  <tr><td><a href="https://github.com/IceCool30/match-prediction-engine">IceCool30/match-prediction-engine</a></td><td>Referencja obliczeń Poisson/Dixon-Coles</td></tr>
-</table></div>
-
-<h2>Następne kroki</h2>
-<ol>
-  <li><span class="done">Wykonane:</span> sonda v2 <code>--full-scan</code> PL/EN/USA/CY oraz loader dla wszystkich 122 krajów —
-  raporty w branchach <code>reports/...</code>; zapis <code>normalized/v1/</code> dla wszystkich 122 krajów (duplikaty zachowane i oznaczone).</li>
-  <li><span class="done">Wykonane:</span> rozkłady z <code>normalized/v1/</code> per kraj, liga i poziom (builder <code>src/league_levels.py</code>)
-  oraz agregat wszystkich 122 krajów (<code>unclassified</code> = 0 lig; 100,0% rozegranych sklasyfikowanych do poziomów).</li>
-  <li><b>Duplikaty:</b> zachowane i oznaczone w <code>normalized/v1/</code> (<code>duplicate</code>, <code>duplicate_index</code>,
-  <code>duplicate_group_size</code>). Otwarta decyzja na przyszłość: przy analizach per liga deduplikować do jednego rekordu
-  z kanoniczną ligą, czy liczyć wszystkie kopie z flagą grupy.</li>
-  <li><span class="done">Wykonane:</span> pilotaż modelu Poisson/Dixon-Coles (etap 4) z walk-forward — najpierw Premier League,
-  potem ligi automatycznie z listy (katalog lig + presety/batch; run <code>top5_europe</code> 53179505957). Wynik uczciwie raportowany
-  w sekcji „Model i backtest” (bez przewagi nad rynkiem). Dalej: decay czasowy, kursy z znanym momentem zapisu dla prawdziwego
-  EV/CLV oraz automatyczny dashboard z raportów.</li>
-</ol>
-
-<h2 id="linki">Linki</h2>
-<ul>
-  <li>Repozytorium: <a href="https://github.com/adistgai/001">github.com/adistgai/001</a></li>
-  <li>Pull requesty: <a href="https://github.com/adistgai/001/pull/1">#1</a> ·
-      <a href="https://github.com/adistgai/001/pull/2">#2</a> ·
-      <a href="https://github.com/adistgai/001/pull/3">#3</a></li>
-  <li>Workflowy: <a href="https://github.com/adistgai/001/actions/workflows/test-tigris.yml">Test Tigris connection</a> ·
-      <a href="https://github.com/adistgai/001/actions/workflows/inventory.yml">Inventory / probe</a> ·
-      <a href="https://github.com/adistgai/001/actions/workflows/loader.yml">Loader</a></li>
-  <li>Dokumentacja projektu: <a href="https://github.com/adistgai/001/blob/main/README.md">README</a> ·
-      <a href="https://github.com/adistgai/001/blob/main/.claude/skills/tigris-match-archive/SKILL.md">skill archiwum</a> ·
-      <a href="https://github.com/adistgai/001/blob/main/.claude/skills/model-discipline/SKILL.md">skill modelu</a></li>
-</ul>
-
-<footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V026 — migawka statusu na 2027-01-01.
-  Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
-  przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
-  analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
-  a tabela ostatnich meczów zawiera wyłącznie wiersze wynikowe snapshotu CI z <code>normalized/v1/</code>
-  (data, liga, drużyny, HT, FT). Dane JSON archiwum pozostają wyłącznie w Tigris Storage.
-</footer>
-
-</div>
 <script src="config.js"></script>
 <script src="js/shared.js"></script>
 <script src="js/catalog.js"></script>
