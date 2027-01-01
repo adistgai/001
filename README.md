@@ -11,11 +11,14 @@ Czyste repozytorium startowe: **kod w gitcie, dane JSON wyłącznie w Tigris Sto
 .github/workflows/
   test-tigris.yml              # ręczny test połączenia z CI
   inventory.yml                # ręczna inwentaryzacja bucketa + sonda schematu
+  loader.yml                   # ręczny loader/normalizacja (domyślnie dry-run)
 skills/README.md               # lista zewnętrznych skilli do doinstalowania
 src/tigris_client.py           # klient S3 + diagnostyka połączenia
-src/inventory.py               # inwentaryzacja (list) i sonda schematu (probe)
+src/inventory.py               # inwentaryzacja (list) i sonda schematu (probe, --full-scan)
+src/loader.py                  # loader/normalizator mecze/<kraj>.json -> normalized/v1/
 tests/test_tigris_client.py    # testy konfiguracji bez sieci
 tests/test_inventory.py        # testy inwentaryzacji/sondy bez sieci
+tests/test_loader.py           # testy loadera/QC bez sieci
 .env.example                   # wzór zmiennych środowiskowych
 requirements.txt               # minimalne zależności (Tigris)
 ```
@@ -79,9 +82,33 @@ python -m src.inventory --probe-key mecze/poland.json --probe-key mecze/england.
 
 Sonda wypisuje pola/typy rekordów `matches`, podklucze pól zagnieżdżonych,
 zakresy dat i niskokardynalne wartości kategoryczne — nie wypisuje rekordów.
+Flaga `--full-scan` (sonda v2) skanuje **wszystkie** rekordy i dokłada:
+kompletność strzelców `goals` względem FT (+ formaty minut, flagi
+`penalty`/`own_goal`, nazwiska), semantykę kursów `odds/be/op` i per bukmacher
+(z `be_odds_by_book`), duplikaty `source_match_id` oraz distinct
+`league/stage/source` (fundament mapy poziomów).
 
 W Actions: *Actions → Tigris inventory and schema probe → Run workflow*
-(`mode=list` albo `mode=probe` + `probe_keys`) — wymaga scalenia do `main`.
+(`mode=list` albo `mode=probe` + `probe_keys` + opcjonalnie `full_scan=true`)
+— wymaga scalenia do `main`.
+
+## Loader / normalizacja (`src/loader.py`)
+
+Czyta wyłącznie źródło `mecze/<kraj>.json` + `mecze/_provenance.json` i pisze
+pochodne `normalized/v1/<kraj>.json` (kanoniczne rekordy + proweniencja
+z hashem SHA-256 źródła). **Domyślnie dry-run** — zapis dopiero z `--write`
+i tylko dla krajów bez odrzuceń QC. Strzelcy z `goals[]` dostają flagę
+kompletności (`exact/partial/missing/unplayed`) względem wyniku FT.
+
+```bash
+python -m src.loader --country poland --dry-run
+python -m src.loader --country poland --country cyprus --dry-run
+python -m src.loader --all-countries --dry-run
+python -m src.loader --country poland --write   # po akceptacji dry-run
+```
+
+W Actions: *Actions → Loader normalization (dry-run default) → Run workflow*
+(`countries`, opcjonalnie `all_countries=true`; `write=true` tylko świadomie).
 
 ## Dalej
 

@@ -72,10 +72,28 @@ nie trzyma jeszcze danych w docelowym układzie powyżej — faktyczny stan:
 
 Traktuj ten układ jako **surową warstwę wejściową (read-only)**: inwentaryzacja
 i sonda schematu idą przez `src/inventory.py` (`--list` bez pobierania treści,
-`--probe-key` dla schematu `matches`). Normalizacja zapisuje dopiero
+`--probe-key` dla schematu `matches`, `--full-scan` = sonda v2 skanująca
+wszystkie rekordy: kompletność strzelców `goals` względem FT, semantyka
+kursów `odds_/be_/op_` i `be_odds_by_book` — pola `{book, home, draw, away}` —
+oraz duplikaty `source_match_id`). Normalizacja zapisuje dopiero
 pochodne pod docelowymi kluczami powyżej, z zachowaną proweniencją
 (`generated_at` pliku + `date`/`note`/`origin` manifestu). Nigdy nie
 nadpisuj obiektów `mecze/<kraj>.json` ani manifestu.
+
+## Warstwa znormalizowana (loader)
+
+- Loader: `src/loader.py`; wyjście v1: `normalized/v1/<kraj>.json`
+  (envelope z `schema_version`, `source_key`, `source_sha256`,
+  wpisem manifestu i `loader.version`; rekordy kanoniczne wg F2 w README).
+- **Domyślnie dry-run.** Zapis (`--write` / workflow `write=true`) tylko po
+  akceptacji raportu QC i tylko dla krajów z zerową liczbą odrzuceń.
+- Strzelcy: `goals[]` = `{player, minute, team, penalty, own_goal}` przy
+  czym `minute` to string (`"9"`, `"45+2"`), `team` ∈ {`home`,`away`}.
+  Każdy rekord znormalizowany niesie `scorers_completeness`
+  (`exact/partial/missing/unplayed`) — FT jest wynikiem autorytatywnym,
+  listy strzelców bywają częściowe (nie wolno z nich odtwarzać wyniku).
+- Semantykę `be_odds`/`op_odds`/`odds` rozstrzyga sonda v2 na danych
+  (pełne skany PL/EN/USA/CY), nie zgadywanie nazw pól.
 
 ## Format JSON
 

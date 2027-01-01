@@ -385,13 +385,18 @@ def head_object_info(client: Any, bucket: str, key: str) -> dict[str, Any]:
     }
 
 
-def get_json(client: Any, bucket: str, key: str) -> Any:
+def get_object_bytes(client: Any, bucket: str, key: str) -> bytes:
+    """Pobierz surowe bajty obiektu (np. do hasha SHA-256 przed parsowaniem)."""
     response = client.get_object(Bucket=bucket, Key=key)
     body = response["Body"]
     raw = body.read() if hasattr(body, "read") else body
-    if isinstance(raw, bytes):
-        raw = raw.decode("utf-8")
-    return json.loads(raw)
+    if isinstance(raw, str):
+        return raw.encode("utf-8")
+    return bytes(raw)
+
+
+def get_json(client: Any, bucket: str, key: str) -> Any:
+    return json.loads(get_object_bytes(client, bucket, key).decode("utf-8"))
 
 
 def put_json(client: Any, bucket: str, key: str, payload: Any) -> None:

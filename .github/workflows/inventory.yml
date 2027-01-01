@@ -27,6 +27,11 @@ on:
         required: false
         type: string
         default: "mecze/poland.json"
+      full_scan:
+        description: "Skanuj wszystkie rekordy plików (sonda v2; domyślnie pierwsze 10000)"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -73,6 +78,7 @@ jobs:
               key="$(echo "$key" | xargs)"
               if [ -n "$key" ]; then ARGS+=(--probe-key "$key"); fi
             done
+            if [ "${{ inputs.full_scan }}" = "true" ]; then ARGS+=(--full-scan); fi
             python -m src.inventory "${ARGS[@]}" --no-dotenv
           else
             python -m src.inventory --list --prefix "${{ inputs.prefix }}" --no-dotenv

@@ -213,6 +213,143 @@ def test_cli_probe_missing_key_reports_failure_not_crash(monkeypatch, capsys):
     assert "OK: False" in captured.out
 
 
+def _v2_payload() -> dict:
+    return {
+        "generated_at": "2026-12-31T08:34:12Z",
+        "demo": False,
+        "count": 3,
+        "matches": [
+            {
+                "country": "POLAND",
+                "league": "Ekstraklasa",
+                "stage": "Main",
+                "source": "betexplorer",
+                "source_match_id": "a1",
+                "match_date": "2026-12-20",
+                "home_team": "AEK",
+                "away_team": "Nea",
+                "ft_home": 2,
+                "ft_away": 0,
+                "ht_home": 1,
+                "ht_away": 0,
+                "goals": [
+                    {"player": "Bajic Riad", "minute": "9", "team": "home", "penalty": False, "own_goal": False},
+                    {"player": "Bajic Riad", "minute": "45+2", "team": "home", "penalty": True, "own_goal": False},
+                ],
+                "odds_home": 1.5,
+                "odds_draw": 4.0,
+                "odds_away": 6.0,
+                "odds_books": 2,
+                "be_odds_home": 1.5,
+                "be_odds_draw": 4.0,
+                "be_odds_away": 6.0,
+                "be_odds_books": 2,
+                "op_odds_home": None,
+                "op_odds_draw": None,
+                "op_odds_away": None,
+                "op_odds_books": 0,
+                "be_odds_by_book": [
+                    {"book": "Betano.de", "home": 1.55, "draw": 4.1, "away": 6.2},
+                    {"book": "Interwetten", "home": 1.5, "draw": 4.0, "away": 6.0},
+                ],
+            },
+            {
+                "country": "POLAND",
+                "league": "Ekstraklasa",
+                "stage": "Main",
+                "source": "betexplorer",
+                "source_match_id": "a1",  # duplikat celowo
+                "match_date": "2026-12-21",
+                "home_team": "X",
+                "away_team": "Y",
+                "ft_home": 1,
+                "ft_away": 1,
+                "ht_home": 0,
+                "ht_away": 1,
+                "goals": [
+                    {"player": "Nowak Jan", "minute": "90+3", "team": "home", "penalty": False, "own_goal": True}
+                ],
+                "odds_home": 2.0,
+                "odds_draw": 3.0,
+                "odds_away": 3.0,
+                "odds_books": 1,
+                "be_odds_home": 2.1,
+                "be_odds_draw": 3.1,
+                "be_odds_away": 3.2,
+                "be_odds_books": 1,
+                "op_odds_home": None,
+                "op_odds_draw": None,
+                "op_odds_away": None,
+                "op_odds_books": 0,
+                "be_odds_by_book": [],
+            },
+            {
+                "country": "POLAND",
+                "league": "I liga",
+                "stage": "Main",
+                "source": "betexplorer",
+                "source_match_id": "b2",
+                "match_date": "2027-01-05",
+                "home_team": "Z",
+                "away_team": "W",
+                "ft_home": None,
+                "ft_away": None,
+                "ht_home": None,
+                "ht_away": None,
+                "goals": [],
+                "odds_home": 1.8,
+                "odds_draw": 3.4,
+                "odds_away": 4.2,
+                "odds_books": 1,
+                "be_odds_home": None,
+                "be_odds_draw": None,
+                "be_odds_away": None,
+                "be_odds_books": 0,
+                "op_odds_home": None,
+                "op_odds_draw": None,
+                "op_odds_away": None,
+                "op_odds_books": 0,
+                "be_odds_by_book": [],
+            },
+        ],
+    }
+
+
+def test_probe_v2_goals_odds_duplicates():
+    schema = inventory.probe_payload(_v2_payload(), full_scan=True)
+    records = schema["matches"]
+    goals = records["goals"]
+    assert goals["entries_total"] == 3
+    assert goals["completeness"] == {"exact": 1, "partial": 1, "unplayed_empty": 1}
+    assert goals["deficit_len_minus_ft"] == {"-1": 1, "0": 1}
+    assert goals["minute_formats"] == {"digits": 1, "stoppage": 2}
+    assert goals["minute_base_max"] == 90
+    assert goals["stoppage_max"] == 3
+    assert goals["penalty_true"] == 1
+    assert goals["own_goal_true"] == 1
+    assert goals["distinct_players"] == 2
+    assert goals["element_key_sets"][0]["keys"] == ["minute", "own_goal", "penalty", "player", "team"]
+
+    odds = records["odds"]
+    assert odds["groups"]["odds"]["complete_triples"] == 3
+    assert odds["groups"]["be_odds"]["complete_triples"] == 2
+    assert odds["groups"]["op_odds"]["complete_triples"] == 0
+    assert odds["comparisons"]["odds_vs_be"] == {"comparable": 2, "equal": 1}
+    assert odds["comparisons"]["be_vs_by_book_max"] == {"comparable": 1, "equal": 0}
+    assert odds["by_book"]["distinct_books"] == 2
+    assert odds["by_book"]["be_odds_books_consistent"] == 2
+
+    duplicates = records["duplicates"]
+    assert duplicates["distinct"] == 2
+    assert duplicates["duplicate_ids_count"] == 1
+    assert duplicates["duplicate_extra_records"] == 1
+
+    assert records["candidate_distinct_counts"]["league"] == 2
+    assert records["candidate_distinct_values"]["league"] == ["Ekstraklasa", "I liga"]
+    assert records["date_ranges"]["match_date"]["max"] == "2027-01-05"
+    assert records["records_scanned"] == 3
+
+
 def test_cli_missing_config_returns_2(monkeypatch, capsys):
     for key in GOOD_ENV:
         monkeypatch.delenv(key, raising=False)
