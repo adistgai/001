@@ -229,6 +229,59 @@ def rows_from_payload(
     return rows, stats
 
 
+def odds_rows_from_payload(
+    payload: Any, country_slug: str, *, include_duplicates: bool = False
+) -> list[dict[str, Any]]:
+    """Migawki kursów per bukmacher -> wiersze ``public.odds``.
+
+    ``fetched_at`` to czas wygenerowania pliku normalized (brak własnego
+    znacznika kursu w źródle). ``is_closing`` zawsze False: kursu zamknięcia
+    nie da się odtworzyć z tych danych, więc CLV pozostaje niedostępne.
+    """
+    if not isinstance(payload, Mapping):
+        return []
+    fetched_at = _clean_text(payload.get("generated_at"))
+    records = payload.get("matches")
+    if not isinstance(records, list) or not fetched_at:
+        return []
+    rows: list[dict[str, Any]] = []
+    for record in records:
+        if not isinstance(record, Mapping):
+            continue
+        if not include_duplicates and record.get("duplicate"):
+            continue
+        date_str = _clean_text(record.get("date"))
+        if not date_str or not _valid_calendar_date(date_str):
+            continue
+        match_id = _clean_text(record.get("match_id")) or synthetic_match_id(
+            country_slug, date_str, str(record.get("league") or ""),
+            str(record.get("home") or ""), str(record.get("away") or ""),
+        )
+        for entry in record.get("be_odds_by_book") or []:
+            if not isinstance(entry, Mapping):
+                continue
+            book = _clean_text(entry.get("book"))
+            home, away = _odds_value(entry.get("home")), _odds_value(entry.get("away"))
+            draw = _odds_value(entry.get("draw"))
+            if not book or home is None or away is None:
+                continue
+            rows.append(
+                {
+                    "country": country_slug,
+                    "match_id": match_id,
+                    "date": date_str,
+                    "book": book,
+                    "market": "1x2",
+                    "home_odds": home,
+                    "draw_odds": draw,
+                    "away_odds": away,
+                    "fetched_at": fetched_at,
+                    "is_closing": False,
+                }
+            )
+    return rows
+
+
 def _body_excerpt(readable: Any) -> str:
     """Krótki fragment ciała odpowiedzi błędu (tylko do diagnostyki)."""
     try:
