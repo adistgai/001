@@ -1,0 +1,907 @@
+{
+  "ok": false,
+  "dry_run": false,
+  "supabase_host": "rrcyiegvacmmvzzkzeex.supabase.co",
+  "include_duplicates": true,
+  "limit_per_country": 0,
+  "batch_size": 1000,
+  "details": [
+    {
+      "country_slug": "albania",
+      "records_in_file": 1568,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 16,
+      "rows": 1552,
+      "upserted": 1552,
+      "batches": 2
+    },
+    {
+      "country_slug": "algeria",
+      "records_in_file": 7132,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 103,
+      "rows": 7029,
+      "upserted": 7029,
+      "batches": 8
+    },
+    {
+      "country_slug": "andorra",
+      "records_in_file": 875,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 39,
+      "rows": 836,
+      "upserted": 836,
+      "batches": 1
+    },
+    {
+      "country_slug": "angola",
+      "records_in_file": 1523,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 47,
+      "rows": 1476,
+      "upserted": 1476,
+      "batches": 2
+    },
+    {
+      "country_slug": "argentina",
+      "records_in_file": 20092,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 434,
+      "rows": 19658,
+      "upserted": 19658,
+      "batches": 20
+    },
+    {
+      "country_slug": "armenia",
+      "records_in_file": 1760,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 88,
+      "rows": 1672,
+      "upserted": 1672,
+      "batches": 2
+    },
+    {
+      "country_slug": "austria",
+      "records_in_file": 18324,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 579,
+      "rows": 17745,
+      "upserted": 17745,
+      "batches": 18
+    },
+    {
+      "country_slug": "azerbaijan",
+      "records_in_file": 2545,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 69,
+      "rows": 2476,
+      "upserted": 2476,
+      "batches": 3
+    },
+    {
+      "country_slug": "bahrain",
+      "records_in_file": 1442,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 2,
+      "rows": 1440,
+      "upserted": 1440,
+      "batches": 2
+    },
+    {
+      "country_slug": "bangladesh",
+      "records_in_file": 907,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 120,
+      "rows": 787,
+      "upserted": 787,
+      "batches": 1
+    },
+    {
+      "country_slug": "belarus",
+      "records_in_file": 938,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 2,
+      "rows": 936,
+      "upserted": 936,
+      "batches": 1
+    },
+    {
+      "country_slug": "bolivia",
+      "records_in_file": 4014,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 52,
+      "rows": 3962,
+      "upserted": 3962,
+      "batches": 4
+    },
+    {
+      "country_slug": "bosnia-and-herzegovina",
+      "records_in_file": 5296,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 150,
+      "rows": 5146,
+      "upserted": 5146,
+      "batches": 6
+    },
+    {
+      "country_slug": "brazil",
+      "records_in_file": 21874,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 201,
+      "rows": 21673,
+      "upserted": 21673,
+      "batches": 22
+    },
+    {
+      "country_slug": "bulgaria",
+      "records_in_file": 7238,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 340,
+      "rows": 6898,
+      "upserted": 6898,
+      "batches": 7
+    },
+    {
+      "country_slug": "burkina-faso",
+      "records_in_file": 1626,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 11,
+      "rows": 1615,
+      "upserted": 1615,
+      "batches": 2
+    },
+    {
+      "country_slug": "cambodia",
+      "records_in_file": 941,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 91,
+      "rows": 850,
+      "upserted": 850,
+      "batches": 1
+    },
+    {
+      "country_slug": "cameroon",
+      "records_in_file": 2385,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 75,
+      "rows": 2310,
+      "upserted": 2310,
+      "batches": 3
+    },
+    {
+      "country_slug": "canada",
+      "records_in_file": 919,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 89,
+      "rows": 830,
+      "upserted": 830,
+      "batches": 1
+    },
+    {
+      "country_slug": "colombia",
+      "records_in_file": 9194,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 271,
+      "rows": 8923,
+      "upserted": 8923,
+      "batches": 9
+    },
+    {
+      "country_slug": "costa-rica",
+      "records_in_file": 6664,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 267,
+      "rows": 6397,
+      "upserted": 6397,
+      "batches": 7
+    },
+    {
+      "country_slug": "cyprus",
+      "records_in_file": 4410,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 44,
+      "rows": 4366,
+      "upserted": 4366,
+      "batches": 5
+    },
+    {
+      "country_slug": "czech-republic",
+      "records_in_file": 14101,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 1047,
+      "rows": 13054,
+      "upserted": 13054,
+      "batches": 14
+    },
+    {
+      "country_slug": "dominican-republic",
+      "records_in_file": 432,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 13,
+      "rows": 419,
+      "upserted": 419,
+      "batches": 1
+    },
+    {
+      "country_slug": "ecuador",
+      "records_in_file": 6629,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 126,
+      "rows": 6503,
+      "upserted": 6503,
+      "batches": 7
+    },
+    {
+      "country_slug": "egypt",
+      "records_in_file": 3984,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 5,
+      "rows": 3979,
+      "upserted": 3979,
+      "batches": 4
+    },
+    {
+      "country_slug": "el-salvador",
+      "records_in_file": 2907,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 175,
+      "rows": 2732,
+      "upserted": 2732,
+      "batches": 3
+    },
+    {
+      "country_slug": "england",
+      "records_in_file": 70308,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 3302,
+      "rows": 67006,
+      "upserted": 67006,
+      "batches": 68
+    },
+    {
+      "country_slug": "ethiopia",
+      "records_in_file": 1671,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 19,
+      "rows": 1652,
+      "upserted": 1652,
+      "batches": 2
+    },
+    {
+      "country_slug": "faroe-islands",
+      "records_in_file": 2026,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 3,
+      "rows": 2023,
+      "upserted": 2023,
+      "batches": 3
+    },
+    {
+      "country_slug": "gambia",
+      "records_in_file": 1404,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 7,
+      "rows": 1397,
+      "upserted": 1397,
+      "batches": 2
+    },
+    {
+      "country_slug": "georgia",
+      "records_in_file": 1834,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 93,
+      "rows": 1741,
+      "upserted": 1741,
+      "batches": 2
+    },
+    {
+      "country_slug": "ghana",
+      "records_in_file": 4087,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 207,
+      "rows": 3880,
+      "upserted": 3880,
+      "batches": 4
+    },
+    {
+      "country_slug": "greece",
+      "records_in_file": 7283,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 178,
+      "rows": 7105,
+      "upserted": 7105,
+      "batches": 8
+    },
+    {
+      "country_slug": "guatemala",
+      "records_in_file": 3444,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 134,
+      "rows": 3310,
+      "upserted": 3310,
+      "batches": 4
+    },
+    {
+      "country_slug": "honduras",
+      "records_in_file": 2519,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 44,
+      "rows": 2475,
+      "upserted": 2475,
+      "batches": 3
+    },
+    {
+      "country_slug": "hong-kong",
+      "records_in_file": 1053,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 72,
+      "rows": 981,
+      "upserted": 981,
+      "batches": 1
+    },
+    {
+      "country_slug": "hungary",
+      "records_in_file": 7778,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 144,
+      "rows": 7634,
+      "upserted": 7634,
+      "batches": 8
+    },
+    {
+      "country_slug": "iceland",
+      "records_in_file": 5948,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 156,
+      "rows": 5792,
+      "upserted": 5792,
+      "batches": 6
+    },
+    {
+      "country_slug": "india",
+      "records_in_file": 2752,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 65,
+      "rows": 2687,
+      "upserted": 2687,
+      "batches": 3
+    },
+    {
+      "country_slug": "indonesia",
+      "records_in_file": 4050,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 415,
+      "rows": 3635,
+      "upserted": 3635,
+      "batches": 4
+    },
+    {
+      "country_slug": "iran",
+      "records_in_file": 5770,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 130,
+      "rows": 5640,
+      "upserted": 5640,
+      "batches": 6
+    },
+    {
+      "country_slug": "iraq",
+      "records_in_file": 2473,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 26,
+      "rows": 2447,
+      "upserted": 2447,
+      "batches": 3
+    },
+    {
+      "country_slug": "israel",
+      "records_in_file": 12257,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 450,
+      "rows": 11807,
+      "upserted": 11807,
+      "batches": 12
+    },
+    {
+      "country_slug": "jamaica",
+      "records_in_file": 2163,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 67,
+      "rows": 2096,
+      "upserted": 2096,
+      "batches": 3
+    },
+    {
+      "country_slug": "japan",
+      "records_in_file": 16531,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 38,
+      "rows": 16493,
+      "upserted": 16493,
+      "batches": 17
+    },
+    {
+      "country_slug": "jordan",
+      "records_in_file": 1519,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 3,
+      "rows": 1516,
+      "upserted": 1516,
+      "batches": 2
+    },
+    {
+      "country_slug": "kazakhstan",
+      "records_in_file": 4279,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 321,
+      "rows": 3958,
+      "upserted": 3958,
+      "batches": 4
+    },
+    {
+      "country_slug": "kenya",
+      "records_in_file": 3229,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 260,
+      "rows": 2969,
+      "upserted": 2969,
+      "batches": 3
+    },
+    {
+      "country_slug": "kosovo",
+      "records_in_file": 1776,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 11,
+      "rows": 1765,
+      "upserted": 1765,
+      "batches": 2
+    },
+    {
+      "country_slug": "kuwait",
+      "records_in_file": 2103,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 26,
+      "rows": 2077,
+      "upserted": 2077,
+      "batches": 3
+    },
+    {
+      "country_slug": "lebanon",
+      "records_in_file": 1070,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 56,
+      "rows": 1014,
+      "upserted": 1014,
+      "batches": 2
+    },
+    {
+      "country_slug": "luxembourg",
+      "records_in_file": 3033,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 80,
+      "rows": 2953,
+      "upserted": 2953,
+      "batches": 3
+    },
+    {
+      "country_slug": "macao",
+      "records_in_file": 260,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 0,
+      "rows": 260,
+      "upserted": 260,
+      "batches": 1
+    },
+    {
+      "country_slug": "malawi",
+      "records_in_file": 1392,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 3,
+      "rows": 1389,
+      "upserted": 1389,
+      "batches": 2
+    },
+    {
+      "country_slug": "malaysia",
+      "records_in_file": 1278,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 2,
+      "rows": 1276,
+      "upserted": 1276,
+      "batches": 2
+    },
+    {
+      "country_slug": "mali",
+      "records_in_file": 1405,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 8,
+      "rows": 1397,
+      "upserted": 1397,
+      "batches": 2
+    },
+    {
+      "country_slug": "malta",
+      "records_in_file": 2400,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 96,
+      "rows": 2304,
+      "upserted": 2304,
+      "batches": 3
+    },
+    {
+      "country_slug": "mexico",
+      "records_in_file": 10031,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 145,
+      "rows": 9886,
+      "upserted": 9886,
+      "batches": 10
+    },
+    {
+      "country_slug": "moldova",
+      "records_in_file": 937,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 29,
+      "rows": 908,
+      "upserted": 908,
+      "batches": 1
+    },
+    {
+      "country_slug": "montenegro",
+      "records_in_file": 1953,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 30,
+      "rows": 1923,
+      "upserted": 1923,
+      "batches": 2
+    },
+    {
+      "country_slug": "myanmar",
+      "records_in_file": 816,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 22,
+      "rows": 794,
+      "upserted": 794,
+      "batches": 1
+    },
+    {
+      "country_slug": "new-zealand",
+      "records_in_file": 686,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 18,
+      "rows": 668,
+      "upserted": 668,
+      "batches": 1
+    },
+    {
+      "country_slug": "nicaragua",
+      "records_in_file": 1286,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 24,
+      "rows": 1262,
+      "upserted": 1262,
+      "batches": 2
+    },
+    {
+      "country_slug": "nigeria",
+      "records_in_file": 3806,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 304,
+      "rows": 3502,
+      "upserted": 3502,
+      "batches": 4
+    },
+    {
+      "country_slug": "north-macedonia",
+      "records_in_file": 1623,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 87,
+      "rows": 1536,
+      "upserted": 1536,
+      "batches": 2
+    },
+    {
+      "country_slug": "norway",
+      "records_in_file": 19710,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 310,
+      "rows": 19400,
+      "upserted": 19400,
+      "batches": 20
+    },
+    {
+      "country_slug": "oman",
+      "records_in_file": 2082,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 38,
+      "rows": 2044,
+      "upserted": 2044,
+      "batches": 3
+    },
+    {
+      "country_slug": "panama",
+      "records_in_file": 1756,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 85,
+      "rows": 1671,
+      "upserted": 1671,
+      "batches": 2
+    },
+    {
+      "country_slug": "paraguay",
+      "records_in_file": 5627,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 69,
+      "rows": 5558,
+      "upserted": 5558,
+      "batches": 6
+    },
+    {
+      "country_slug": "peru",
+      "records_in_file": 6276,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 225,
+      "rows": 6051,
+      "upserted": 6051,
+      "batches": 7
+    },
+    {
+      "country_slug": "philippines",
+      "records_in_file": 530,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 34,
+      "rows": 496,
+      "upserted": 496,
+      "batches": 1
+    },
+    {
+      "country_slug": "poland",
+      "records_in_file": 23517,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 885,
+      "rows": 22632,
+      "upserted": 22632,
+      "batches": 23
+    },
+    {
+      "country_slug": "qatar",
+      "records_in_file": 2465,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 5,
+      "rows": 2460,
+      "upserted": 2460,
+      "batches": 3
+    },
+    {
+      "country_slug": "russia",
+      "records_in_file": 11444,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 458,
+      "rows": 10986,
+      "upserted": 10986,
+      "batches": 11
+    },
+    {
+      "country_slug": "rwanda",
+      "records_in_file": 2343,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 166,
+      "rows": 2177,
+      "upserted": 2177,
+      "batches": 3
+    },
+    {
+      "country_slug": "san-marino",
+      "records_in_file": 1106,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 1,
+      "rows": 1105,
+      "upserted": 1105,
+      "batches": 2
+    },
+    {
+      "country_slug": "senegal",
+      "records_in_file": 1961,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 4,
+      "rows": 1957,
+      "upserted": 1957,
+      "batches": 2
+    },
+    {
+      "country_slug": "serbia",
+      "records_in_file": 6737,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 100,
+      "rows": 6637,
+      "upserted": 6637,
+      "batches": 7
+    },
+    {
+      "country_slug": "singapore",
+      "records_in_file": 2708,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 64,
+      "rows": 2644,
+      "upserted": 2644,
+      "batches": 3
+    },
+    {
+      "country_slug": "slovakia",
+      "records_in_file": 6099,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 180,
+      "rows": 5919,
+      "upserted": 5919,
+      "batches": 6
+    },
+    {
+      "country_slug": "slovenia",
+      "records_in_file": 4741,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 230,
+      "rows": 4511,
+      "upserted": 4511,
+      "batches": 5
+    },
+    {
+      "country_slug": "south-africa",
+      "records_in_file": 7303,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 51,
+      "rows": 7252,
+      "upserted": 7252,
+      "batches": 8
+    },
+    {
+      "country_slug": "south-korea",
+      "records_in_file": 8593,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 170,
+      "rows": 8423,
+      "upserted": 8423,
+      "batches": 9
+    },
+    {
+      "country_slug": "taiwan",
+      "records_in_file": 294,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 1,
+      "rows": 293,
+      "upserted": 293,
+      "batches": 1
+    },
+    {
+      "country_slug": "tanzania",
+      "records_in_file": 2668,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 13,
+      "rows": 2655,
+      "upserted": 2655,
+      "batches": 3
+    },
+    {
+      "country_slug": "thailand",
+      "records_in_file": 5441,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 68,
+      "rows": 5373,
+      "upserted": 5373,
+      "batches": 6
+    },
+    {
+      "country_slug": "turkey",
+      "records_in_file": 15703,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 284,
+      "rows": 15419,
+      "upserted": 15419,
+      "batches": 16
+    },
+    {
+      "country_slug": "uganda",
+      "records_in_file": 2280,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 95,
+      "rows": 2185,
+      "upserted": 2185,
+      "batches": 3
+    },
+    {
+      "country_slug": "united-arab-emirates",
+      "records_in_file": 4067,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 107,
+      "rows": 3960,
+      "upserted": 3960,
+      "batches": 4
+    },
+    {
+      "country_slug": "uruguay",
+      "records_in_file": 6755,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 69,
+      "rows": 6686,
+      "upserted": 6686,
+      "batches": 7
+    },
+    {
+      "country_slug": "usa",
+      "records_in_file": 14248,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 873,
+      "rows": 13375,
+      "upserted": 13375,
+      "batches": 14
+    },
+    {
+      "country_slug": "uzbekistan",
+      "records_in_file": 2021,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 12,
+      "rows": 2009,
+      "upserted": 2009,
+      "batches": 3
+    },
+    {
+      "country_slug": "venezuela",
+      "records_in_file": 4839,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 197,
+      "rows": 4642,
+      "upserted": 4642,
+      "batches": 5
+    },
+    {
+      "country_slug": "vietnam",
+      "records_in_file": 2870,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 93,
+      "rows": 2777,
+      "upserted": 2777,
+      "batches": 3
+    },
+    {
+      "country_slug": "wales",
+      "records_in_file": 3923,
+      "duplicates_skipped": 0,
+      "skipped_unplayed_or_invalid": 69,
+      "rows": 3854,
+      "upserted": 3854,
+      "batches": 4
+    }
+  ],
+  "failures": [
+    "australia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "belgium: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "chile: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "china: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "croatia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "denmark: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "estonia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "finland: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "france: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "germany: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "ireland: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "italy: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "latvia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "lithuania: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "morocco: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "netherlands: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "northern-ireland: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "portugal: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "romania: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "saudi-arabia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "scotland: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "spain: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "sweden: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "switzerland: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "tunisia: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error",
+    "ukraine: SupabaseLoadError: Supabase upsert nieudany po 3 próbach: HTTP Error 500: Internal Server Error"
+  ],
+  "totals": {
+    "countries": 96,
+    "rows": 513573,
+    "upserted": 513573
+  }
+}
