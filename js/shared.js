@@ -92,6 +92,30 @@ window.DAWID = (function () {
     tbody.appendChild(tr);
   }
 
+  // Poziome bary wykresu: items = [{label, text, frac 0..1}]
+  function barChart(container, items) {
+    container.innerHTML = "";
+    items.forEach(function (it) {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      const lab = document.createElement("div");
+      lab.className = "bar-lab";
+      lab.style.width = "190px";
+      lab.textContent = it.label;
+      const track = document.createElement("div");
+      track.className = "bar-track";
+      const fill = document.createElement("div");
+      fill.className = "bar-fill";
+      fill.style.width = (Math.max(0, Math.min(1, it.frac || 0)) * 100).toFixed(1) + "%";
+      track.appendChild(fill);
+      const val = document.createElement("div");
+      val.className = "bar-val";
+      val.textContent = it.text;
+      row.appendChild(lab); row.appendChild(track); row.appendChild(val);
+      container.appendChild(row);
+    });
+  }
+
   return {
     supabaseUrl: supabaseUrl,
     anonKey: anonKey,
@@ -102,6 +126,7 @@ window.DAWID = (function () {
     fetchMatchesPaged: fetchMatchesPaged,
     fillCountryLeague: fillCountryLeague,
     setHead: setHead,
-    addRow: addRow
+    addRow: addRow,
+    barChart: barChart
   };
 })();

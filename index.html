@@ -75,6 +75,15 @@
   .picker textarea { width: 100%; background: var(--code); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .85rem; }
   .picker .out-label { color: var(--muted); font-size: .85rem; display: block; margin: 12px 0 4px; }
   footer { margin-top: 48px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--border); padding-top: 16px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 13px; }
+  .bar-lab { text-align: right; color: #5b6b7f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { flex: 1; background: #eef2f7; border-radius: 4px; height: 14px; }
+  .bar-fill { background: #2456a6; height: 14px; border-radius: 4px; }
+  .bar-val { min-width: 96px; }
+  .stack { display: flex; height: 26px; border-radius: 6px; overflow: hidden; border: 1px solid #b8c2d0; margin: 4px 0; }
+  .stack div { color: #fff; font-size: 12px; line-height: 26px; text-align: center; min-width: 0; }
+  .seg1 { background: #2456a6; } .segx { background: #8a97a8; } .seg2 { background: #c05a3a; }
+  .stack-lab { font-size: 13px; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -86,7 +95,7 @@
   Archiwum źródłowe (<code>mecze/&lt;kraj&gt;.json</code>) jest tylko odczytywane — normalizacja, model
   i raporty budujemy jako warstwy pochodne, bez naruszania oryginałów.</p>
   <div class="pills">
-    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V025</span>
+    <span style="color:#ffffff;border-color:var(--accent);font-weight:700">Wersja strony: V026</span>
     <span class="ok">● Połączenie Tigris: potwierdzone w CI</span>
     <span class="ok">● Inwentaryzacja: 122 kraje + manifest</span>
     <span class="ok">● Sonda schematu: PL / EN / USA</span>
@@ -97,7 +106,7 @@
 </header>
 
 <nav class="nav" aria-label="Spis treści strony">
-  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
+  <a href="#budowa">Budowa</a><a href="#dane-qc">Dane i QC</a><a href="#analizy">Analizy</a><a href="#analizy-pelne">Analizy pełne</a><a href="panel.html">Panel meczów</a><a href="#wykresy">Wykresy</a><a href="#forma">Forma</a><a href="#tabela">Tabela</a><a href="#poisson">Poisson live</a><a href="#model">Model</a><a href="#automatyzacja">Automatyzacja</a><a href="#skille">Skille</a><a href="#linki">Linki</a>
 </nav>
 
 <div class="grid">
@@ -516,6 +525,31 @@ w GitHub Secrets i na stronie nigdy się nie pojawia.</p>
 
 
 
+
+<h2 id="wykresy">Wykresy — archiwum w liczbach</h2>
+<p class="muted">Wizualizacje z agregatów osadzonych na stronie (122 kraje, 324 ligi, poziomy L1–L8)
+i ze snapshotu ostatnich meczów. Przełącznik zmienia metrykę rankingu krajów; reszta wykresów jest stała.</p>
+<div class="picker">
+  <label class="out-label" for="chCountryMetric">Kraje wg:</label>
+  <select id="chCountryMetric">
+    <option value="mecze">liczby meczów</option>
+    <option value="gole">średniej goli na mecz</option>
+    <option value="btts">BTTS %</option>
+    <option value="over">Over 2.5 %</option>
+    <option value="dom">% wygranych gospodarzy (1)</option>
+  </select>
+  <h3 id="chCountryTitle"></h3>
+  <div id="chCountries"></div>
+  <h3>Mecze wg poziomów ligowych (L1–L8)</h3>
+  <div id="chLevels"></div>
+  <h3>Największe ligi wg liczby meczów (Top 12)</h3>
+  <div id="chLeagues"></div>
+  <h3>Rozkład 1X2 — ligi Top-5</h3>
+  <div id="chTop5"></div>
+  <h3>Średnia goli w ostatnich 100 meczach kraju (snapshot, Top 10)</h3>
+  <div id="chSnapshot"></div>
+</div>
+
 <h2 id="forma">Formularze drużyn — ostatnie mecze (Supabase na żywo)</h2>
 <p class="muted">Forma wybranej drużyny z meczów ligi pobranych z bazy: seria ostatnich wyników (Z/R/P,
 najnowsze pierwsze), bilans w oknach ostatnich 5 i 10 meczów oraz wszystkich pobranych — ogółem, w domu
@@ -814,7 +848,7 @@ powstał w stylu tego repo, bez kopiowania zewnętrznych skilli.</p>
 </ul>
 
 <footer>
-  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V025 — migawka statusu na 2027-01-01.
+  Strona statyczna (GitHub Pages, plik <code>index.html</code> w root repo), wersja V026 — migawka statusu na 2027-01-01.
   Nie łączy się z bucketem i nie zawiera pełnych rekordów meczowych ani sekretów; liczby pochodzą z cytowanych
   przebiegów Actions i analizy pliku <code>cyprus.json</code>, katalogi w panelu wyboru lig i eksploratorze
   analiz zawierają wyłącznie agregaty (nazwy krajów/lig, liczby meczów, rozkłady FT, średnie gole, BTTS/over, poziomy),
@@ -1750,6 +1784,96 @@ const RECENT_MATCHES = {"albania":[["2026-12-24","Abissnet Superiore","Teuta","E
   D.setHead("fmHeadList", ["Data", "Teren", "Przeciwnik", "Wynik", "Rezultat"]);
   teamSel.addEventListener("change", renderTeam);
   document.getElementById("fmFetch").addEventListener("click", loadLeague);
+})();
+(function () {
+  const D = window.DAWID;
+  function eff(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
+  function pctFmt(v) { return eff(v).toFixed(1).replace(".", ",") + "%"; }
+  const countries = Object.keys(ANALYSES_CATALOG).map(function (slug) {
+    const o = ANALYSES_CATALOG[slug].o || {};
+    return { slug: slug, p: eff(o.p), f: o.f || [0, 0, 0], a: eff(o.a), b: eff(o.b), o: eff(o.o) };
+  });
+  const METRICS = {
+    mecze: { label: "liczby meczów", get: function (c) { return c.p; }, fmt: function (v) { return String(Math.round(v)); } },
+    gole: { label: "średniej goli na mecz", get: function (c) { return c.a; }, fmt: function (v) { return D.fmt2(v); } },
+    btts: { label: "BTTS %", get: function (c) { return c.b; }, fmt: pctFmt },
+    over: { label: "Over 2.5 %", get: function (c) { return c.o; }, fmt: pctFmt },
+    dom: { label: "% wygranych gospodarzy (1)", get: function (c) { return eff(c.f[0]); }, fmt: pctFmt }
+  };
+  function renderCountries() {
+    const m = METRICS[document.getElementById("chCountryMetric").value] || METRICS.mecze;
+    const top = countries.slice().sort(function (a, b) { return m.get(b) - m.get(a); }).slice(0, 15);
+    const max = top.length ? m.get(top[0]) || 1 : 1;
+    document.getElementById("chCountryTitle").textContent = "Kraje wg " + m.label + " (Top 15)";
+    D.barChart(document.getElementById("chCountries"), top.map(function (c) {
+      return { label: c.slug, text: m.fmt(m.get(c)), frac: m.get(c) / max };
+    }));
+  }
+  function renderLevels() {
+    const byLevel = {};
+    LEAGUE_CATALOG.forEach(function (e) {
+      const cur = byLevel[e.level] || (byLevel[e.level] = { leagues: 0, played: 0 });
+      cur.leagues++; cur.played += eff(e.played);
+    });
+    const levels = Object.keys(byLevel).sort(function (a, b) {
+      return parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+    });
+    const max = Math.max.apply(null, levels.map(function (l) { return byLevel[l].played; }));
+    D.barChart(document.getElementById("chLevels"), levels.map(function (l) {
+      const b = byLevel[l];
+      return { label: l, text: b.played + " meczów · " + b.leagues + " lig", frac: b.played / max };
+    }));
+  }
+  function renderLeagues() {
+    const top = LEAGUE_CATALOG.slice().sort(function (a, b) { return eff(b.played) - eff(a.played); }).slice(0, 12);
+    const max = top.length ? eff(top[0].played) || 1 : 1;
+    D.barChart(document.getElementById("chLeagues"), top.map(function (e) {
+      return { label: e.country + ": " + e.league, text: String(e.played) + " · " + e.level, frac: eff(e.played) / max };
+    }));
+  }
+  function renderTop5() {
+    const box = document.getElementById("chTop5");
+    box.innerHTML = "";
+    [["england", "Premier League"], ["germany", "Bundesliga"], ["spain", "LaLiga"],
+     ["italy", "Serie A"], ["france", "Ligue 1"]].forEach(function (spec) {
+      const cat = ANALYSES_CATALOG[spec[0]];
+      if (!cat || !cat.lg) { return; }
+      const lg = cat.lg.filter(function (x) { return x.n === spec[1]; })[0];
+      if (!lg || !lg.f) { return; }
+      const lab = document.createElement("div");
+      lab.className = "stack-lab";
+      lab.textContent = spec[0] + ": " + spec[1] + " (n=" + lg.p + ")";
+      box.appendChild(lab);
+      const stack = document.createElement("div");
+      stack.className = "stack";
+      [["seg1", lg.f[0]], ["segx", lg.f[1]], ["seg2", lg.f[2]]].forEach(function (seg) {
+        const div = document.createElement("div");
+        div.className = seg[0];
+        div.style.width = eff(seg[1]).toFixed(1) + "%";
+        div.textContent = eff(seg[1]) >= 7 ? eff(seg[1]).toFixed(1).replace(".", ",") + "%" : "";
+        stack.appendChild(div);
+      });
+      box.appendChild(stack);
+    });
+  }
+  function renderSnapshot() {
+    const avgs = Object.keys(RECENT_MATCHES).map(function (slug) {
+      const rows = RECENT_MATCHES[slug];
+      let g = 0;
+      rows.forEach(function (r) { g += (r[6] || 0) + (r[7] || 0); });
+      return { slug: slug, avg: rows.length ? g / rows.length : 0 };
+    }).sort(function (a, b) { return b.avg - a.avg; }).slice(0, 10);
+    const max = avgs.length ? avgs[0].avg || 1 : 1;
+    D.barChart(document.getElementById("chSnapshot"), avgs.map(function (x) {
+      return { label: x.slug, text: D.fmt2(x.avg) + " g/mecz", frac: x.avg / max };
+    }));
+  }
+  document.getElementById("chCountryMetric").addEventListener("change", renderCountries);
+  renderCountries();
+  renderLevels();
+  renderLeagues();
+  renderTop5();
+  renderSnapshot();
 })();
 </script>
 </body>
