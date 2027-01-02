@@ -147,7 +147,6 @@
     </nav>
     <label class="f sel"><span>Motyw</span><select id="fTheme"></select></label>
     <label class="f sel"><span>Układ</span><select id="fLayout"></select></label>
-    <div class="status"><span class="dot" id="dot"></span><span id="statusText">łączenie…</span></div>
   </div>
   <div class="filters-bar">
     <div class="wrap">
@@ -268,7 +267,7 @@ LIMIT 20;</textarea>
 
   // ---------- stałe i pomocnicze ----------
   var $ = function (id) { return document.getElementById(id); };
-  var APP_VERSION = "v2.4";
+  var APP_VERSION = "v2.5";
   document.getElementById("appVer").textContent = APP_VERSION;
   document.getElementById("appVer2").textContent = APP_VERSION;
   var SB = window.DAWID_SUPABASE_URL || "";
@@ -290,7 +289,7 @@ LIMIT 20;</textarea>
   function pct(x) { return (x == null || !isFinite(x)) ? "—" : (x * 100).toFixed(1).replace(".", ",") + "%"; }
   function pct0(x) { return (x == null || !isFinite(x)) ? "—" : Math.round(x * 100) + "%"; }
   function fmtN(x) { return x == null ? "—" : Number(x).toLocaleString("pl-PL"); }
-  function setStatus(kind, text) { $("dot").className = "dot " + (kind || ""); $("statusText").textContent = text; }
+  function setStatus() { /* licznik w nagłówku usunięty */ }
   function showError(msg) { var el = $("globalError"); el.textContent = msg || ""; el.style.display = msg ? "block" : "none"; }
 
   // ---------- Supabase (PostgREST, tylko odczyt) ----------
@@ -503,7 +502,8 @@ LIMIT 20;</textarea>
       populateLeagues();
       populateSeasons();
       setDateRange();
-      $("fLeague").value = "";
+      var lgSel = $("fLeague");
+      lgSel.value = lgSel.options.length > 1 ? lgSel.options[1].value : "";
       var curSeason = seasonOf(new Date().toISOString().slice(0, 10)), sOpts = [].map.call($("fSeason").options, function (o) { return o.value; });
       $("fSeason").value = sOpts.indexOf(curSeason) >= 0 ? curSeason : (sOpts[1] || ""); $("fVenue").value = "all";
       $("fResult").value = "all"; $("fGoals").value = "0"; $("fOdds").value = "all";
@@ -795,7 +795,7 @@ LIMIT 20;</textarea>
       x.parW = x.pW > lgW ? 1 : 0; x.parD = x.pD > lgD ? 1 : 0; x.parL = x.pL > lgL ? 1 : 0;
       x.avgS = x.gs / m; x.avgC = x.gc / m;
       x.rS = lgS ? x.avgS / lgS : null; x.rC = lgC ? x.avgC / lgC : null;
-      x.bal = (x.gs - x.gc) / m;
+      x.bal = x.gs - x.gc; x.avgBal = x.bal / m; x.pts = x.w * 3 + x.d; x.avgP = x.pts / m;
       return x;
     }).sort(function (a, b) { return b.bal - a.bal || a.team.localeCompare(b.team, "pl"); });
   }
@@ -816,13 +816,13 @@ LIMIT 20;</textarea>
       }, 2);
       return;
     }
-    mountTable($("table"), ["Drużyna", "Mecze", "Wygrane", "% wygr.", "Param. wygr. (0/1)", "Remisy", "% remisów", "Param. remisów (0/1)",
-      "Przegrane", "% przegr.", "Param. przegr. (0/1)", "Strzelone", "Śr. strzelonych", "% śr. strzel. do ligi", "Stracone", "Śr. straconych",
-      "% śr. strac. do ligi", "Śr. bilans bramkowy"], sideTable(base, mode), function (x) {
-      return "<tr>" + td(esc(x.team), false) + td(x.m, true) + td(x.w, true) + td(pct(x.pW), true) + td(x.parW, true) +
+    var sg = function (v) { return (v > 0 ? "+" : "") + v; };
+    mountTable($("table"), ["Śr. pkt", "Bil", "Mecze", "W", "%W", "1W%", "D", "%D", "1D%", "L", "%L", "1L%", "Pkt", "H+", "Hśr+", "Hśr+%", "H-", "Hśr-", "Hśr-%", "Bil śr."],
+      sideTable(base, mode), function (x) {
+      return "<tr>" + td(num(x.avgP, 2), true) + td(sg(x.bal), true) + td(x.m, true) + td(x.w, true) + td(pct(x.pW), true) + td(x.parW, true) +
         td(x.d, true) + td(pct(x.pD), true) + td(x.parD, true) + td(x.l, true) + td(pct(x.pL), true) + td(x.parL, true) +
-        td(x.gs, true) + td(num(x.avgS, 2), true) + td(f3(x.rS), true) + td(x.gc, true) + td(num(x.avgC, 2), true) + td(f3(x.rC), true) +
-        td(num(x.bal, 2), true) + "</tr>";
+        td("<b>" + x.pts + "</b>", true) + td(x.gs, true) + td(num(x.avgS, 2), true) + td(num(x.rS, 3), true) +
+        td(x.gc, true) + td(num(x.avgC, 2), true) + td(num(x.rC, 3), true) + td(sg(num(x.avgBal, 2)), true) + "</tr>";
     }, 1);
   }
 
