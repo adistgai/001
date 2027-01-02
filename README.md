@@ -17,7 +17,10 @@ src/tigris_client.py           # klient S3 + diagnostyka połączenia
 src/supabase_load.py           # load normalized/v1 -> public.matches (+ migawki kursów)
 src/odds_engine.py             # devig (proportional/additive/Shin), EV, CLV, konsensus
 src/backtest_engine.py         # rejestr zakładów, flat 1u, bootstrap, brama SHIP/KILL/INCUBATE
-index.html                     # jedyna strona: mecze, forma, tabela, Poisson, backtest, SQL (Supabase)
+index.html                     # strona startowa (baner: Typy premium, System Builder, DataBase)
+database.html                  # DataBase: mecze, tabela, Poisson, backtest, SQL (Supabase)
+system-builder.html            # System Builder (w przygotowaniu)
+assets/betboard-banner.jpg     # baner strony startowej
 config.js                      # publiczny URL + klucz publishable (RLS tylko-odczyt)
 js/vendor/                     # GSAP i sql.js dołączone lokalnie (działa bez CDN)
 src/inventory.py               # inwentaryzacja (list) i sonda schematu (probe, --full-scan)
@@ -269,7 +272,7 @@ Tryb pojedynczego kraju czyta pełne mecze i pokazuje wszystkie wiersze tabel
 
 ## Strona i tabele pochodne (Supabase)
 
-Strona `index.html` czyta wyłącznie z Supabase (PostgREST, klucz publishable).
+Strona `database.html` czyta wyłącznie z Supabase (PostgREST, klucz publishable).
 Tabele `odds`, `predictions`, `bet_ledger`, `team_aliases` i widok
 `league_catalog` powstają z `sql/supabase_schema.sql` (ten sam plik, ponownie
 uruchomiony, migruje istniejącą bazę). Zapis tych tabel wymaga klucza
