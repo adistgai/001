@@ -127,6 +127,34 @@
   .poisson-wrap .pr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .poisson-wrap .pr .wide { grid-column: 1 / -1; }
   @media (max-width: 900px) { .poisson-wrap { grid-template-columns: 1fr; } .poisson-wrap .pr { grid-template-columns: 1fr; } }
+  /* ---- układy: menu boczne ---- */
+  body[data-layout="boczne"] header.top { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; height: 100vh; overflow-y: auto;
+    border-right: 1px solid var(--line); border-bottom: none; }
+  body[data-layout="boczne"] .bar { flex-direction: column; align-items: stretch; gap: 10px; padding: 16px 18px; }
+  body[data-layout="boczne"] .brand { font-size: 20px; }
+  body[data-layout="boczne"] nav { flex-direction: column; margin-left: 0; }
+  body[data-layout="boczne"] nav a { padding: 8px 12px; }
+  body[data-layout="boczne"] .filters-bar { padding: 0 18px 24px; }
+  body[data-layout="boczne"] .filters-bar .wrap { flex-direction: column; align-items: stretch; padding: 0; }
+  body[data-layout="boczne"] label.f, body[data-layout="boczne"] label.f.sel { width: 100%; }
+  body[data-layout="boczne"] label.f select { width: 100%; }
+  body[data-layout="boczne"] main.wrap { max-width: none; margin: 0 0 0 290px; padding: 0 28px 0 24px; width: auto; }
+  body[data-layout="boczne"] footer { margin-left: 290px; }
+  body[data-layout="boczne"] .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* ---- układy: dwie kolumny (sekcje obok siebie, wykresy na całą szerokość) ---- */
+  body[data-layout="dwie"] main.wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  body[data-layout="dwie"] section.card { margin: 0; }
+  body[data-layout="dwie"] section.card#wykresy, body[data-layout="dwie"] section.card#poisson,
+  body[data-layout="dwie"] section.card#sql, body[data-layout="dwie"] section.card#backtest { grid-column: 1 / -1; }
+  body[data-layout="dwie"] .charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 900px) { body[data-layout="dwie"] main.wrap { grid-template-columns: 1fr; } }
+  /* ---- układy: minimalny (bez tła, cienkie linie) ---- */
+  body[data-layout="minimal"] .aurora { display: none; }
+  body[data-layout="minimal"] section.card { background: transparent; border: none; border-top: 1px solid var(--line); border-radius: 0; backdrop-filter: none; padding: 26px 0; }
+  body[data-layout="minimal"] .card2 { background: transparent; border-color: var(--line); }
+  /* ---- układy: wąski (wycentrowana kolumna) ---- */
+  body[data-layout="waski"] main.wrap { max-width: 760px; }
+  body[data-layout="waski"] .charts { grid-template-columns: 1fr; }
   footer { color: var(--muted); font-size: 12px; padding: 30px 0 50px; text-align: center; }
   @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 110px 1fr 56px; } }
 </style>
@@ -1107,7 +1135,7 @@ LIMIT 20;</textarea>
     { id: "claret", name: "Bordo", bg: "#12070b", accent: "#c2185b", accent2: "#f48fb1", good: "#81c784", bad: "#ff5252", warn: "#ffb74d", pal: ["#f48fb1", "#c2185b", "#e57373", "#ffb74d", "#81c784", "#ba68c8"] },
     { id: "desert", name: "Pustynia", bg: "#120e08", accent: "#e0a040", accent2: "#f2d07b", good: "#8bc34a", bad: "#e57373", warn: "#f2d07b", pal: ["#f2d07b", "#e0a040", "#c8763a", "#8bc34a", "#e57373", "#d4b38a"] }
   ];
-  var LAYOUTS = [["standard", "Standardowy"], ["zwarty", "Zwarty"], ["szeroki", "Szeroki"]];
+  var LAYOUTS = [["standard", "Standardowy"], ["zwarty", "Zwarty"], ["szeroki", "Szeroki"], ["boczne", "Menu boczne"], ["dwie", "Dwie kolumny"], ["minimal", "Minimalny"], ["waski", "Wąski"]];
   function hexA(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
