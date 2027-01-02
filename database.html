@@ -157,6 +157,7 @@
   body[data-layout="waski"] .charts { grid-template-columns: 1fr; }
   /* ---- układy: telefon (wersja typowo na telefon: wąska kolumna, jedna kolumna, duże cele dotykowe) ---- */
   body[data-layout="telefon"] main.wrap { max-width: 430px; padding: 0 12px; }
+  body[data-layout="telefon"] header.top { position: static; }
   body[data-layout="telefon"] .charts { grid-template-columns: 1fr; }
   body[data-layout="telefon"] section.card { padding: 16px 14px; margin: 12px 0; }
   body[data-layout="telefon"] .poisson-wrap { grid-template-columns: 1fr; }
@@ -173,6 +174,13 @@
   body[data-layout="telefon"] nav a { padding: 10px 12px; }
   body[data-layout="telefon"] .table-wrap { max-height: 420px; }
   footer { color: var(--muted); font-size: 12px; padding: 30px 0 50px; text-align: center; }
+  /* telefony: nagłówek nie jest przyklejony (nie zasłania strony); menu boczne zwija się na górę */
+  @media (max-width: 700px) {
+    header.top { position: static; }
+    body[data-layout="boczne"] header.top { position: static; width: auto; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    body[data-layout="boczne"] main.wrap { margin: 0 auto; }
+    body[data-layout="boczne"] footer { margin-left: 0; }
+  }
   @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 110px 1fr 56px; } }
 </style>
 </head>
@@ -313,7 +321,7 @@ LIMIT 20;</textarea>
 
   // ---------- stałe i pomocnicze ----------
   var $ = function (id) { return document.getElementById(id); };
-  var APP_VERSION = "v2.6";
+  var APP_VERSION = "v2.7";
   document.getElementById("appVer").textContent = APP_VERSION;
   document.getElementById("appVer2").textContent = APP_VERSION;
   var SB = window.DAWID_SUPABASE_URL || "";
@@ -540,6 +548,7 @@ LIMIT 20;</textarea>
     setMode("country");
     setFiltersEnabled(true);
     S.country = c;
+    if ($("fCountry") && $("fCountry").value !== c) $("fCountry").value = c;
     setStatus("", "ładowanie…");
     showError("");
     function done(rows) {
@@ -802,7 +811,7 @@ LIMIT 20;</textarea>
   // ---------- mecze (pełna lista, stronicowana) ----------
   function renderRecent(rows) {
     var list = rows.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    $("recentInfo").textContent = list.length ? "wszystkich: " + fmtN(list.length) : "";
+    $("recentInfo").textContent = list.length ? (S.country ? S.country + " · " : "") + "wszystkich: " + fmtN(list.length) : "";
     mountTable($("recent"), ["Data", "Godz.", "Liga", "Gospodarz", "Wynik", "HT", "Gość", "Kursy 1 / X / 2"], list, function (r) {
       var odds = hasOdds(r) ? [r.odds_home, r.odds_draw, r.odds_away].map(function (v) { return num(v, 2); }).join(" / ") : "—";
       return "<tr>" + td(esc(r.date), false) + td(esc(r.kickoff_time || "—"), false) + td(esc(r.league), false) +
@@ -1261,6 +1270,7 @@ LIMIT 20;</textarea>
   // ---------- zdarzenia i start ----------
   function bindEvents() {
     $("fCountry").addEventListener("change", function () {
+      try { localStorage.setItem("dawid.country", this.value); } catch (e) { /* bez zapisu */ }
       if (this.value === "__all__") loadAll(); else loadCountry(this.value);
     });
     ["fLeague", "fSeason", "fFrom", "fTo", "fOdds"].forEach(function (id) {
@@ -1291,8 +1301,16 @@ LIMIT 20;</textarea>
     }
     var list = populateCountries();
     if (!list.length) { showError("Brak krajów w katalogu."); return; }
-    $("fCountry").value = list[0];
-    loadCountry(list[0]);
+    var savedC = "";
+    try { savedC = localStorage.getItem("dawid.country") || ""; } catch (e) { savedC = ""; }
+    if (savedC === "__all__") {
+      $("fCountry").value = "__all__";
+      loadAll();
+    } else {
+      var defC = list.indexOf(savedC) >= 0 ? savedC : list[0];
+      $("fCountry").value = defC;
+      loadCountry(defC);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
